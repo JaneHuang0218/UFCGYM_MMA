@@ -447,7 +447,6 @@
       color: inherit;
     }
 
-    /* Primary tabs: slower, no vertical shift, subtle front/back impact */
     .tabs {
       display: flex;
       flex-wrap: wrap;
@@ -588,6 +587,28 @@
     }
 
     .entry:hover { border-color: var(--line-strong); }
+
+    #viewFlow .entry {
+      cursor: pointer;
+    }
+
+    #viewFlow .entry .key-hl {
+      text-decoration: none;
+      background-image: linear-gradient(transparent calc(100% - 0.75px), rgba(239, 35, 60, 0.55) calc(100% - 0.75px));
+      background-size: 0% 100%;
+      background-repeat: no-repeat;
+      transition: background-size 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+      padding-bottom: 0.5px;
+    }
+
+    #viewFlow .entry.is-highlighted {
+      border-color: var(--line);
+    }
+
+    #viewFlow .entry.is-highlighted .key-hl {
+      background-size: 100% 100%;
+      color: inherit;
+    }
 
     @keyframes entryIn {
       from { opacity: 0; transform: translateY(6px); }
@@ -800,7 +821,6 @@
 
     table.plan-table tr:last-child td { border-bottom: 0; }
 
-    /* Desktop: centered flush to bottom */
     .pin-sweep-wrap {
       position: fixed;
       left: 50%;
@@ -857,7 +877,6 @@
       }
       .brand-meta { display: none; }
 
-      /* Mobile: bottom-right */
       .pin-sweep-wrap {
         left: auto;
         right: 16px;
@@ -1020,193 +1039,193 @@
         sections: {
           zh: [
             {
-                        heading: "1. 攻擊-壓肩閃避-移位-Takedown",
-                        items: [
-                                    "不需看時機，只需轉移角度與位置即可切入。",
-                                    "對手反擊，左肩往右偏下微轉閃避對手攻擊，必須看向對手",
-                                    "右腳側移換位",
-                                    "Takedown，起始腳取決於對方的站位（以右撇為主）左腳往前下跪，右腳前滑製造推力，雙手環抱對手膝窩（槓桿點破壞對手重心），左肩頂住對手往前下壓（像個下墜拋物線）避免習慣性用整個上半身一起壓，會增加不必要的消耗。"
-                        ]
+              heading: "1. 攻擊-壓肩閃避-移位-Takedown",
+              items: [
+                "不需看時機，只需<span class=\"key-hl\">轉移角度與位置</span>即可切入。",
+                "對手反擊，左肩往右偏下微轉<span class=\"key-hl\">閃避對手攻擊</span>，必須看向對手",
+                "<span class=\"key-hl\">右腳側移換位</span>",
+                "<span class=\"key-hl\">Takedown</span>，起始腳取決於對方的站位（以右撇為主）左腳往前<span class=\"key-hl\">下跪</span>，右腳前滑製造推力，雙手環抱對手<span class=\"key-hl\">膝窩</span>（槓桿點破壞對手重心），<span class=\"key-hl\">左肩頂住對手往前下壓</span>（像個下墜拋物線）避免習慣性用整個上半身一起壓，會增加不必要的消耗。"
+              ]
             },
             {
-                        heading: "1-2. Takedown 後如何壓制對手（防逃跑）",
-                        items: [
-                                    "雙腳微張跪姿，降低重心、維持穩定底盤。",
-                                    "雙手肘內夾控制對方臀部，讓對方無法使用蝦式逃脫（Shrimp / Hip Escape）。",
-                                    "邊壓制邊使用左右手打擊對手（出手時另一側手肘維持釘住臀部，避免同時離開失位）。",
-                                    "臉要緊貼朝向打擊的方向"
-                        ]
+              heading: "1-2. Takedown 後如何壓制對手（防逃跑）",
+              items: [
+                "雙腳微張<span class=\"key-hl\">跪姿</span>，降低重心、維持穩定底盤。",
+                "<span class=\"key-hl\">雙手肘內夾控制對方臀部</span>，讓對方無法使用蝦式逃脫（Shrimp / Hip Escape）。",
+                "邊壓制邊使用左右手<span class=\"key-hl\">打擊對手</span>（出手時另一側手肘釘住臀部，避免同時離開失位）。",
+                "<span class=\"key-hl\">臉要緊貼</span>朝向打擊的方向"
+              ]
             },
             {
-                        heading: "2. 攻擊-看準對方防禦時機-Takedown",
-                        items: [
-                                    "攻擊後對方抬手防禦露出破綻時順勢切入 takedown"
-                        ]
+              heading: "2. 攻擊-看準對方防禦時機-Takedown",
+              items: [
+                "攻擊後對方抬手防禦露出破綻時順勢切入 takedown"
+              ]
             },
             {
-                        heading: "3. 如何防守Takedown",
-                        items: [
-                                    {
-                                                text: "對方準備 takedown 時：",
-                                                sub: [
-                                                            "面朝方向的手往他肩上下勾（手肘內夾與下沉框死）",
-                                                            "另一隻手往他腋下上勾（一上一下）"
-                                                ]
-                                    },
-                                    "Sprawl 雙腿後跳張開，大張維持左右穩定避免對方反轉。",
-                                    "全身及屁股下壓（屁股太高易被對手上抬或反轉）。"
-                        ]
+              heading: "3. 如何防守Takedown",
+              items: [
+                {
+                  text: "對手準備 takedown 時：",
+                  sub: [
+                    "對手面朝方向的手往他<span class=\"key-hl\">腋下</span>上勾（卡位用）",
+                    "另一隻手往他<span class=\"key-hl\">肩上</span>下勾（控制用）<br/>一上一下鎖住對方上半身"
+                  ]
+                },
+                "<span class=\"key-hl\">Sprawl 雙腿後跳張開</span>，大張維持左右穩定避免對方反轉。",
+                "全身及<span class=\"key-hl\">屁股下壓</span>（屁股太高易被對手上抬或反轉）。"
+              ]
             },
             {
-                        heading: "4. 壓制後轉 Back Control 與裸絞",
-                        items: [
-                                    "完整壓制後移動到側邊準備 back control。",
-                                    "移動時手抽出換位：肩上手勾胸，腋下手換另一邊的腋下。",
-                                    "左膝前移到對手身體正下方（配合髖部與腿部槓桿，上半身後仰，目的是將對手上翻坐到自己正前方）。",
-                                    {
-                                                text: "雙腳鎖死對手，雙手做出 back control。",
-                                                sub: [
-                                                            "手掌與施力重點：整體交扣位置在對手腋下（正中間對手易掙脫）腋下手（保護手）在上方／外層，從上往下壓住另一隻環抱手，疊手而不是抱住對方（從下往上托的話對手就能先控制環抱手）也不要十指交扣（手指易掙脫）接觸點為手腕。",
-                                                            "不留縫隙、避免被鑽進來或掙脫"
-                                                ]
-                                    },
-                                    {
-                                                text: "對手掙脫、把腋下上方的手掌扒掉時，順勢做出裸絞：",
-                                                sub: [
-                                                            "勒脖子的環抱手掌先放肩膀固定，讓對手無法觸碰",
-                                                            "被扒掉的腋下手夾住放肩膀的環抱手，手掌放對手後腦杓鎖緊前壓控制頭部。",
-                                                            "臉緊貼對手頭部控制，配合胸口微頂與雙肘內收往後壓完成控制。"
-                                                ]
-                                    }
-                        ]
+              heading: "4. 壓制後轉 Back Control 與裸絞",
+              items: [
+                "<span class=\"key-hl\">完整壓制</span>後移動到側邊準備 back control。",
+                "移動時<span class=\"key-hl\">手抽出換位</span>：肩上手勾胸，腋下手換另一邊的腋下。",
+                "<span class=\"key-hl\">左膝前移</span>到對手身體正下方（配合髖部與腿部槓桿，上半身後仰，目的是將對手上翻坐到自己正前方）。",
+                {
+                  text: "<span class=\"key-hl\">雙腳鎖死對手，雙手做出 back control。</span>",
+                  sub: [
+                    "<strong>手掌與施力重點</strong>：整體交扣位置在對手腋下（正中間對手易掙脫）腋下手（保護手）在上方／外層，<strong>從上往下壓住</strong>另一隻環抱手，<strong>疊手</strong><strong>而不是抱住對方</strong>（從下往上托的話對手就能先控制環抱手）也不要十指交扣（手指易掙脫）接觸點為手腕。",
+                    "不留縫隙、避免被鑽進來或掙脫"
+                  ]
+                },
+                {
+                  text: "<span class=\"key-hl\">對手掙脫</span>、把腋下上方的手掌扒掉時，順勢做出<span class=\"key-hl\">裸絞</span>：",
+                  sub: [
+                    "勒脖子的環抱手掌先放肩膀固定，讓對手無法觸碰",
+                    "被扒掉的腋下手夾住放肩膀的環抱手，手掌放對手後腦杓鎖緊前壓控制頭部。",
+                    "臉緊貼對手頭部控制，配合胸口微頂與雙肘內收往後壓完成控制。"
+                  ]
+                }
+              ]
             }
-],
+          ],
           en: [
             {
-                        heading: "1. Attack - Shoulder Slip - Shift - Takedown",
-                        items: [
-                                    "No need to wait for timing; just shift angle and position to enter.",
-                                    "On opponent counterattack, rotate left shoulder slightly down-right to slip; must keep eyes on opponent.",
-                                    "Step right foot laterally to switch position.",
-                                    "Takedown: lead leg depends on opponent stance (assuming right-handed), left knee drops forward, right foot slides forward to generate drive, wrap both arms behind opponent knee pits (lever point to break balance), left shoulder drives forward-down into opponent (like a falling parabola); avoid habitually pressing with the entire torso, which wastes energy."
-                        ]
+              heading: "1. Attack - Shoulder Slip - Shift - Takedown",
+              items: [
+                "No need to wait for timing; just <span class=\"key-hl\">shift angle and position</span> to enter.",
+                "On opponent counterattack, rotate left shoulder slightly down-right to <span class=\"key-hl\">slip opponent attack</span>; must keep eyes on opponent.",
+                "<span class=\"key-hl\">Step right foot laterally to switch position</span>.",
+                "<span class=\"key-hl\">Takedown</span>: lead leg depends on opponent stance (assuming right-handed), left knee <span class=\"key-hl\">drops</span>, right foot slides forward to generate drive, wrap both arms behind opponent <span class=\"key-hl\">knee pits</span> (lever point to break balance), <span class=\"key-hl\">left shoulder drives forward-down into opponent</span> (like a falling parabola); avoid habitually pressing with the entire torso, which wastes energy."
+              ]
             },
             {
-                        heading: "1-2. Top Control After Takedown (Prevent Escape)",
-                        items: [
-                                    "Kneeling stance with feet slightly apart to lower center of gravity and keep a stable base.",
-                                    "Clamp both elbows inward to control opponent hips so they cannot shrimp (Hip Escape).",
-                                    "Strike with left and right hands while pinning; when throwing one hand, keep the other elbow pinned to the hip so you do not lose position.",
-                                    "Keep face pressed tightly toward the direction of strikes."
-                        ]
+              heading: "1-2. Top Control After Takedown (Prevent Escape)",
+              items: [
+                "Slightly wide <span class=\"key-hl\">kneeling stance</span> to lower center of gravity and keep a stable base.",
+                "<span class=\"key-hl\">Clamp both elbows inward to control opponent hips</span> so they cannot shrimp (Hip Escape).",
+                "Pin while <span class=\"key-hl\">striking opponent</span> with left and right hands; when throwing one hand, keep the other elbow pinned to the hip so you do not lose position.",
+                "<span class=\"key-hl\">Keep face pressed tightly</span> toward the direction of strikes."
+              ]
             },
             {
-                        heading: "2. Attack - Read Defense Timing - Takedown",
-                        items: [
-                                    "Chain into a takedown when opponent raises hands to defend after an attack and exposes an opening."
-                        ]
+              heading: "2. Attack - Read Defense Timing - Takedown",
+              items: [
+                "Chain into a takedown when opponent raises hands to defend and exposes an opening after an attack."
+              ]
             },
             {
-                        heading: "3. How to Defend Takedown",
-                        items: [
-                                    {
-                                                text: "When opponent prepares a takedown:",
-                                                sub: [
-                                                            "Lead-side arm hooks over their shoulder (elbows clamped in and sunk to frame).",
-                                                            "Other arm underhooks their armpit (one over, one under)."
-                                                ]
-                                    },
-                                    "Sprawl legs back wide; keep wide base for lateral stability against reversals.",
-                                    "Drop full body and hips down (hips too high invite lifting or reversal)."
-                        ]
+              heading: "3. How to Defend Takedown",
+              items: [
+                {
+                  text: "When opponent prepares a takedown:",
+                  sub: [
+                    "Hand on the side opponent faces underhooks their <span class=\"key-hl\">armpit</span> (for framing).",
+                    "Other hand overhooks their <span class=\"key-hl\">shoulder</span> (for control).<br/>One over, one under locks the upper body."
+                  ]
+                },
+                "<span class=\"key-hl\">Sprawl legs back wide</span>; keep wide base for lateral stability against reversals.",
+                "Full body and <span class=\"key-hl\">hips pressed down</span> (hips too high invite lifting or reversal)."
+              ]
             },
             {
-                        heading: "4. Transition to Back Control & Rear Naked Choke",
-                        items: [
-                                    "After full pin, shift to the side to prepare back control.",
-                                    "Swap arms while shifting: over-shoulder arm hooks chest, underhook arm switches to the opposite armpit.",
-                                    "Slide left knee under opponent body (using hip/leg leverage and leaning torso back to seat opponent in front of you).",
-                                    {
-                                                text: "Lock legs and set back control with both arms.",
-                                                sub: [
-                                                            "Hand/force cues: clasp off-center near the armpit (dead center is easier to escape); underhook/protecting hand goes on top/outside pressing down on the choking arm, stacking hands rather than cradling (lifting from below lets opponent control the choking arm first), no interlocked fingers (easy to escape), wrist-to-wrist contact.",
-                                                            "Leave no gaps to avoid slips or escapes."
-                                                ]
-                                    },
-                                    {
-                                                text: "When opponent strips the top hand on the armpit, transition into Rear Naked Choke:",
-                                                sub: [
-                                                            "Anchor the choking palm on the shoulder first so opponent cannot touch it.",
-                                                            "Stripped armpit hand clamps the shoulder-anchored arm and places palm behind opponent head to lock and press forward.",
-                                                            "Keep face glued to opponent head, add slight chest press and pull both elbows in/back to finish control."
-                                                ]
-                                    }
-                        ]
+              heading: "4. Transition to Back Control & Rear Naked Choke",
+              items: [
+                "After <span class=\"key-hl\">full pin</span>, shift to the side to prepare back control.",
+                "While shifting, <span class=\"key-hl\">extract and swap arms</span>: over-shoulder arm hooks chest, underhook arm switches to the opposite armpit.",
+                "<span class=\"key-hl\">Slide left knee forward</span> under opponent body (using hip/leg leverage and leaning torso back to seat opponent in front of you).",
+                {
+                  text: "<span class=\"key-hl\">Lock legs and set back control with both arms.</span>",
+                  sub: [
+                    "<strong>Hand &amp; force cues</strong>: clasp off-center near the armpit (dead center is easier to escape); underhook/protecting hand goes on top/outside, <strong>pressing down</strong> on the choking arm, <strong>stacking hands</strong> <strong>rather than cradling</strong> (lifting from below lets opponent control the choking arm first), no interlocked fingers (easy to escape), wrist-to-wrist contact.",
+                    "Leave no gaps to avoid slips or escapes."
+                  ]
+                },
+                {
+                  text: "When <span class=\"key-hl\">opponent escapes</span> and strips the top hand on the armpit, transition into <span class=\"key-hl\">Rear Naked Choke</span>:",
+                  sub: [
+                    "Anchor the choking palm on the shoulder first so opponent cannot touch it.",
+                    "Stripped armpit hand clamps the shoulder-anchored arm and places palm behind opponent head to lock and press forward to control head.",
+                    "Keep face glued to opponent head, add slight chest press and pull both elbows in and back to finish control."
+                  ]
+                }
+              ]
             }
-],
+          ],
           pt: [
             {
-                        heading: "1. Ataque - Esquiva de Ombro - Deslocamento - Queda",
-                        items: [
-                                    "Não precisa esperar o tempo exato; basta mudar ângulo e posição para entrar.",
-                                    "No contra-ataque, gire o ombro esquerdo levemente para baixo/direita para esquivar; mantenha o olhar no oponente.",
-                                    "Desloque o pé direito lateralmente para trocar de posição.",
-                                    "Queda: perna inicial depende da base do oponente (destro como base), joelho esquerdo desce à frente, pé direito desliza para gerar impulso, abrace atrás dos joelhos (ponto de alavanca para quebrar o equilíbrio) e pressione com o ombro esquerdo para baixo/frente (como parábola descendente); evite pressionar com o tronco inteiro por hábito para não gastar energia."
-                        ]
+              heading: "1. Ataque - Esquiva de Ombro - Deslocamento - Queda",
+              items: [
+                "Não precisa esperar o tempo exato; basta <span class=\"key-hl\">mudar ângulo e posição</span> para entrar.",
+                "No contra-ataque, gire o ombro esquerdo levemente para baixo/direita para <span class=\"key-hl\">esquivar do ataque</span>; mantenha o olhar no oponente.",
+                "<span class=\"key-hl\">Desloque o pé direito lateralmente para trocar de posição</span>.",
+                "<span class=\"key-hl\">Queda</span>: perna inicial depende da base do oponente (destro como base), joelho esquerdo <span class=\"key-hl\">desce</span>, pé direito desliza para gerar impulso, abrace atrás dos <span class=\"key-hl\">joelhos</span> (ponto de alavanca para quebrar o equilíbrio) e <span class=\"key-hl\">pressione com o ombro esquerdo para baixo/frente</span> (como parábola descendente); evite pressionar com o tronco inteiro por hábito para não gastar energia."
+              ]
             },
             {
-                        heading: "1-2. Controle por Cima Após a Queda (Evitar Fuga)",
-                        items: [
-                                    "Base ajoelhada com pés levemente afastados para baixar o centro de gravidade e manter estabilidade.",
-                                    "Feche os cotovelos para dentro controlando o quadril do oponente e impedir fuga de quadril (Shrimp / Hip Escape).",
-                                    "Golpeie com esquerda e direita mantendo o controle; ao golpear com um lado, mantenha o outro cotovelo preso no quadril para não perder posição.",
-                                    "Rosto colado na direção dos golpes."
-                        ]
+              heading: "1-2. Controle por Cima Após a Queda (Evitar Fuga)",
+              items: [
+                "Base <span class=\"key-hl\">ajoelhada</span> levemente aberta para baixar o centro de gravidade e manter estabilidade.",
+                "<span class=\"key-hl\">Feche os cotovelos para dentro controlando o quadril</span> do oponente e impedir fuga de quadril (Shrimp / Hip Escape).",
+                "Estabilize enquanto <span class=\"key-hl\">golpeia o oponente</span> com esquerda e direita; ao golpear com um lado, mantenha o outro cotovelo preso no quadril para não perder posição.",
+                "<span class=\"key-hl\">Rosto colado</span> na direção dos golpes."
+              ]
             },
             {
-                        heading: "2. Ataque - Leitura de Defesa - Queda",
-                        items: [
-                                    "Entre na queda quando o oponente levantar os braços para defender após o ataque e abrir brecha."
-                        ]
+              heading: "2. Ataque - Leitura de Defesa - Queda",
+              items: [
+                "Entre na queda quando o oponente levantar os braços para defender e abrir brecha após o ataque."
+              ]
             },
             {
-                        heading: "3. Como Defender Queda",
-                        items: [
-                                    {
-                                                text: "Quando o oponente preparar a queda:",
-                                                sub: [
-                                                            "Braço do lado frontal passa por cima do ombro (cotovelo fechado e afundado para travar).",
-                                                            "Outro braço entra por baixo da axila (um por cima e outro por baixo)."
-                                                ]
-                                    },
-                                    "Sprawl jogando as pernas para trás e abrindo bem para manter estabilidade lateral contra inversões.",
-                                    "Afunda corpo inteiro e quadril (quadril alto facilita ser levantado ou invertido)."
-                        ]
+              heading: "3. Como Defender Queda",
+              items: [
+                {
+                  text: "Quando o oponente preparar a queda:",
+                  sub: [
+                    "Braço do lado para onde o oponente olha entra por baixo da <span class=\"key-hl\">axila</span> (para escorar).",
+                    "Outro braço passa por cima do <span class=\"key-hl\">ombro</span> (para controlar).<br/>Um por cima e outro por baixo trava o tronco."
+                  ]
+                },
+                "<span class=\"key-hl\">Sprawl jogando as pernas para trás e abrindo bem</span> para manter estabilidade lateral contra inversões.",
+                "Corpo inteiro e <span class=\"key-hl\">quadril para baixo</span> (quadril alto facilita ser levantado ou invertido)."
+              ]
             },
             {
-                        heading: "4. Transição para Controle de Costas e Mata-Leão",
-                        items: [
-                                    "Após estabilizar por cima, mova para a lateral para preparar o controle de costas.",
-                                    "Troque as mãos no deslocamento: braço do ombro laça o peito, braço da axila troca para a outra axila.",
-                                    "Leve o joelho esquerdo por baixo do corpo do oponente (usando alavanca de quadril/perna e inclinando o tronco para trás para sentá-lo à sua frente).",
-                                    {
-                                                text: "Feche as pernas e monte o controle de costas com os dois braços.",
-                                                sub: [
-                                                            "Mãos e pressão: pegada fora do centro perto da axila (no meio exato é mais fácil escapar); mão de proteção por cima/fora pressionando para baixo o braço estrangulador, sobrepondo mãos em vez de apoiar por baixo (se apoiar por baixo o oponente domina primeiro), sem entrelaçar dedos (fáceis de soltar), contato punho com punho.",
-                                                            "Sem brechas para evitar entradas ou fugas."
-                                                ]
-                                    },
-                                    {
-                                                text: "Quando o oponente arrancar a mão de cima da axila, entre no mata-leão:",
-                                                sub: [
-                                                            "Apoie a palma do braço estrangulador no ombro primeiro para o oponente não alcançar.",
-                                                            "A mão arrancada prende o braço no ombro e leva a palma atrás da nuca para travar e pressionar à frente.",
-                                                            "Rosto colado na cabeça do oponente, leve pressão do peito e cotovelos fechados para trás para concluir."
-                                                ]
-                                    }
-                        ]
+              heading: "4. Transição para Controle de Costas e Mata-Leão",
+              items: [
+                "Após <span class=\"key-hl\">estabilizar por cima</span>, mova para a lateral para preparar o controle de costas.",
+                "No deslocamento, <span class=\"key-hl\">tire e troque as mãos</span>: braço do ombro laça o peito, braço da axila troca para a outra axila.",
+                "<span class=\"key-hl\">Leve o joelho esquerdo à frente</span> por baixo do corpo do oponente (usando alavanca de quadril/perna e inclinando o tronco para trás para sentá-lo à sua frente).",
+                {
+                  text: "<span class=\"key-hl\">Feche as pernas e monte o controle de costas com os dois braços.</span>",
+                  sub: [
+                    "<strong>Mãos e pressão</strong>: pegada fora do centro perto da axila (no meio exato é mais fácil escapar); mão de proteção por cima/fora, <strong>pressionando para baixo</strong> o braço estrangulador, <strong>sobrepondo mãos</strong> <strong>em vez de apoiar por baixo</strong> (se apoiar por baixo o oponente domina primeiro), sem entrelaçar dedos (fáceis de soltar), contato punho com punho.",
+                    "Sem brechas para evitar entradas ou fugas."
+                  ]
+                },
+                {
+                  text: "Quando o <span class=\"key-hl\">oponente escapar</span> e arrancar a mão de cima da axila, entre no <span class=\"key-hl\">mata-leão</span>:",
+                  sub: [
+                    "Apoie a palma do braço estrangulador no ombro primeiro para o oponente não alcançar.",
+                    "A mão arrancada prende o braço no ombro e leva a palma atrás da nuca para travar e pressionar à frente controlando a cabeça.",
+                    "Rosto colado na cabeça do oponente, leve pressão do peito e cotovelos fechados para trás para concluir."
+                  ]
+                }
+              ]
             }
-]
+          ]
         }
       },
       {
@@ -1215,29 +1234,34 @@
         title: { zh: "格鬥基礎技巧", en: "Striking Fundamentals", pt: "Fundamentos de Luta" },
         sections: {
           zh: [
-            { heading: "1. 呼吸", items: ["出拳吐、收拳吸，學習使用鼻子呼吸，不要使用嘴巴(保護下顎抗打擊、維持節奏確保呼吸穩定較不易喘)"] },
+            {
+              heading: "1. 呼吸",
+              items: [
+                "學習使用<span class=\"key-hl\">鼻子呼吸</span>，出拳吐、收拳吸，不要使用嘴巴(保護下顎抗打擊、維持節奏確保呼吸穩定較不易喘)"
+              ]
+            },
             {
               heading: "2. 站架",
               items: [
-                "護手貼近下巴，手肘收緊保護肋骨",
-                "拳擊雙腳略窄微側身(利於閃躲、減少對手攻擊範圍)、泰拳雙腳微開面朝前、MMA兩者中間值"
+                "護手<span class=\"key-hl\">貼近下巴</span>，手肘收緊保護肋骨",
+                "拳擊雙腳略窄微側身(利於閃躲、減少對手攻擊範圍)、泰拳雙腳微開面朝前、<span class=\"key-hl\">MMA兩者中間值</span>"
               ]
             },
             {
               heading: "3. 距離走位",
               items: [
-                "雙腳不可交叉，移動時易打結",
-                "避免多次跳躍，因跳躍時動作大亦露出破綻，且落地速度慢難以閃避對手攻擊",
-                "盡量小幅度移動",
-                "不要讓對手能預測動作"
+                "<span class=\"key-hl\">雙腳不可交叉</span>，移動時易打結",
+                "<span class=\"key-hl\">避免多次跳躍</span>，因跳躍時動作大亦露出破綻，且落地速度慢難以閃避對手攻擊",
+                "盡量<span class=\"key-hl\">小幅度移動</span>",
+                "不要讓對手能<span class=\"key-hl\">預測動作</span>"
               ]
             },
             {
               heading: "4. 防禦",
               items: [
-                "格擋，原本在下巴的位置雙手緊貼臉部上滑，不要有間隙(會打到自己)，太陽穴亦是",
-                "閃躲，靠膝蓋彎曲橫移下潛，而不是折腰",
-                "格擋踢擊，外轉髖(45度角而不是前方)維持平衡，腳尖下壓，讓對手踢在脛骨上"
+                "格擋，原本在下巴的位置雙手<span class=\"key-hl\">緊貼臉部上滑，不要有間隙</span>(會打到自己)，太陽穴亦是",
+                "閃躲，靠<span class=\"key-hl\">膝蓋彎曲橫移下潛</span>，而不是折腰",
+                "格擋踢擊，<span class=\"key-hl\">外轉髖(45度角而不是前方)</span>維持平衡，腳尖下壓，讓對手踢在<span class=\"key-hl\">脛骨</span>上"
               ]
             },
             {
@@ -1245,25 +1269,25 @@
               items: [
                 "左前右後，因站姿左腳前左手離對手較近",
                 "測距、試探、假拳",
-                "直線出拳、轉肩膀身體不前傾下壓、髖和腳扭轉",
-                "直線原路線收拳，手不可下掉，快速回下巴防禦"
+                "<span class=\"key-hl\">直線出拳</span>、轉肩膀身體不前傾下壓、髖和腳扭轉",
+                "<span class=\"key-hl\">直線原路線收拳</span>，手不可下掉，快速回下巴防禦"
               ]
             },
             {
               heading: "6. 勾拳",
               items: [
-                "核心轉動出拳，不可動作太大、不可反方向後甩(不蓄力)",
-                "手心朝自己而不是下，保護手腕角度且傳導力量較大",
-                "打擊點為肋骨，而不是側腰",
+                "<span class=\"key-hl\">核心轉動出拳</span>，不可動作太大、不可反方向後甩(不蓄力)",
+                "<span class=\"key-hl\">手心朝自己</span>而不是下，保護手腕角度且傳導力量較大",
+                "打擊點為<span class=\"key-hl\">肋骨</span>，而不是側腰",
                 "收拳時直線收回"
               ]
             },
             {
               heading: "7. 上勾拳",
               items: [
-                "微下潛收手，手肘內夾，不可動作太大、不可反方向後甩(不蓄力)",
-                "膝蓋微彎下沉，踩地往上微轉腰，肩膀帶動向上送拳",
-                "攻擊點為對手下巴，手心朝自己，收拳時直線收回不下掉"
+                "微下潛收手，手肘內夾，不可動作太大、不可反方向後甩(<span class=\"key-hl\">不蓄力</span>)",
+                "膝蓋微彎下沉，<span class=\"key-hl\">踩地往上微轉腰</span>，肩膀帶動向上送拳",
+                "攻擊點為對手<span class=\"key-hl\">下巴</span>，手心朝自己，收拳時直線收回不下掉"
               ]
             },
             {
@@ -1271,204 +1295,215 @@
               items: [
                 "泰拳、MMA使用，拳擊不可",
                 "短距離、殺傷力高",
-                "一手護太陽穴防守，攻擊手收下巴下方穩定後用核心轉髖轉肩肘攻擊"
+                "一手<span class=\"key-hl\">護太陽穴防守</span>，攻擊手收下巴下方穩定後用<span class=\"key-hl\">核心轉髖轉肩肘攻擊</span>"
               ]
             },
-            { heading: "9. 前踢(待教學)", items: ["尚未記錄課程細節。"] },
+            {
+              heading: "9. 前踢(待教學)",
+              items: [
+                "尚未記錄課程細節。"
+              ]
+            },
             {
               heading: "10. 側踢",
               items: [
-                "支撐腳先轉角度，穩定重心",
-                "轉髖用屁股發力帶到腳，膝蓋向下扭轉多一些，膝蓋不刻意彎曲太多(會像跆拳道)",
-                "用脛骨攻擊而不是腳踝或腳背",
-                "收腿也是先收髖收屁股再收回腿，不刻意彎曲膝蓋收腿(會像跆拳道)",
+                "<span class=\"key-hl\">支撐腳先轉角度</span>，穩定重心",
+                "<span class=\"key-hl\">轉髖用屁股發力帶到腳</span>，膝蓋向下扭轉多一些，膝蓋不刻意彎曲太多(會像跆拳道)",
+                "用<span class=\"key-hl\">脛骨攻擊</span>而不是腳踝或腳背",
+                "收腿也是<span class=\"key-hl\">先收髖收屁股再收回腿</span>，不刻意彎曲膝蓋收腿(會像跆拳道)",
                 "低中高的側踢技巧基本是一樣的，想要踢更高需加強柔軟度和平衡"
               ]
             },
             {
               heading: "11. 膝撞",
               items: [
-                "送髖膝蓋往前從上往下壓",
-                "手不可下掉，需護住頭部"
+                "<span class=\"key-hl\">送髖膝蓋往前從上往下壓(往前刺頂)</span>",
+                "<span class=\"key-hl\">腳尖下壓(繃直腳背)</span>，加快出膝速度，同時避免腳趾誤觸對手。",
+                "<span class=\"key-hl\">盡量彎曲膝蓋（腳跟往臀部收）</span>：縮小接觸面積，力量集中於膝尖，從“推”變成“刺穿”，減少小腿晃動漏力。",
+                "<span class=\"key-hl\">手不可下掉</span>，需護住頭部。"
               ]
             }
           ],
           en: [
             {
-                        heading: "1. Breathing",
-                        items: [
-                                    "Exhale on strikes, inhale on return; practice nose breathing instead of mouth breathing (protects jaw against impacts, keeps rhythm and steady breathing so you tire less easily)."
-                        ]
+              heading: "1. Breathing",
+              items: [
+                "Practice <span class=\"key-hl\">nose breathing</span>: exhale on strikes, inhale on return, do not use mouth (protects jaw against impacts, keeps rhythm and steady breathing so you tire less easily)."
+              ]
             },
             {
-                        heading: "2. Stance",
-                        items: [
-                                    "Guard hands tight to chin, elbows tucked to protect ribs.",
-                                    "Boxing stance is slightly narrower and bladed (easier to slip, smaller target), Muay Thai is slightly wider and squarer, MMA is in between."
-                        ]
+              heading: "2. Stance",
+              items: [
+                "Guard hands <span class=\"key-hl\">tight to chin</span>, elbows tucked to protect ribs.",
+                "Boxing stance is slightly narrower and bladed (easier to slip, smaller target), Muay Thai is slightly wider and squarer, <span class=\"key-hl\">MMA is in between</span>."
+              ]
             },
             {
-                        heading: "3. Footwork & Distance",
-                        items: [
-                                    "Never cross feet (easy to tangle while moving).",
-                                    "Avoid excessive hopping (big telegraph, exposes openings, slow landing makes slipping harder).",
-                                    "Keep movements small.",
-                                    "Do not let opponent predict actions."
-                        ]
+              heading: "3. Footwork & Distance",
+              items: [
+                "<span class=\"key-hl\">Never cross feet</span> (easy to tangle while moving).",
+                "<span class=\"key-hl\">Avoid excessive hopping</span> (big telegraph, exposes openings, slow landing makes slipping harder).",
+                "Keep movements <span class=\"key-hl\">small</span>.",
+                "Do not let opponent <span class=\"key-hl\">predict actions</span>."
+              ]
             },
             {
-                        heading: "4. Defense",
-                        items: [
-                                    "Block: slide hands up from chin tight to face and temples with no gaps (otherwise you hit yourself).",
-                                    "Slip: bend knees to shift laterally and duck, do not bend at the waist.",
-                                    "Kick check: externally rotate hip (45° angle, not straight ahead) for balance, point toes down so opponent kicks your shin."
-                        ]
+              heading: "4. Defense",
+              items: [
+                "Block: slide hands up from chin <span class=\"key-hl\">tight to face and temples with no gaps</span> (otherwise you hit yourself).",
+                "Slip: <span class=\"key-hl\">bend knees to shift laterally and duck</span>, do not bend at the waist.",
+                "Kick check: <span class=\"key-hl\">externally rotate hip (45° angle rather than straight ahead)</span> for balance; point toes down so opponent kicks your <span class=\"key-hl\">shin</span>."
+              ]
             },
             {
-                        heading: "5. Jab / Cross",
-                        items: [
-                                    "Left lead, right rear (left hand is closer in orthodox stance).",
-                                    "Range-finding, probing, feints.",
-                                    "Straight punch, rotate shoulders without leaning forward, twist hips and feet.",
-                                    "Retract straight along the same line; do not drop hands, return fast to chin guard."
-                        ]
+              heading: "5. Jab / Cross",
+              items: [
+                "Left lead, right rear (left hand is closer in orthodox stance).",
+                "Range-finding, probing, feints.",
+                "<span class=\"key-hl\">Straight punch</span>, rotate shoulders without leaning forward, twist hips and feet.",
+                "<span class=\"key-hl\">Retract straight along the same line</span>; do not drop hands, return fast to chin guard."
+              ]
             },
             {
-                        heading: "6. Hook",
-                        items: [
-                                    "Rotate from core; no big swings or reverse wind-ups.",
-                                    "Palm facing yourself (not down) to protect wrist angle and transfer more power.",
-                                    "Target ribs, not side waist; retract in a straight line."
-                        ]
+              heading: "6. Hook",
+              items: [
+                "<span class=\"key-hl\">Rotate from core</span>; no big swings or reverse wind-ups.",
+                "<span class=\"key-hl\">Palm facing yourself</span> (not down) to protect wrist angle and transfer more power.",
+                "Target <span class=\"key-hl\">ribs</span>, not side waist; retract in a straight line."
+              ]
             },
             {
-                        heading: "7. Uppercut",
-                        items: [
-                                    "Slight duck and hand tuck, elbows in, no reverse wind-up.",
-                                    "Slight knee bend, push off floor with minor torso twist, shoulders drive punch upward.",
-                                    "Target opponent chin, palm facing yourself, retract straight without dropping."
-                        ]
+              heading: "7. Uppercut",
+              items: [
+                "Slight duck and hand tuck, elbows in, <span class=\"key-hl\">no reverse wind-up</span>.",
+                "Slight knee bend, <span class=\"key-hl\">push off floor with minor torso twist</span>, shoulders drive punch upward.",
+                "Target opponent <span class=\"key-hl\">chin</span>, palm facing yourself, retract straight without dropping."
+              ]
             },
             {
-                        heading: "8. Elbow",
-                        items: [
-                                    "Used in Muay Thai and MMA, not boxing.",
-                                    "Short range, high damage.",
-                                    "One hand guards temple; striking arm stabilizes under chin then rotates core, hips, shoulders, and elbow."
-                        ]
+              heading: "8. Elbow",
+              items: [
+                "Used in Muay Thai and MMA, not boxing.",
+                "Short range, high damage.",
+                "One hand <span class=\"key-hl\">guards temple</span>; striking arm stabilizes under chin then <span class=\"key-hl\">rotates core, hips, shoulders, and elbow</span>."
+              ]
             },
             {
-                        heading: "9. Front Kick (Pending Instruction)",
-                        items: [
-                                    "No course details recorded yet."
-                        ]
+              heading: "9. Front Kick (Pending Instruction)",
+              items: [
+                "No course details recorded yet."
+              ]
             },
             {
-                        heading: "10. Side Kick",
-                        items: [
-                                    "Pivot support foot first to stabilize balance.",
-                                    "Rotate hip and drive with glutes into the kick, twist knee downward more without over-bending knee (otherwise looks like Taekwondo).",
-                                    "Strike with shin, not ankle or instep.",
-                                    "Chamber/retract by pulling hip and glutes first, not over-bending knee.",
-                                    "Low, mid, and high side kicks share the same mechanics; higher kicks need flexibility and balance."
-                        ]
+              heading: "10. Side Kick",
+              items: [
+                "<span class=\"key-hl\">Pivot support foot first</span> to stabilize balance.",
+                "<span class=\"key-hl\">Rotate hip and drive with glutes into the kick</span>, twist knee downward more without over-bending knee (otherwise looks like Taekwondo).",
+                "Strike with <span class=\"key-hl\">shin</span>, not ankle or instep.",
+                "Chamber/retract by <span class=\"key-hl\">pulling hip and glutes first</span>, not over-bending knee.",
+                "Low, mid, and high side kicks share the same mechanics; higher kicks need flexibility and balance."
+              ]
             },
             {
-                        heading: "11. Knee",
-                        items: [
-                                    "Drive hip and press knee forward from top to bottom.",
-                                    "Do not drop hands; keep protecting the head."
-                        ]
+              heading: "11. Knee",
+              items: [
+                "<span class=\"key-hl\">Drive hip and press knee forward from top to bottom (forward piercing thrust)</span>.",
+                "<span class=\"key-hl\">Point toes down (extend instep)</span> to speed up knee strike and avoid toes catching opponent.",
+                "<span class=\"key-hl\">Bend knee as tightly as possible (heel tucked to glutes)</span>: shrinks contact area, concentrates power at knee tip, turns a \"push\" into a \"pierce\", and reduces shin wobble/power leak.",
+                "<span class=\"key-hl\">Do not drop hands</span>; keep protecting the head."
+              ]
             }
-],
+          ],
           pt: [
             {
-                        heading: "1. Respiração",
-                        items: [
-                                    "Expire ao golpear e inspire ao voltar; use respiração nasal em vez da boca (protege o queixo contra impactos, mantém o ritmo e evita cansaço precoce)."
-                        ]
+              heading: "1. Respiração",
+              items: [
+                "Use <span class=\"key-hl\">respiração nasal</span>: expire ao golpear, inspire ao voltar, não use a boca (protege o queixo contra impactos, mantém o ritmo e evita cansaço precoce)."
+              ]
             },
             {
-                        heading: "2. Base",
-                        items: [
-                                    "Mãos coladas no queixo e cotovelos fechados para proteger as costelas.",
-                                    "Boxe mais estreito e angulado (facilita esquiva e reduz área), Muay Thai mais aberto e frontal, MMA no meio-termo."
-                        ]
+              heading: "2. Base",
+              items: [
+                "Mãos <span class=\"key-hl\">coladas no queixo</span> e cotovelos fechados para proteger as costelas.",
+                "Boxe mais estreito e angulado (facilita esquiva e reduz área), Muay Thai mais aberto e frontal, <span class=\"key-hl\">MMA no meio-termo</span>."
+              ]
             },
             {
-                        heading: "3. Distância e Deslocamento",
-                        items: [
-                                    "Nunca cruze os pés (fácil embolar ao mover).",
-                                    "Evite saltos repetidos (movimento grande, expõe brechas e pouso lento dificulta esquivar).",
-                                    "Mantenha deslocamentos curtos.",
-                                    "Não deixe o oponente prever suas ações."
-                        ]
+              heading: "3. Distância e Deslocamento",
+              items: [
+                "<span class=\"key-hl\">Nunca cruze os pés</span> (fácil embolar ao mover).",
+                "<span class=\"key-hl\">Evite saltos repetidos</span> (movimento grande, expõe brechas e pouso lento dificulta esquivar).",
+                "Mantenha <span class=\"key-hl\">deslocamentos curtos</span>.",
+                "Não deixe o oponente <span class=\"key-hl\">prever suas ações</span>."
+              ]
             },
             {
-                        heading: "4. Defesa",
-                        items: [
-                                    "Bloqueio: deslize as mãos do queixo coladas no rosto e têmporas, sem brechas (senão você se acerta).",
-                                    "Esquiva: dobre os joelhos para deslocar e mergulhar; não dobre na cintura.",
-                                    "Defesa de chute: gire o quadril para fora (45°, não de frente) para manter equilíbrio, ponta do pé para baixo para o chute pegar na canela."
-                        ]
+              heading: "4. Defesa",
+              items: [
+                "Bloqueio: deslize as mãos do queixo <span class=\"key-hl\">coladas no rosto e têmporas, sem brechas</span> (senão você se acerta).",
+                "Esquiva: <span class=\"key-hl\">dobre os joelhos para deslocar e mergulhar</span>; não dobre na cintura.",
+                "Defesa de chute: <span class=\"key-hl\">gire o quadril para fora (45° em vez de frente)</span> para manter equilíbrio; ponta do pé para baixo para o chute pegar na <span class=\"key-hl\">canela</span>."
+              ]
             },
             {
-                        heading: "5. Jab / Direto",
-                        items: [
-                                    "Esquerda na frente, direita atrás (mão esquerda mais próxima na base destro).",
-                                    "Medir distância, testar, fintas.",
-                                    "Soco reto, gire os ombros sem inclinar o tronco à frente, gire quadril e pés.",
-                                    "Recolha na mesma linha reta; não baixe a mão, volte rápido ao queixo."
-                        ]
+              heading: "5. Jab / Direto",
+              items: [
+                "Esquerda na frente, direita atrás (mão esquerda mais próxima na base destro).",
+                "Medir distância, testar, fintas.",
+                "<span class=\"key-hl\">Soco reto</span>, gire os ombros sem inclinar o tronco à frente, gire quadril e pés.",
+                "<span class=\"key-hl\">Recolha na mesma linha reta</span>; não baixe a mão, volte rápido ao queixo."
+              ]
             },
             {
-                        heading: "6. Cruzado / Gancho",
-                        items: [
-                                    "Gire a partir do core; sem movimento exagerado nem recuo contrário (sem telegrafar).",
-                                    "Palma voltada para si (não para baixo) para proteger o punho e transmitir mais força.",
-                                    "Alvo nas costelas, não na cintura lateral; recolha em linha reta."
-                        ]
+              heading: "6. Cruzado / Gancho",
+              items: [
+                "<span class=\"key-hl\">Gire a partir do core</span>; sem movimento exagerado nem recuo contrário (sem telegrafar).",
+                "<span class=\"key-hl\">Palma voltada para si</span> (não para baixo) para proteger o punho e transmitir mais força.",
+                "Alvo nas <span class=\"key-hl\">costelas</span>, não na cintura lateral; recolha em linha reta."
+              ]
             },
             {
-                        heading: "7. Uppercut",
-                        items: [
-                                    "Leve mergulho e recolhimento com cotovelos fechados, sem telegrafar.",
-                                    "Leve flexão dos joelhos, empurre o chão com leve giro do tronco e ombros projetando o golpe para cima.",
-                                    "Alvo no queixo, palma voltada para si, recolha reto sem baixar."
-                        ]
+              heading: "7. Uppercut",
+              items: [
+                "Leve mergulho e recolhimento com cotovelos fechados, <span class=\"key-hl\">sem telegrafar</span>.",
+                "Leve flexão dos joelhos, <span class=\"key-hl\">empurre o chão com leve giro do tronco</span> e ombros projetando o golpe para cima.",
+                "Alvo no <span class=\"key-hl\">queixo</span>, palma voltada para si, recolha reto sem baixar."
+              ]
             },
             {
-                        heading: "8. Cotovelo",
-                        items: [
-                                    "Usado em Muay Thai e MMA, não no boxe.",
-                                    "Curta distância, alto dano.",
-                                    "Uma mão protege a têmpora; braço de ataque firma sob o queixo e gira core, quadril, ombros e cotovelo."
-                        ]
+              heading: "8. Cotovelo",
+              items: [
+                "Usado em Muay Thai e MMA, não no boxe.",
+                "Curta distância, alto dano.",
+                "Uma mão <span class=\"key-hl\">protege a têmpora</span>; braço de ataque firma sob o queixo e <span class=\"key-hl\">gira core, quadril, ombros e cotovelo</span>."
+              ]
             },
             {
-                        heading: "9. Chute Frontal (Aguardando Aula)",
-                        items: [
-                                    "Ainda não há detalhes registrados da aula."
-                        ]
+              heading: "9. Chute Frontal (Aguardando Aula)",
+              items: [
+                "Ainda não há detalhes registrados da aula."
+              ]
             },
             {
-                        heading: "10. Chute Lateral",
-                        items: [
-                                    "Gire o pé de apoio primeiro para firmar o equilíbrio.",
-                                    "Gire o quadril e use o glúteo para levar a perna, girando mais o joelho para baixo sem dobrar demais (senão parece Taekwondo).",
-                                    "Acerte com a canela, não com tornozelo ou peito do pé.",
-                                    "Recolha puxando quadril e glúteo primeiro, sem dobrar excessivamente o joelho.",
-                                    "A mecânica base é igual para baixo, médio e alto; chutes mais altos exigem flexibilidade e equilíbrio."
-                        ]
+              heading: "10. Chute Lateral",
+              items: [
+                "<span class=\"key-hl\">Gire o pé de apoio primeiro</span> para firmar o equilíbrio.",
+                "<span class=\"key-hl\">Gire o quadril e use o glúteo para levar a perna</span>, girando mais o joelho para baixo sem dobrar demais (senão parece Taekwondo).",
+                "Acerte com a <span class=\"key-hl\">canela</span>, não com tornozelo ou peito do pé.",
+                "Recolha <span class=\"key-hl\">puxando quadril e glúteo primeiro</span>, sem dobrar excessivamente o joelho.",
+                "A mecânica base é igual para baixo, médio e alto; chutes mais altos exigem flexibilidade e equilíbrio."
+              ]
             },
             {
-                        heading: "11. Joelho",
-                        items: [
-                                    "Projete o quadril e pressione o joelho de cima para baixo.",
-                                    "Não baixe as mãos; mantenha a cabeça protegida."
-                        ]
+              heading: "11. Joelho",
+              items: [
+                "<span class=\"key-hl\">Projete o quadril e pressione o joelho de cima para baixo (perfurando à frente)</span>.",
+                "<span class=\"key-hl\">Ponta do pé para baixo (peito do pé esticado)</span> para acelerar a joelhada e evitar que os dedos acertem o oponente por engano.",
+                "<span class=\"key-hl\">Dobre o joelho ao máximo (calcanhar no glúteo)</span>: reduz a área de contato, concentra força na ponta do joelho, transforma \"empurrão\" em \"perfuração\" e evita perda de força.",
+                "<span class=\"key-hl\">Não baixe as mãos</span>; mantenha a cabeça protegida."
+              ]
             }
-]
+          ]
         }
       },
       {
@@ -1477,89 +1512,44 @@
         title: { zh: "MMA賽制規則", en: "MMA Rules", pt: "Regras de MMA" },
         sections: {
           zh: [
+            { heading: "1. 場地及裝備", items: ["（文件標題列有此節，目前無細項內容。）"] },
+            { heading: "2. 勝負判定方式", items: ["（文件標題列有此節，目前無細項內容。）"] },
+            { heading: "3. 計分規則", items: ["（文件標題列有此節，目前無細項內容。）"] },
             {
-                        heading: "1. 場地及裝備",
-                        items: [
-                                    "（文件標題列有此節，目前無細項內容。）"
-                        ]
-            },
-            {
-                        heading: "2. 勝負判定方式",
-                        items: [
-                                    "決勝順序：降伏勝 ＞ 總分"
-                        ]
-            },
-            {
-                        heading: "3. 計分規則",
-                        items: [
-                                    "4 分：騎乘位（Mount）、拿背控制（Back Control)",
-                                    "3 分：過防架（Guard Pass）",
-                                    "2 分：抱摔（Takedown）、翻轉（Sweep）"
-                        ]
-            },
-            {
-                        heading: "4. 常見犯規",
-                        items: [
-                                    "（文件標題列有此節，目前無細項內容。）"
-                        ]
+              heading: "4. 常見犯規",
+              items: [
+                "<span class=\"key-hl\">禁打部位</span>：後腦(頭部耳朵後半部)、脊椎、喉嚨／氣管、鼠蹊部（男女皆適用)。",
+                "對手倒地、<span class=\"key-hl\">地面狀態三點觸地就不可踢擊對手</span>",
+                "<span class=\"key-hl\">抓握與干擾</span>：插眼、手指伸向臉部／眼窩、咬人、吐口水、抓頭髮、拉嘴角、鼻孔、抓對手手套(自己的可以)／抓籠網。"
+              ]
             }
-],
+          ],
           en: [
+            { heading: "1. Venue & Equipment", items: ["(Section header in document; no sub-items recorded yet.)"] },
+            { heading: "2. Decision / Outcome Order", items: ["(Section header in document; no sub-items recorded yet.)"] },
+            { heading: "3. Scoring Rules", items: ["(Section header in document; no sub-items recorded yet.)"] },
             {
-                        heading: "1. Venue & Equipment",
-                        items: [
-                                    "(Section header in document; no sub-items recorded yet.)"
-                        ]
-            },
-            {
-                        heading: "2. Decision / Outcome Order",
-                        items: [
-                                    "Tiebreaker order: Submission > Total Points"
-                        ]
-            },
-            {
-                        heading: "3. Scoring Rules",
-                        items: [
-                                    "4 pts: Mount, Back Control",
-                                    "3 pts: Guard Pass",
-                                    "2 pts: Takedown, Sweep"
-                        ]
-            },
-            {
-                        heading: "4. Common Fouls",
-                        items: [
-                                    "(Section header in document; no sub-items recorded yet.)"
-                        ]
+              heading: "4. Common Fouls",
+              items: [
+                "<span class=\"key-hl\">Illegal strike targets</span>: back of the head (behind the ears), spine, throat/windpipe, groin (applies to both men and women).",
+                "When opponent is downed (<span class=\"key-hl\">three points of contact on the ground, kicking opponent is illegal</span>).",
+                "<span class=\"key-hl\">Grabbing & interference</span>: eye pokes, fingers extended toward face/eye sockets, biting, spitting, hair pulling, fish-hooking mouth/nostrils, grabbing opponent's gloves (own gloves allowed) / grabbing the fence."
+              ]
             }
-],
+          ],
           pt: [
+            { heading: "1. Arena e Equipamento", items: ["(Título de seção no documento; sem itens detalhados ainda.)"] },
+            { heading: "2. Critério de Vitória", items: ["(Título de seção no documento; sem itens detalhados ainda.)"] },
+            { heading: "3. Regras de Pontuação", items: ["(Título de seção no documento; sem itens detalhados ainda.)"] },
             {
-                        heading: "1. Arena e Equipamento",
-                        items: [
-                                    "(Título de seção no documento; sem itens detalhados ainda.)"
-                        ]
-            },
-            {
-                        heading: "2. Critério de Vitória",
-                        items: [
-                                    "Ordem de desempate: Finalização > Pontos Totais"
-                        ]
-            },
-            {
-                        heading: "3. Regras de Pontuação",
-                        items: [
-                                    "4 pts: Montada, Controle de Costas",
-                                    "3 pts: Passagem de Guarda",
-                                    "2 pts: Queda, Raspagem"
-                        ]
-            },
-            {
-                        heading: "4. Faltas Comuns",
-                        items: [
-                                    "(Título de seção no documento; sem itens detalhados ainda.)"
-                        ]
+              heading: "4. Faltas Comuns",
+              items: [
+                "<span class=\"key-hl\">Áreas proibidas</span>: nuca (atrás das orelhas), coluna, garganta/traqueia, virilha (válido para homens e mulheres).",
+                "Quando o oponente está no chão (<span class=\"key-hl\">três apoios no solo, é proibido chutar o oponente</span>).",
+                "<span class=\"key-hl\">Agarramentos e interferências</span>: dedo no olho, dedos em direção ao rosto/olhos, morder, cuspir, puxar cabelo, puxar canto da boca/narinas, segurar a luva do oponente (a própria é permitida) / segurar a grade."
+              ]
             }
-]
+          ]
         }
       },
       {
@@ -1571,72 +1561,74 @@
             {
               heading: "1. 中心站位",
               items: [
-                "站在八角龍正中間擁有絕對優勢，小幅度角度旋轉就可讓對手在移動上吃力",
-                "中心有主攻權讓對手要不斷側移退後閃躲",
-                "外圈防守方不可往後退兩步，高機率被對手前衝撞擊倒抱摔"
+                "站在<span class=\"key-hl\">八角龍正中間擁有絕對優勢</span>，小幅度角度旋轉就可讓對手在移動上吃力",
+                "中心有<span class=\"key-hl\">主攻權</span>讓對手要不斷側移退後閃躲",
+                "外圈防守方<span class=\"key-hl\">不可往後退兩步</span>，高機率被對手前衝撞擊倒抱摔"
               ]
             },
             {
-              heading: "2. 籠邊站位",
+              heading: "2. 籠邊站位(待補)",
               items: [
-                "攻擊方用Underhook內勾控制對手上半身，面朝對手方向，腳膝蓋固定在對手雙腳中間屈膝重心往前往下，頭貼對方下巴，另一手控制手腕，全身壓制防止對方逃脫",
-                "攻擊方可以用膝撞、單腿或雙腿抱摔(降重心不可彎腰)",
-                "被壓制方須脫離籠邊設法反壓制，身體微前傾，雙腳緊貼籠邊膝蓋微屈，腳尖不朝前(易被放倒)",
-                "推對方頸部反轉攻防位置"
+                "攻擊方用<span class=\"key-hl\">Underhook內勾</span>控制對手上半身，面朝對手方向，腳膝蓋固定在對手雙腳中間屈膝重心往前往下，<span class=\"key-hl\">頭貼對方下巴，另一手控制手腕</span>，全身壓制防止對方逃脫",
+                "攻擊方可以用膝撞、單腿或雙腿抱摔(<span class=\"key-hl\">降重心不可彎腰</span>)",
+                "被壓制方須脫離籠邊設法反壓制，身體微前傾，雙腳緊貼籠邊膝蓋微屈，<span class=\"key-hl\">腳尖不朝前(易被放倒)</span>",
+                "<span class=\"key-hl\">推對方頸部</span>反轉攻防位置",
+                "？？？"
               ]
             },
-            { heading: "3. 環繞攻擊", items: ["（文件標題列有此節，目前無細項內容。）"] }
+            {
+              heading: "3. 環繞攻擊(待補)",
+              items: ["（文件標題列有此節，目前無細項內容。）"]
+            }
           ],
           en: [
             {
-                        heading: "1. Center Control",
-                        items: [
-                                    "Holding the exact center of the octagon gives a major advantage; small angle rotations make opponent movement difficult.",
-                                    "Center grants initiative, forcing opponent to circle, retreat, and evade constantly.",
-                                    "Outside defender must not step straight back twice—high risk of being blitz-takedowned."
-                        ]
+              heading: "1. Center Control",
+              items: [
+                "Holding the <span class=\"key-hl\">exact center of the octagon gives a major advantage</span>; small angle rotations make opponent movement difficult.",
+                "Center grants <span class=\"key-hl\">initiative</span>, forcing opponent to circle, retreat, and evade constantly.",
+                "Outside defender <span class=\"key-hl\">must not step straight back twice</span>—high risk of being blitz-takedowned."
+              ]
             },
             {
-                        heading: "2. Cage Control",
-                        items: [
-                                    "Attacker uses underhook to control upper body, faces opponent, wedges knees between opponent legs with knees bent and weight forward/down, head against chin, other hand controls wrist, full-body pin to prevent escape.",
-                                    "Attacker can throw knees, single-leg, or double-leg takedowns (drop level, do not bend at waist).",
-                                    "Pinned defender must clear the cage and reverse: slight forward lean, feet tight to cage with knees slightly bent, toes not pointing straight ahead (easy to trip).",
-                                    "Push opponent neck to reverse offense/defense position."
-                        ]
+              heading: "2. Cage Control (To Be Updated)",
+              items: [
+                "Attacker uses <span class=\"key-hl\">underhook</span> to control upper body, faces opponent, wedges knees between opponent legs with knees bent and weight forward/down, <span class=\"key-hl\">head against chin, other hand controls wrist</span>, full-body pin to prevent escape.",
+                "Attacker can throw knees, single-leg, or double-leg takedowns (<span class=\"key-hl\">drop level, do not bend at waist</span>).",
+                "Pinned defender must clear the cage and reverse: slight forward lean, feet tight to cage with knees slightly bent, <span class=\"key-hl\">toes not pointing straight ahead (easy to trip)</span>.",
+                "<span class=\"key-hl\">Push opponent neck</span> to reverse offense/defense position.",
+                "???"
+              ]
             },
             {
-                        heading: "3. Circling Attacks",
-                        items: [
-                                    "(Section header in document; no sub-items recorded yet.)"
-                        ]
+              heading: "3. Circling Attacks (To Be Updated)",
+              items: ["(Section header in document; no sub-items recorded yet.)"]
             }
-],
+          ],
           pt: [
             {
-                        heading: "1. Controle do Centro",
-                        items: [
-                                    "Ocupar o centro do octógono dá vantagem absoluta; pequenos giros de ângulo dificultam o deslocamento do oponente.",
-                                    "O centro dá iniciativa, obrigando o oponente a circular, recuar e esquivar o tempo todo.",
-                                    "Quem defende fora não deve recuar dois passos retos—alto risco de ser atropelado e quedado."
-                        ]
+              heading: "1. Controle do Centro",
+              items: [
+                "Ocupar o <span class=\"key-hl\">centro do octógono dá vantagem absoluta</span>; pequenos giros de ângulo dificultam o deslocamento do oponente.",
+                "O centro dá <span class=\"key-hl\">iniciativa</span>, obrigando o oponente a circular, recuar e esquivar o tempo todo.",
+                "Quem defende fora <span class=\"key-hl\">não deve recuar dois passos retos</span>—alto risco de ser atropelado e quedado."
+              ]
             },
             {
-                        heading: "2. Controle na Grade",
-                        items: [
-                                    "Atacante usa underhook para controlar o tronco, de frente para o oponente, cunha os joelhos entre as pernas com peso à frente/baixo, cabeça no queixo, outra mão controla o punho e pressiona o corpo todo.",
-                                    "Atacante pode usar joelhadas, single-leg ou double-leg (baixar o nível sem curvar a coluna).",
-                                    "Quem está preso deve sair da grade e inverter: leve inclinação à frente, pés colados na grade com joelhos semiflexionados, pontas dos pés não viradas para frente (fácil derrubar).",
-                                    "Empurre o pescoço do oponente para inverter a posição."
-                        ]
+              heading: "2. Controle na Grade (A Completar)",
+              items: [
+                "Atacante usa <span class=\"key-hl\">underhook</span> para controlar o tronco, de frente para o oponente, cunha os joelhos entre as pernas com peso à frente/baixo, <span class=\"key-hl\">cabeça no queixo, outra mão controla o punho</span> e pressiona o corpo todo.",
+                "Atacante pode usar joelhadas, single-leg ou double-leg (<span class=\"key-hl\">baixar o nível sem curvar a coluna</span>).",
+                "Quem está preso deve sair da grade e inverter: leve inclinação à frente, pés colados na grade com joelhos semiflexionados, <span class=\"key-hl\">pontas dos pés não viradas para frente (fácil derrubar)</span>.",
+                "<span class=\"key-hl\">Empurre o pescoço do oponente</span> para inverter a posição.",
+                "???"
+              ]
             },
             {
-                        heading: "3. Ataques Circulando",
-                        items: [
-                                    "(Título de seção no documento; sem itens detalhados ainda.)"
-                        ]
+              heading: "3. Ataques Circulando (A Completar)",
+              items: ["(Título de seção no documento; sem itens detalhados ainda.)"]
             }
-]
+          ]
         }
       },
       {
@@ -1662,36 +1654,36 @@
           ],
           en: [
             {
-                        heading: "1. Check & Punch",
-                        items: [
-                                    "Lift checking leg to 45° with toes pointed down.",
-                                    "Plant back down, rotate shoulder, and throw punch."
-                        ]
+              heading: "1. Check & Punch",
+              items: [
+                "Lift checking leg to 45° with toes pointed down.",
+                "Plant back down, rotate shoulder, and throw punch."
+              ]
             },
             {
-                        heading: "2. Resistance Band Explosive Drill",
-                        items: [
-                                    "Distance: anchor band to post and walk forward until taut.",
-                                    "Punching hand grips band; rotate hips, feet, and shoulders without dropping torso, mimicking punch motion without throwing."
-                        ]
+              heading: "2. Resistance Band Explosive Drill",
+              items: [
+                "Distance: anchor band to post and walk forward until taut.",
+                "Punching hand grips band; rotate hips, feet, and shoulders without dropping torso, mimicking punch motion without throwing."
+              ]
             }
-],
+          ],
           pt: [
             {
-                        heading: "1. Defesa e Soco",
-                        items: [
-                                    "Eleve a perna de bloqueio a 45° com a ponta do pé para baixo.",
-                                    "Apoie de volta, gire o ombro e solte o soco."
-                        ]
+              heading: "1. Defesa e Soco",
+              items: [
+                "Eleve a perna de bloqueio a 45° com a ponta do pé para baixo.",
+                "Apoie de volta, gire o ombro e solte o soco."
+              ]
             },
             {
-                        heading: "2. Explosão com Elástico",
-                        items: [
-                                    "Distância: prenda o elástico no poste e avance até tensionar.",
-                                    "Mão do golpe segura o elástico; gire quadril, pés e ombros sem baixar o tronco, simulando o soco sem golpear."
-                        ]
+              heading: "2. Explosão com Elástico",
+              items: [
+                "Distância: prenda o elástico no poste e avance até tensionar.",
+                "Mão do golpe segura o elástico; gire quadril, pés e ombros sem baixar o tronco, simulando o soco sem golpear."
+              ]
             }
-]
+          ]
         }
       },
       {
@@ -1722,50 +1714,50 @@
           ],
           en: [
             {
-                        heading: "1. In-Place Shrimp Escape",
-                        items: [
-                                    "Bridge hips off floor with soles flat.",
-                                    "Turn to side, push off foot, drive hips back/laterally, drop body down.",
-                                    "Use legs and hips to recover to starting posture; switch sides."
-                        ]
+              heading: "1. In-Place Shrimp Escape",
+              items: [
+                "Bridge hips off floor with soles flat.",
+                "Turn to side, push off foot, drive hips back/laterally, drop body down.",
+                "Use legs and hips to recover to starting posture; switch sides."
+              ]
             },
             {
-                        heading: "2. In-Place Floor Spin",
-                        items: [
-                                    "Lift and shift hips toward rotation direction then set down; immediately follow with upper body to keep spinning."
-                        ]
+              heading: "2. In-Place Floor Spin",
+              items: [
+                "Lift and shift hips toward rotation direction then set down; immediately follow with upper body to keep spinning."
+              ]
             },
             {
-                        heading: "3. Lateral Floor Movement",
-                        items: [
-                                    "Move like a tripod chair (two shoulders, one hip).",
-                                    "Shift hips forward first; as shoulders lift, swing opposite inside shoulder far across and land before lowering front shoulder to stabilize."
-                        ]
+              heading: "3. Lateral Floor Movement",
+              items: [
+                "Move like a tripod chair (two shoulders, one hip).",
+                "Shift hips forward first; as shoulders lift, swing opposite inside shoulder far across and land before lowering front shoulder to stabilize."
+              ]
             }
-],
+          ],
           pt: [
             {
-                        heading: "1. Fuga de Quadril no Lugar",
-                        items: [
-                                    "Ponte tirando o quadril do chão com solas apoiadas.",
-                                    "Vire de lado, empurre com o pé, jogue o quadril para trás/lado e baixe o corpo.",
-                                    "Recupere com pernas e quadril para a base inicial; troque de lado."
-                        ]
+              heading: "1. Fuga de Quadril no Lugar",
+              items: [
+                "Ponte tirando o quadril do chão com solas apoiadas.",
+                "Vire de lado, empurre com o pé, jogue o quadril para trás/lado e baixe o corpo.",
+                "Recupere com pernas e quadril para a base inicial; troque de lado."
+              ]
             },
             {
-                        heading: "2. Giro no Solo no Lugar",
-                        items: [
-                                    "Eleve e desloque o quadril na direção do giro e apoie; em seguida mova o tronco para continuar girando."
-                        ]
+              heading: "2. Giro no Solo no Lugar",
+              items: [
+                "Eleve e desloque o quadril na direção do giro e apoie; em seguida mova o tronco para continuar girando."
+              ]
             },
             {
-                        heading: "3. Deslocamento Lateral no Solo",
-                        items: [
-                                    "Como cadeira em tripé (dois ombros, um quadril).",
-                                    "Mova o quadril à frente primeiro; ao subir os ombros, leve o ombro interno oposto bem à frente e apoie antes de baixar o ombro frontal para estabilizar."
-                        ]
+              heading: "3. Deslocamento Lateral no Solo",
+              items: [
+                "Como cadeira em tripé (dois ombros, um quadril).",
+                "Mova o quadril à frente primeiro; ao subir os ombros, leve o ombro interno oposto bem à frente e apoie antes de baixar o ombro frontal para estabilizar."
+              ]
             }
-]
+          ]
         }
       }
     ];
@@ -1797,112 +1789,112 @@
         sections: {
           zh: [
             {
-                        heading: "1. 下位槓桿掃摔01（Open Guard Lever Sweep）",
-                        items: [
-                                    "起始位：位於下方（Open Guard），對手站姿。",
-                                    "雙腳抵住對手髖部，雙手抓握袖口(反抓)；做蝦子（Shrimp）調整角度，右腳勾住對手右側手臂。",
-                                    "建立槓桿：一手控制對手腳踝／褲管，膝蓋切入胯下建立支點。",
-                                    "右腳抽出並放入左膝與對手右側腳內側卡位。",
-                                    "收尾：利用雙腿與髖部槓桿將對手扳倒，順勢跟進上位控制。"
-                        ]
+              heading: "1. 下位槓桿掃摔01（Open Guard Lever Sweep）",
+              items: [
+                "起始位：位於下方（Open Guard），對手站姿。",
+                "雙腳抵住對手髖部，<span class=\"key-hl\">雙手抓握袖口(反抓)</span>；做蝦子（Shrimp）調整角度，右腳勾住對手右側手臂。",
+                "建立槓桿：一手控制對手腳踝／褲管，<span class=\"key-hl\">膝蓋切入胯下建立支點</span>。",
+                "右腳抽出並放入<span class=\"key-hl\">左膝與對手右側腳內側卡位</span>。",
+                "收尾：利用雙腿與髖部槓桿將對手扳倒，順勢跟進上位控制。"
+              ]
             },
             {
-                        heading: "2. 下位槓桿掃摔02（Open Guard Lever Sweep）",
-                        items: [
-                                    "起始位：位於下方（Open Guard），對手站姿。",
-                                    "雙腳抵住對手髖部，雙手抓握袖口(反抓)；做蝦子（Shrimp）調整角度，右腳勾住對手右側手臂。",
-                                    "建立槓桿：一手控制對手腳踝／褲管，膝蓋切入胯下建立支點。",
-                                    "收尾：利用雙腿與髖部槓桿將對手扳倒，順勢跟進上位控制。"
-                        ]
+              heading: "2. 下位槓桿掃摔02（Open Guard Lever Sweep）",
+              items: [
+                "起始位：位於下方（Open Guard），對手站姿。",
+                "雙腳抵住對手髖部，<span class=\"key-hl\">雙手抓握袖口(反抓)</span>；做蝦子（Shrimp）調整角度，右腳勾住對手右側手臂。",
+                "建立槓桿：一手控制對手腳踝／褲管，<span class=\"key-hl\">膝蓋切入胯下建立支點</span>。",
+                "收尾：利用雙腿與髖部槓桿將對手扳倒，順勢跟進上位控制。"
+              ]
             },
             {
-                        heading: "3. 破下位槓桿掃摔02",
-                        items: [
-                                    "起始位：位於上方，對手躺姿。",
-                                    "當對手左邊腳勾住右手時，下壓他的腳，繞過解鎖。",
-                                    "順勢側身切入身體下壓雙腿張開控制，不可坐地。"
-                        ]
+              heading: "3. 破下位槓桿掃摔02",
+              items: [
+                "起始位：位於上方，對手躺姿。",
+                "當對手左邊腳勾住左手時，<span class=\"key-hl\">下壓他的腳，繞過解鎖。(先解鎖上方的腳)</span>",
+                "順勢側身切入身體下壓雙腿張開控制，<span class=\"key-hl\">不可坐地</span>。"
+              ]
             },
             {
-                        heading: "4. 側向控制雙腿邏輯",
-                        items: [
-                                    "不併攏、不坐地，前後錯開紮穩基底",
-                                    "靠近對手髖側的腳在前下方(支撐基底)，距離較遠的在後上方(防翻推)"
-                        ]
+              heading: "4. 側向控制雙腿邏輯",
+              items: [
+                "<span class=\"key-hl\">不併攏、不坐地</span>，前後錯開紮穩基底",
+                "靠近對手髖側的腳在<span class=\"key-hl\">前下方(支撐基底)</span>，距離較遠的在<span class=\"key-hl\">後上方(防翻推)</span>"
+              ]
             }
-],
+          ],
           en: [
             {
-                        heading: "1. Open Guard Lever Sweep 01",
-                        items: [
-                                    "Start: bottom (Open Guard), opponent standing.",
-                                    "Feet on opponent hips, reverse cuff grips; shrimp to adjust angle, hook opponent right arm with right leg.",
-                                    "Build lever: one hand controls ankle/pant leg, wedge knee into crotch as fulcrum.",
-                                    "Extract right leg and place between left knee and inner side of opponent right leg.",
-                                    "Finish: use legs and hip lever to tip opponent and follow into top control."
-                        ]
+              heading: "1. Open Guard Lever Sweep 01",
+              items: [
+                "Start: bottom (Open Guard), opponent standing.",
+                "Feet on opponent hips, <span class=\"key-hl\">reverse cuff grips</span>; shrimp to adjust angle, hook opponent right arm with right leg.",
+                "Build lever: one hand controls ankle/pant leg, <span class=\"key-hl\">wedge knee into crotch as fulcrum</span>.",
+                "Extract right leg and place between <span class=\"key-hl\">left knee and inner side of opponent right leg</span>.",
+                "Finish: use legs and hip lever to tip opponent and follow into top control."
+              ]
             },
             {
-                        heading: "2. Open Guard Lever Sweep 02",
-                        items: [
-                                    "Start: bottom (Open Guard), opponent standing.",
-                                    "Feet on opponent hips, reverse cuff grips; shrimp to adjust angle, hook opponent right arm with right leg.",
-                                    "Build lever: one hand controls ankle/pant leg, wedge knee into crotch as fulcrum.",
-                                    "Finish: use legs and hip lever to tip opponent and follow into top control."
-                        ]
+              heading: "2. Open Guard Lever Sweep 02",
+              items: [
+                "Start: bottom (Open Guard), opponent standing.",
+                "Feet on opponent hips, <span class=\"key-hl\">reverse cuff grips</span>; shrimp to adjust angle, hook opponent right arm with right leg.",
+                "Build lever: one hand controls ankle/pant leg, <span class=\"key-hl\">wedge knee into crotch as fulcrum</span>.",
+                "Finish: use legs and hip lever to tip opponent and follow into top control."
+              ]
             },
             {
-                        heading: "3. Defeating Open Guard Lever Sweep 02",
-                        items: [
-                                    "Start: top, opponent supine.",
-                                    "When opponent left leg hooks your right arm, press leg down and circle around to unlock.",
-                                    "Cut laterally into side control with body pressure and open legs; do not sit."
-                        ]
+              heading: "3. Defeating Open Guard Lever Sweep 02",
+              items: [
+                "Start: top, opponent supine.",
+                "When opponent left leg hooks your left hand, <span class=\"key-hl\">press leg down and circle around to unlock (unlock the top leg first)</span>.",
+                "Cut laterally into side control with body pressure and open legs; <span class=\"key-hl\">do not sit</span>."
+              ]
             },
             {
-                        heading: "4. Side Control Leg Base Logic",
-                        items: [
-                                    "Do not bring feet together or sit; stagger front/back for a solid base.",
-                                    "Hip-side leg lower/forward (support base), far-side leg higher/back (anti-reversal)."
-                        ]
+              heading: "4. Side Control Leg Base Logic",
+              items: [
+                "<span class=\"key-hl\">Do not bring feet together or sit</span>; stagger front/back for a solid base.",
+                "Hip-side leg <span class=\"key-hl\">lower/forward (support base)</span>, far-side leg <span class=\"key-hl\">higher/back (anti-reversal)</span>."
+              ]
             }
-],
+          ],
           pt: [
             {
-                        heading: "1. Raspagem de Alavanca na Guarda Aberta 01",
-                        items: [
-                                    "Início: por baixo (Open Guard), oponente em pé.",
-                                    "Pés no quadril, pegada reversa nos punhos; faça shrimp para ajustar ângulo e ganche o braço direito com a perna direita.",
-                                    "Alavanca: uma mão controla tornozelo/calça, cunhe o joelho como ponto de apoio.",
-                                    "Tire a perna direita e encaixe entre o joelho esquerdo e a parte interna da perna direita do oponente.",
-                                    "Finalização: use pernas e alavanca de quadril para derrubar e acompanhar no controle por cima."
-                        ]
+              heading: "1. Raspagem de Alavanca na Guarda Aberta 01",
+              items: [
+                "Início: por baixo (Open Guard), oponente em pé.",
+                "Pés no quadril, <span class=\"key-hl\">pegada reversa nos punhos</span>; faça shrimp para ajustar ângulo e ganche o braço direito com a perna direita.",
+                "Alavanca: uma mão controla tornozelo/calça, <span class=\"key-hl\">cunhe o joelho como ponto de apoio</span>.",
+                "Tire a perna direita e encaixe entre o <span class=\"key-hl\">joelho esquerdo e a parte interna da perna direita do oponente</span>.",
+                "Finalização: use pernas e alavanca de quadril para derrubar e acompanhar no controle por cima."
+              ]
             },
             {
-                        heading: "2. Raspagem de Alavanca na Guarda Aberta 02",
-                        items: [
-                                    "Início: por baixo (Open Guard), oponente em pé.",
-                                    "Pés no quadril, pegada reversa nos punhos; faça shrimp para ajustar ângulo e ganche o braço direito com a perna direita.",
-                                    "Alavanca: uma mão controla tornozelo/calça, cunhe o joelho como ponto de apoio.",
-                                    "Finalização: use pernas e alavanca de quadril para derrubar e acompanhar no controle por cima."
-                        ]
+              heading: "2. Raspagem de Alavanca na Guarda Aberta 02",
+              items: [
+                "Início: por baixo (Open Guard), oponente em pé.",
+                "Pés no quadril, <span class=\"key-hl\">pegada reversa nos punhos</span>; faça shrimp para ajustar ângulo e ganche o braço direito com a perna direita.",
+                "Alavanca: uma mão controla tornozelo/calça, <span class=\"key-hl\">cunhe o joelho como ponto de apoio</span>.",
+                "Finalização: use pernas e alavanca de quadril para derrubar e acompanhar no controle por cima."
+              ]
             },
             {
-                        heading: "3. Defesa da Raspagem de Alavanca 02",
-                        items: [
-                                    "Início: por cima, oponente deitado.",
-                                    "Quando a perna esquerda do oponente ganchar seu braço direito, pressione para baixo e contorne para soltar.",
-                                    "Entre lateralmente no controle com pressão e pernas abertas; não sente."
-                        ]
+              heading: "3. Defesa da Raspagem de Alavanca 02",
+              items: [
+                "Início: por cima, oponente deitado.",
+                "Quando a perna esquerda do oponente ganchar sua mão esquerda, <span class=\"key-hl\">pressione para baixo e contorne para soltar (solte a perna de cima primeiro)</span>.",
+                "Entre lateralmente no controle com pressão e pernas abertas; <span class=\"key-hl\">não sente</span>."
+              ]
             },
             {
-                        heading: "4. Lógica das Pernas no Controle Lateral",
-                        items: [
-                                    "Não junte os pés nem sente; alterne frente/trás para base firme.",
-                                    "Perna do lado do quadril à frente/baixo (base), perna distante atrás/cima (anti-inversão)."
-                        ]
+              heading: "4. Lógica das Pernas no Controle Lateral",
+              items: [
+                "<span class=\"key-hl\">Não junte os pés nem sente</span>; alterne frente/trás para base firme.",
+                "Perna do lado do quadril <span class=\"key-hl\">à frente/baixo (base)</span>, perna distante <span class=\"key-hl\">atrás/cima (anti-inversão)</span>."
+              ]
             }
-]
+          ]
         }
       },
       {
@@ -1912,130 +1904,115 @@
         sections: {
           zh: [
             {
-                        heading: "備註",
-                        items: [
-                                    "大多忘記了，暫時紀錄。"
-                        ]
+              heading: "1. 交叉衣角絞(待補)",
+              items: [
+                "起始位：位於下方（Closed Guard 封閉防架）。",
+                "左手拉對手右側衣領（<span class=\"key-hl\">壓低姿勢，不讓他抬頭</span>）。",
+                "右手抽出對手前方衣角（Lapel），從對手下方繞過（<span class=\"key-hl\">要的是衣角的長度</span>）。",
+                "衣角換手給左手控制後，左手需<span class=\"key-hl\">“反向抓握”</span>。",
+                "？？？"
+              ]
             },
             {
-                        heading: "1. 交叉衣角絞（Lapel Cross Choke / 雙手交叉勒絞）",
-                        items: [
-                                    "起始位：位於下方（Closed Guard 封閉防架）。",
-                                    "左手拉對手右側衣領（壓低姿勢，不讓他抬頭）。",
-                                    "右手抽出對手前方衣角（Lapel），從對手下方繞過（要的是衣角的長度）。",
-                                    "衣角換手給左手控制後，左手需“反向抓握”。",
-                                    "？？？"
-                        ]
+              heading: "2. 背部固定衣角控場(待補)",
+              items: [
+                "起始位：位於下方（Closed Guard 封閉防架）。",
+                "左手拉對手右側衣領（<span class=\"key-hl\">壓低姿勢，不讓他抬頭</span>）。",
+                "右手抽出對手前方衣角（Lapel），從對手下方繞過（要的是衣角的長度）。",
+                "衣角換手給左手控制後，右手抓取對方<span class=\"key-hl\">後背部衣角</span>。",
+                "蝦子後，上腿鎖三角？或直接繞到背後拿背？",
+                "？？？"
+              ]
             },
             {
-                        heading: "2. 背部固定衣角控場（Rat Guard / Lapel Trap / Overhook-Lapel 控制）",
-                        items: [
-                                    "起始位：位於下方（Closed Guard 封閉防架）。",
-                                    "左手拉對手右側衣領（壓低姿勢，不讓他抬頭）。",
-                                    "右手抽出對手前方衣角（Lapel），從對手下方繞過（要的是衣角的長度）。",
-                                    "衣角換手給左手控制後，右手抓取對方後背部衣角。",
-                                    "蝦子後，上腿鎖三角？或直接繞到背後拿背？"
-                        ]
-            },
-            {
-                        heading: "3. 衣角三角絞(Lapel Triangle Choke)",
-                        items: [
-                                    "起始位：位於下方（Closed Guard 封閉防架）。",
-                                    "左手拉對手右側衣領（壓低姿勢，不讓他抬頭）。",
-                                    "右手抽出對手前方衣角（Lapel），從對手“上方繞過”（目的是用衣角把對方的整個手臂鎖住、限制移動），左手從對手腋下上饒抓緊右手給的一角(一上一下)。",
-                                    "衣角換手給左手控制後，騰出的右手將對手右側的手“推向左側”。",
-                                    "頭部繞開角度、做蝦子（Shrimp）拉出空間。",
-                                    "雙腿上跨到對方頭頂與頸側，繞過後夾住形成三角（右腳在上）",
-                                    "再次往右側做蝦子（Shrimp），將身體角度移動到與對手“幾乎呈橫向（垂直）”( 身體跟對手轉成垂直角度時，腿部三角的圈圈會縮到最小、空間被徹底封死，而且對手幾乎沒辦法逃脫。)",
-                                    "不可側身，側身會讓雙腿間產生空隙，給對手空間逃脫。",
-                                    "做“橋式（Bridge）上抬屁股”，雙腿內夾收緊，完成勒絞。"
-                        ]
+              heading: "3. 衣角三角絞(Lapel Triangle Choke)",
+              items: [
+                "起始位：位於下方（Closed Guard 封閉防架）。",
+                "左手拉對手右側衣領（壓低姿勢，不讓他抬頭）。",
+                "右手抽出對手前方衣角（Lapel），從對手<span class=\"key-hl\">“上方繞過”</span>（目的是用衣角把對方的整個手臂鎖住、限制移動），左手從對手腋下上饒抓緊右手給的一角(一上一下)。",
+                "衣角換手給左手控制後，騰出的右手將對手右側的手<span class=\"key-hl\">“推向左側”</span>。",
+                "頭部繞開角度、做蝦子（Shrimp）拉出空間。",
+                "雙腿上跨到對方頭頂與頸側，繞過後夾住形成三角（<span class=\"key-hl\">右腳在上</span>）",
+                "再次往右側做蝦子（Shrimp），將身體角度移動到與對手<span class=\"key-hl\">“幾乎呈橫向（垂直）”</span>(身體跟對手轉成垂直角度時，腿部三角的圈圈會縮到最小、空間被徹底封死，而且對手幾乎沒辦法逃脫。)",
+                "<span class=\"key-hl\">不可側身</span>，側身會讓雙腿間產生空隙，給對手空間逃脫。",
+                "做<span class=\"key-hl\">“橋式（Bridge）上抬屁股”</span>，雙腿內夾收緊，完成勒絞。"
+              ]
             }
-],
+          ],
           en: [
             {
-                        heading: "Note",
-                        items: [
-                                    "Mostly forgotten; temporary notes."
-                        ]
+              heading: "1. Lapel Cross Choke (To Be Updated)",
+              items: [
+                "Start: bottom (Closed Guard).",
+                "Left hand pulls opponent right collar (<span class=\"key-hl\">break posture, keep head down</span>).",
+                "Right hand pulls front lapel and feeds under opponent (<span class=\"key-hl\">need lapel length</span>).",
+                "Transfer lapel to left hand with <span class=\"key-hl\">reverse grip</span>.",
+                "???"
+              ]
             },
             {
-                        heading: "1. Lapel Cross Choke",
-                        items: [
-                                    "Start: bottom (Closed Guard).",
-                                    "Left hand pulls opponent right collar (break posture, keep head down).",
-                                    "Right hand pulls front lapel and feeds under opponent (need lapel length).",
-                                    "Transfer lapel to left hand with reverse grip.",
-                                    "???"
-                        ]
+              heading: "2. Rat Guard / Lapel Trap / Overhook-Lapel Control (To Be Updated)",
+              items: [
+                "Start: bottom (Closed Guard).",
+                "Left hand pulls opponent right collar (<span class=\"key-hl\">keep head down</span>).",
+                "Right hand pulls front lapel and feeds under opponent.",
+                "After transferring lapel to left hand, right hand grips <span class=\"key-hl\">back lapel</span>.",
+                "After shrimp, lock triangle with top leg or go straight to back control?",
+                "???"
+              ]
             },
             {
-                        heading: "2. Rat Guard / Lapel Trap / Overhook-Lapel Control",
-                        items: [
-                                    "Start: bottom (Closed Guard).",
-                                    "Left hand pulls opponent right collar (keep head down).",
-                                    "Right hand pulls front lapel and feeds under opponent.",
-                                    "After transferring lapel to left hand, right hand grips back lapel.",
-                                    "After shrimp, lock triangle with top leg or go straight to back control?"
-                        ]
-            },
-            {
-                        heading: "3. Lapel Triangle Choke",
-                        items: [
-                                    "Start: bottom (Closed Guard).",
-                                    "Left hand pulls opponent right collar (keep head down).",
-                                    "Right hand pulls front lapel and feeds OVER opponent arm (to trap/restrict it); left hand reaches up under armpit to grab the tail (one over, one under).",
-                                    "After transferring lapel to left hand, freed right hand pushes opponent right arm to the left.",
-                                    "Angle head out and shrimp to create space.",
-                                    "Swing legs over head/neck and lock triangle (right leg on top).",
-                                    "Shrimp right again until body is nearly perpendicular to opponent (minimizes triangle loop and seals escape).",
-                                    "Do not stay on side body (creates gap for escape).",
-                                    "Bridge hips up and squeeze legs inward to finish choke."
-                        ]
+              heading: "3. Lapel Triangle Choke",
+              items: [
+                "Start: bottom (Closed Guard).",
+                "Left hand pulls opponent right collar (keep head down).",
+                "Right hand pulls front lapel and feeds <span class=\"key-hl\">OVER opponent arm</span> (to trap/restrict it); left hand reaches up under armpit to grab the tail (one over, one under).",
+                "After transferring lapel to left hand, freed right hand <span class=\"key-hl\">pushes opponent right arm to the left</span>.",
+                "Angle head out and shrimp to create space.",
+                "Swing legs over head/neck and lock triangle (<span class=\"key-hl\">right leg on top</span>).",
+                "Shrimp right again until body is <span class=\"key-hl\">nearly perpendicular to opponent</span> (minimizes triangle loop and seals escape).",
+                "<span class=\"key-hl\">Do not stay on side body</span> (creates gap for escape).",
+                "<span class=\"key-hl\">Bridge hips up</span> and squeeze legs inward to finish choke."
+              ]
             }
-],
+          ],
           pt: [
             {
-                        heading: "Observação",
-                        items: [
-                                    "Quase tudo esquecido; registro temporário."
-                        ]
+              heading: "1. Estrangulamento Cruzado de Lapela (A Completar)",
+              items: [
+                "Início: por baixo (Closed Guard).",
+                "Mão esquerda puxa a gola direita do oponente (<span class=\"key-hl\">baixa postura, impede levantar a cabeça</span>).",
+                "Mão direita puxa a lapela frontal e passa por baixo (<span class=\"key-hl\">precisa do comprimento da lapela</span>).",
+                "Após passar para a mão esquerda, use <span class=\"key-hl\">pegada reversa</span>.",
+                "???"
+              ]
             },
             {
-                        heading: "1. Estrangulamento Cruzado de Lapela",
-                        items: [
-                                    "Início: por baixo (Closed Guard).",
-                                    "Mão esquerda puxa a gola direita do oponente (baixa postura, impede levantar a cabeça).",
-                                    "Mão direita puxa a lapela frontal e passa por baixo (precisa do comprimento da lapela).",
-                                    "Após passar para a mão esquerda, use pegada reversa.",
-                                    "???"
-                        ]
+              heading: "2. Controle de Costas com Lapela (A Completar)",
+              items: [
+                "Início: por baixo (Closed Guard).",
+                "Mão esquerda puxa a gola direita do oponente (<span class=\"key-hl\">baixa postura</span>).",
+                "Mão direita puxa a lapela frontal e passa por baixo.",
+                "Após transferir para a esquerda, mão direita pega a <span class=\"key-hl\">lapela nas costas</span>.",
+                "Após shrimp, fecha triângulo com a perna de cima ou vai direto para as costas?",
+                "???"
+              ]
             },
             {
-                        heading: "2. Controle de Costas com Lapela (Rat Guard / Lapel Trap)",
-                        items: [
-                                    "Início: por baixo (Closed Guard).",
-                                    "Mão esquerda puxa a gola direita do oponente.",
-                                    "Mão direita puxa a lapela frontal e passa por baixo.",
-                                    "Após transferir para a esquerda, mão direita pega a lapela nas costas.",
-                                    "Após shrimp, fecha triângulo com a perna de cima ou vai direto para as costas?"
-                        ]
-            },
-            {
-                        heading: "3. Triângulo de Lapela",
-                        items: [
-                                    "Início: por baixo (Closed Guard).",
-                                    "Mão esquerda puxa a gola direita do oponente.",
-                                    "Mão direita puxa a lapela frontal e passa POR CIMA do braço para travá-lo; mão esquerda sobe por baixo da axila para pegar (um por cima, um por baixo).",
-                                    "Após transferir para a esquerda, mão direita livre empurra o braço direito do oponente para a esquerda.",
-                                    "Ajuste o ângulo da cabeça e faça shrimp para abrir espaço.",
-                                    "Passe as pernas sobre cabeça/pescoço e feche o triângulo (perna direita por cima).",
-                                    "Faça shrimp para a direita novamente até ficar quase perpendicular ao oponente (fecha o espaço).",
-                                    "Não fique de lado no tronco (abre brecha para fuga).",
-                                    "Faça ponte elevando o quadril e aperte as pernas para finalizar."
-                        ]
+              heading: "3. Triângulo de Lapela",
+              items: [
+                "Início: por baixo (Closed Guard).",
+                "Mão esquerda puxa a gola direita do oponente.",
+                "Mão direita puxa a lapela frontal e passa <span class=\"key-hl\">POR CIMA do braço</span> para travá-lo; mão esquerda sobe por baixo da axila para pegar (um por cima, um por baixo).",
+                "Após transferir para a esquerda, mão direita livre <span class=\"key-hl\">empurra o braço direito do oponente para a esquerda</span>.",
+                "Ajuste o ângulo da cabeça e faça shrimp para abrir espaço.",
+                "Passe as pernas sobre cabeça/pescoço e feche o triângulo (<span class=\"key-hl\">perna direita por cima</span>).",
+                "Faça shrimp para a direita novamente até ficar <span class=\"key-hl\">quase perpendicular ao oponente</span> (fecha o espaço).",
+                "<span class=\"key-hl\">Não fique de lado no tronco</span> (abre brecha para fuga).",
+                "<span class=\"key-hl\">Faça ponte elevando o quadril</span> e aperte as pernas para finalizar."
+              ]
             }
-]
+          ]
         }
       },
       {
@@ -2045,97 +2022,97 @@
         sections: {
           zh: [
             {
-                        heading: "1. 站立破壞重心",
-                        items: [
-                                    "起手，抓對手衣領(上半部槓桿較好)與手臂(上半部近身控制較好)",
-                                    "以「後拉 → 前推 → 後拉扭轉對手」破壞重心",
-                                    "拉手臂就同時推衣領，一收一推，拉手臂的手肘要往內夾緊，推衣領的手要下壓對手做扭轉(像是方向盤)"
-                        ]
+              heading: "1. 站立破壞重心",
+              items: [
+                "起手，抓對手衣領(上半部槓桿較好)與手臂(上半部近身控制較好)",
+                "以「後拉 → 前推 → 後拉扭轉對手」破壞重心",
+                "拉手臂就同時推衣領，一收一推，拉手臂的手肘要往內夾緊，推衣領的手要下壓對手做扭轉(像是方向盤)"
+              ]
             },
             {
-                        heading: "2. 掃腳踝",
-                        items: [
-                                    "出足拂（De Ashi Barai），當對方跨步時，向前一步，用左腳從外側去掃對方的右腳腳踝，同時配合上半身放倒對手（抓準重心轉移瞬間）。"
-                        ]
+              heading: "2. 掃腳踝",
+              items: [
+                "出足拂（De Ashi Barai），當對方跨步時，向前一步，用左腳從外側去掃對方的右腳腳踝，同時配合上半身放倒對手（抓準重心轉移瞬間）。"
+              ]
             },
             {
-                        heading: "3. 對手閃過勾膝窩",
-                        items: [
-                                    "當對手把右腳抽開閃過時，順勢換右腳從外側切入勾住對方的膝窩，接大外勾（O Soto Gari）將對手往後方勾倒。"
-                        ]
+              heading: "3. 對手閃過勾膝窩",
+              items: [
+                "當對手把右腳抽開閃過時，順勢換右腳從外側切入勾住對方的膝窩，接大外勾（O Soto Gari），同時配合上半身將對手往後方勾倒。"
+              ]
             },
             {
-                        heading: "額外筆記",
-                        items: [
-                                    "外勾（大外勾）：走對手身體外側，把人往正後方勾倒。",
-                                    "內勾（大內勾）：插進對手兩腿中間(對手腳較開)，把人往斜後方推倒。",
-                                    "袖口、手臂抓取差異：",
-                                    "衣領抓取位置差異：想「推」開或「防禦」 → 抓下半部（胸口-鎖骨下），手肘內夾頂住對方。想「拉／壓」低對手破勢、帶方向盤 → 抓上半部（頸側-高領），力臂最長、對方頭低下去重心就垮了。"
-                        ]
+              heading: "額外筆記",
+              items: [
+                "外勾（大外勾）：走對手身體外側，把人往正後方勾倒。",
+                "內勾（大內勾）：插進對手兩腿中間(對手腳較開)，把人往斜後方推倒。",
+                "袖口、手臂抓取差異：",
+                "衣領抓取位置差異：想「推」開或「防禦」 → 抓下半部（胸口-鎖骨下），手肘內夾頂住對方。想「拉／壓」低對手破勢、帶方向盤 → 抓上半部（頸側-高領），力臂最長、對方頭低下去重心就垮了。"
+              ]
             }
-],
+          ],
           en: [
             {
-                        heading: "1. Standing Off-Balancing",
-                        items: [
-                                    "Grip collar (better upper leverage) and sleeve/arm (better close control).",
-                                    "Break balance with pull -> push -> pull-twist.",
-                                    "Pulling arm while pushing collar (one in, one out): clamp pulling elbow in, press collar hand down to steer like a steering wheel."
-                        ]
+              heading: "1. Standing Off-Balancing",
+              items: [
+                "Grip collar (better upper leverage) and sleeve/arm (better close control).",
+                "Break balance with pull -> push -> pull-twist.",
+                "Pulling arm while pushing collar (one in, one out): clamp pulling elbow in, press collar hand down to steer like a steering wheel."
+              ]
             },
             {
-                        heading: "2. Ankle Sweep",
-                        items: [
-                                    "De Ashi Barai: as opponent steps, step forward and sweep right ankle from outside with left foot while dropping upper body at the weight-shift moment."
-                        ]
+              heading: "2. Ankle Sweep",
+              items: [
+                "De Ashi Barai: as opponent steps, step forward and sweep right ankle from outside with left foot while dropping upper body at the weight-shift moment."
+              ]
             },
             {
-                        heading: "3. Opponent Evades Into Knee Hook",
-                        items: [
-                                    "When opponent pulls right foot back to evade, switch to right foot hooking behind knee and chain into O Soto Gari backward."
-                        ]
+              heading: "3. Opponent Evades Into Knee Hook",
+              items: [
+                "When opponent pulls right foot back to evade, switch to right foot hooking behind knee and chain into O Soto Gari backward while dropping upper body to reap backward."
+              ]
             },
             {
-                        heading: "Extra Notes",
-                        items: [
-                                    "Outer reap (O Soto Gari): step outside opponent body to reap straight backward.",
-                                    "Inner reap (O Uchi Gari): step between legs (wide stance) to trip diagonally backward.",
-                                    "Cuff/arm grip differences.",
-                                    "Collar grip height: lower collar (chest/below collarbone) with tucked elbows to frame/push; higher collar (neck/high) for longest lever to pull posture down and steer."
-                        ]
+              heading: "Extra Notes",
+              items: [
+                "Outer reap (O Soto Gari): step outside opponent body to reap straight backward.",
+                "Inner reap (O Uchi Gari): step between legs (wide stance) to trip diagonally backward.",
+                "Cuff/arm grip differences.",
+                "Collar grip height: lower collar (chest/below collarbone) with tucked elbows to frame/push; higher collar (neck/high) for longest lever to pull posture down and steer."
+              ]
             }
-],
+          ],
           pt: [
             {
-                        heading: "1. Desequilíbrio em Pé",
-                        items: [
-                                    "Pegada na gola (melhor alavanca superior) e no braço (melhor controle próximo).",
-                                    "Quebre o equilíbrio com puxar -> empurrar -> puxar/girar.",
-                                    "Puxar o braço e empurrar a gola ao mesmo tempo: cotovelo do puxão fechado, mão da gola pressiona para baixo como volante."
-                        ]
+              heading: "1. Desequilíbrio em Pé",
+              items: [
+                "Pegada na gola (melhor alavanca superior) e no braço (melhor controle próximo).",
+                "Quebre o equilíbrio com puxar -> empurrar -> puxar/girar.",
+                "Puxar o braço e empurrar a gola ao mesmo tempo: cotovelo do puxão fechado, mão da gola pressiona para baixo como volante."
+              ]
             },
             {
-                        heading: "2. Varredura no Tornozelo",
-                        items: [
-                                    "De Ashi Barai: quando o oponente avançar, dê um passo à frente e varra o tornozelo direito por fora com o pé esquerdo no momento da transferência de peso."
-                        ]
+              heading: "2. Varredura no Tornozelo",
+              items: [
+                "De Ashi Barai: quando o oponente avançar, dê um passo à frente e varra o tornozelo direito por fora com o pé esquerdo no momento da transferência de peso."
+              ]
             },
             {
-                        heading: "3. Encaixe no Joelho Após Esquiva",
-                        items: [
-                                    "Quando o oponente puxar o pé direito para escapar, troque para o pé direito no gancho externo do joelho e encadeie O Soto Gari para trás."
-                        ]
+              heading: "3. Encaixe no Joelho Após Esquiva",
+              items: [
+                "Quando o oponente puxar o pé direito para escapar, troque para o pé direito no gancho externo do joelho e encadeie O Soto Gari para trás junto com o tronco."
+              ]
             },
             {
-                        heading: "Notas Extras",
-                        items: [
-                                    "Ceifada externa (O Soto Gari): por fora do corpo para derrubar direto para trás.",
-                                    "Ceifada interna (O Uchi Gari): entre as pernas (base aberta) para derrubar na diagonal traseira.",
-                                    "Diferenças de pegada em punho/braço.",
-                                    "Altura da gola: baixa (peito/abaixo da clavícula) com cotovelos fechados para escorar; alta (nuca/gola alta) para maior alavanca e quebrar postura."
-                        ]
+              heading: "Notas Extras",
+              items: [
+                "Ceifada externa (O Soto Gari): por fora do corpo para derrubar direto para trás.",
+                "Ceifada interna (O Uchi Gari): entre as pernas (base aberta) para derrubar na diagonal traseira.",
+                "Diferenças de pegada em punho/braço.",
+                "Altura da gola: baixa (peito/abaixo da clavícula) com cotovelos fechados para escorar; alta (nuca/gola alta) para maior alavanca e quebrar postura."
+              ]
             }
-]
+          ]
         }
       },
       {
@@ -2157,61 +2134,31 @@
             { heading: "4. 常見犯規", items: ["尚未記錄課程細節。"] }
           ],
           en: [
+            { heading: "1. Venue & Equipment", items: ["(Section header in document; no sub-items recorded yet.)"] },
+            { heading: "2. Decision / Outcome Order", items: ["Tiebreaker order: Submission > Total Points"] },
             {
-                        heading: "1. Venue & Equipment",
-                        items: [
-                                    "(Section header in document; no sub-items recorded yet.)"
-                        ]
+              heading: "3. Scoring Rules",
+              items: [
+                "4 pts: Mount, Back Control",
+                "3 pts: Guard Pass",
+                "2 pts: Takedown, Sweep"
+              ]
             },
-            {
-                        heading: "2. Decision / Outcome Order",
-                        items: [
-                                    "Tiebreaker order: Submission > Total Points"
-                        ]
-            },
-            {
-                        heading: "3. Scoring Rules",
-                        items: [
-                                    "4 pts: Mount, Back Control",
-                                    "3 pts: Guard Pass",
-                                    "2 pts: Takedown, Sweep"
-                        ]
-            },
-            {
-                        heading: "4. Common Fouls",
-                        items: [
-                                    "(Section header in document; no sub-items recorded yet.)"
-                        ]
-            }
-],
+            { heading: "4. Common Fouls", items: ["(Section header in document; no sub-items recorded yet.)"] }
+          ],
           pt: [
+            { heading: "1. Arena e Equipamento", items: ["(Título de seção no documento; sem itens detalhados ainda.)"] },
+            { heading: "2. Critério de Vitória", items: ["Ordem de desempate: Finalização > Pontos Totais"] },
             {
-                        heading: "1. Arena e Equipamento",
-                        items: [
-                                    "(Título de seção no documento; sem itens detalhados ainda.)"
-                        ]
+              heading: "3. Regras de Pontuação",
+              items: [
+                "4 pts: Montada, Controle de Costas",
+                "3 pts: Passagem de Guarda",
+                "2 pts: Queda, Raspagem"
+              ]
             },
-            {
-                        heading: "2. Critério de Vitória",
-                        items: [
-                                    "Ordem de desempate: Finalização > Pontos Totais"
-                        ]
-            },
-            {
-                        heading: "3. Regras de Pontuação",
-                        items: [
-                                    "4 pts: Montada, Controle de Costas",
-                                    "3 pts: Passagem de Guarda",
-                                    "2 pts: Queda, Raspagem"
-                        ]
-            },
-            {
-                        heading: "4. Faltas Comuns",
-                        items: [
-                                    "(Título de seção no documento; sem itens detalhados ainda.)"
-                        ]
-            }
-]
+            { heading: "4. Faltas Comuns", items: ["(Título de seção no documento; sem itens detalhados ainda.)"] }
+          ]
         }
       },
       {
@@ -2221,73 +2168,71 @@
         sections: {
           zh: [
             {
-                        heading: "1. 蝦式原地逃脫",
-                        items: [
-                                    "橋式，屁股離地，腳底版貼地",
-                                    "側身，腳蹬地，髖往後往側向推，身體下壓",
-                                    "腳和髖帶動身體收回，回原姿勢，換邊"
-                        ]
+              heading: "1. 蝦式原地逃脫",
+              items: [
+                "橋式，屁股離地，腳底版貼地",
+                "側身，腳蹬地，髖往後往側向推，身體下壓",
+                "腳和髖帶動身體收回，回原姿勢，換邊"
+              ]
             },
             {
-                        heading: "2. 地板原地轉圈",
-                        items: [
-                                    "屁股抬起往旋轉方向移動放下，上半身緊接抬起移動放下，就能持續旋轉"
-                        ]
+              heading: "2. 地板原地轉圈",
+              items: ["屁股抬起往旋轉方向移動放下，上半身緊接抬起移動放下，就能持續旋轉"]
             },
             {
-                        heading: "3. 地板橫向移動",
-                        items: [
-                                    "像三角椅移動，肩膀兩個點、屁股一個點",
-                                    "屁股先往前進方向抬起移動放下，肩膀順勢抬起後“反方向的內側肩膀”先大幅度移動落地後，前方的肩膀才下放做穩定"
-                        ]
+              heading: "3. 地板橫向移動",
+              items: [
+                "像三角椅移動，肩膀兩個點、屁股一個點",
+                "屁股先往前進方向抬起移動放下，肩膀順勢抬起後“反方向的內側肩膀”先大幅度移動落地後，前方的肩膀才下放做穩定"
+              ]
             }
-],
+          ],
           en: [
             {
-                        heading: "1. In-Place Shrimp Escape",
-                        items: [
-                                    "Bridge hips off floor with soles flat.",
-                                    "Turn to side, push off foot, drive hips back/laterally, drop body down.",
-                                    "Use legs and hips to recover; switch sides."
-                        ]
+              heading: "1. In-Place Shrimp Escape",
+              items: [
+                "Bridge hips off floor with soles flat.",
+                "Turn to side, push off foot, drive hips back/laterally, drop body down.",
+                "Use legs and hips to recover; switch sides."
+              ]
             },
             {
-                        heading: "2. In-Place Floor Spin",
-                        items: [
-                                    "Lift and shift hips toward rotation direction then set down; follow immediately with upper body to spin continuously."
-                        ]
+              heading: "2. In-Place Floor Spin",
+              items: [
+                "Lift and shift hips toward rotation direction then set down; immediately follow with upper body to spin continuously."
+              ]
             },
             {
-                        heading: "3. Lateral Floor Movement",
-                        items: [
-                                    "Move like a tripod chair (two shoulders, one hip).",
-                                    "Shift hips forward first; swing opposite inside shoulder far across and land before lowering front shoulder to stabilize."
-                        ]
+              heading: "3. Lateral Floor Movement",
+              items: [
+                "Move like a tripod chair (two shoulders, one hip).",
+                "Shift hips forward first; swing opposite inside shoulder far across and land before lowering front shoulder to stabilize."
+              ]
             }
-],
+          ],
           pt: [
             {
-                        heading: "1. Fuga de Quadril no Lugar",
-                        items: [
-                                    "Ponte tirando o quadril do chão com solas apoiadas.",
-                                    "Vire de lado, empurre com o pé, jogue o quadril para trás/lado e baixe o corpo.",
-                                    "Recupere com pernas e quadril; troque de lado."
-                        ]
+              heading: "1. Fuga de Quadril no Lugar",
+              items: [
+                "Ponte tirando o quadril do chão com solas apoiadas.",
+                "Vire de lado, empurre com o pé, jogue o quadril para trás/lado e baixe o corpo.",
+                "Recupere com pernas e quadril; troque de lado."
+              ]
             },
             {
-                        heading: "2. Giro no Solo no Lugar",
-                        items: [
-                                    "Eleve e desloque o quadril na direção do giro e apoie; siga com o tronco para continuar girando."
-                        ]
+              heading: "2. Giro no Solo no Lugar",
+              items: [
+                "Eleve e desloque o quadril na direção do giro e apoie; siga com o tronco para continuar girando."
+              ]
             },
             {
-                        heading: "3. Deslocamento Lateral no Solo",
-                        items: [
-                                    "Como cadeira em tripé (dois ombros, um quadril).",
-                                    "Mova o quadril à frente primeiro; leve o ombro interno oposto bem à frente e apoie antes de baixar o ombro frontal para estabilizar."
-                        ]
+              heading: "3. Deslocamento Lateral no Solo",
+              items: [
+                "Como cadeira em tripé (dois ombros, um quadril).",
+                "Mova o quadril à frente primeiro; leve o ombro interno oposto bem à frente e apoie antes de baixar o ombro frontal para estabilizar."
+              ]
             }
-]
+          ]
         }
       }
     ];
@@ -2295,7 +2240,7 @@
     const BJJ_MOVES = [
       { category: "offense", topicId: "bjj-lever-sweep", name: { zh: "下位槓桿掃摔（Open Guard Lever Sweep）", en: "Open Guard Lever Sweep", pt: "Raspagem de Alavanca" }, detail: { zh: "雙腳抵髖、袖口反抓，蝦子調整角度並勾臂，膝蓋切入胯下建支點後以雙腿與髖槓桿扳倒。", en: "Reverse cuff grips, hook arm, knee fulcrum, lever to top.", pt: "Pegada reversa, gancho, cunha de joelho e alavanca." } },
       { category: "offense", topicId: "bjj-standing", name: { zh: "足拂（De Ashi Barai）", en: "De Ashi Barai", pt: "De Ashi Barai" }, detail: { zh: "先以拉-推-拉破壞重心；對手跨步時向前一步，用左腳從外側掃右腳腳踝。", en: "Off-balance then sweep the ankle from outside on the step.", pt: "Desequilibre e varra o tornozelo por fora no passo." } },
-      { category: "offense", topicId: "bjj-standing", name: { zh: "大外勾（O Soto Gari）", en: "O Soto Gari", pt: "O Soto Gari" }, detail: { zh: "對手抽腳閃過掃踝時，換右腳從外側勾膝窩往後方勾倒。", en: "Switch to outside knee hook and reap backward when they pull back.", pt: "Encaixe por fora no joelho e derrube para trás." } },
+      { category: "offense", topicId: "bjj-standing", name: { zh: "大外勾（O Soto Gari）", en: "O Soto Gari", pt: "O Soto Gari" }, detail: { zh: "對手抽腳閃過掃踝時，換右腳從外側勾膝窩往後方勾倒，同時配合上半身放倒。", en: "Switch to outside knee hook and reap backward while dropping upper body.", pt: "Encaixe por fora no joelho e derrube para trás junto com o tronco." } },
       { category: "control", topicId: "bjj-lever-sweep", name: { zh: "側向控制雙腿基底", en: "Side Control Leg Base", pt: "Base no Controle Lateral" }, detail: { zh: "不併攏、不坐地，前後錯開紮穩基底；髖側腳在前下支撐，遠側腳在後上防翻推。", en: "Staggered feet for hip pressure and anti-reversal.", pt: "Pés alternados para pressão e defesa de inversão." } },
       { category: "control", topicId: "bjj-lapel", name: { zh: "背部固定衣角控場（Lapel Trap）", en: "Lapel Trap Control", pt: "Controle com Lapela" }, detail: { zh: "封閉防架下抽衣角交手並抓後背衣角，蝦子後轉三角或拿背。", en: "Feed lapel across and trap back lapel to set triangle or back.", pt: "Passe a lapela e prenda nas costas para triângulo ou costas." } },
       { category: "defense", topicId: "bjj-lever-sweep", name: { zh: "破下位槓桿掃摔", en: "Lever Sweep Defense", pt: "Defesa da Raspagem" }, detail: { zh: "對手左腳勾右手時下壓解鎖，順勢側身切入下壓控制，不可坐地。", en: "Clear the leg hook and cut to side control without sitting.", pt: "Solte o gancho e estabilize lateralmente sem sentar." } },
@@ -2479,7 +2424,7 @@
       document.getElementById("topicCountMicro").textContent = `${String(list.length).padStart(2, "0")} ${UI[currentLang].secSuffix}`;
 
       document.getElementById("flowList").innerHTML = list.map((sec, idx) => `
-        <article class="entry" style="--i:${idx}">
+        <article class="entry" style="--i:${idx}" onclick="this.classList.toggle('is-highlighted')" title="點擊畫重點 / 再次點擊取消">
           <div class="entry-rail">${String(idx + 1).padStart(2, "0")} //</div>
           <div class="entry-body">
             <h2>${sec.heading}</h2>
