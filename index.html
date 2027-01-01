@@ -86,7 +86,6 @@
       transition: background-color 0.24s ease, color 0.24s ease;
     }
 
-    /* Header: keep UFCGYM red; other elements follow active discipline accent */
     header {
       position: sticky;
       top: 0;
@@ -138,6 +137,7 @@
 
     .ufc-logo-sub {
       margin-top: 3px;
+      transform: translateX(-0.65em);
       color: var(--logo-sub);
       font-family: "Space Grotesk", sans-serif;
       font-weight: 600;
@@ -303,7 +303,6 @@
       padding: 36px 24px 120px;
     }
 
-    /* Masthead: subtle feint, locked colors */
     .masthead {
       position: relative;
       padding-bottom: 24px;
@@ -382,7 +381,6 @@
       100% { transform: translateX(0); }
     }
 
-    /* Cross-colored switch target: MMA -> red BJJ; BJJ -> royal blue MMA */
     .discipline-switch-btn {
       display: inline-flex;
       align-items: flex-end;
@@ -432,7 +430,7 @@
       color: inherit;
     }
 
-    /* Primary tabs with minimal impact feel */
+    /* Primary tabs: slower, no vertical shift, subtle front/back impact */
     .tabs {
       display: flex;
       flex-wrap: wrap;
@@ -451,28 +449,29 @@
       font-size: 0.92rem;
       letter-spacing: 0.01em;
       cursor: pointer;
-      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+      transform: scale(1);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.24s ease, border-color 0.24s ease, color 0.24s ease;
     }
 
     .tabs button:hover {
-      transform: translateY(-0.6px);
+      transform: scale(1.006);
       border-color: var(--accent);
       color: var(--text-strong);
     }
 
     .tabs button:active {
-      transform: translateY(0.8px) scale(0.994);
-      transition-duration: 0.06s;
+      transform: scale(0.988);
+      transition-duration: 0.14s;
     }
 
     .tabs button.is-impact {
-      animation: tabImpact 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: tabImpact 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     @keyframes tabImpact {
-      0% { transform: translateY(0.8px) scale(0.994); }
-      55% { transform: translateY(-0.6px) scale(1.003); }
-      100% { transform: translateY(0) scale(1); }
+      0% { transform: scale(0.988); }
+      55% { transform: scale(1.005); }
+      100% { transform: scale(1); }
     }
 
     .tabs button.active {
@@ -482,7 +481,6 @@
       font-weight: 600;
     }
 
-    /* Framed topic index box */
     .flow-subbar {
       display: flex;
       flex-wrap: wrap;
@@ -544,7 +542,6 @@
       color: var(--micro);
     }
 
-    /* View & content transitions */
     .view-panel { animation: panelReveal 0.28s ease both; }
 
     @keyframes panelReveal {
@@ -728,7 +725,6 @@
       transform: translateX(2px);
     }
 
-    /* Training plan tables */
     .plan-card {
       border: 0.5px solid var(--line);
       border-radius: 8px;
@@ -783,12 +779,12 @@
 
     table.plan-table tr:last-child td { border-bottom: 0; }
 
-    /* Firm-gummy rounded pill pinned flush to bottom & centered */
+    /* Desktop: centered flush to bottom */
     .pin-sweep-wrap {
       position: fixed;
       left: 50%;
       right: auto;
-      bottom: 0px;
+      bottom: 0;
       z-index: 25;
       opacity: 0;
       transform: translate(-50%, 10px);
@@ -839,6 +835,17 @@
         padding: 16px;
       }
       .brand-meta { display: none; }
+
+      /* Mobile: bottom-right */
+      .pin-sweep-wrap {
+        left: auto;
+        right: 16px;
+        transform: translateY(10px);
+      }
+
+      .pin-sweep-wrap.visible {
+        transform: translateY(0);
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -930,7 +937,7 @@
     <section id="viewPlan" class="view-panel" style="display:none;">
       <div class="plan-card">
         <div class="plan-header">
-          <h2 id="planScheduleTitle">每週訓練課表（9 週循環）</h2>
+          <h2 id="planScheduleTitle">每週訓練課表</h2>
         </div>
         <div class="table-wrap">
           <table class="plan-table">
@@ -1380,16 +1387,22 @@
     ];
 
     const MMA_MOVES = [
-      { category: "offense", topicId: "combos", name: { zh: "Takedown（抱摔）", en: "Takedown", pt: "Takedown (Queda)" }, detail: { zh: "起始腳取決於對方的站位（以右撇為主）左腳往前下跪，右腳前滑製造推力，雙手環抱對手膝窩（槓桿點破壞對手重心），左肩頂住對手往前下壓（像個下墜拋物線）避免習慣性用整個上半身一起壓，會增加不必要的消耗。", en: "Wrap knee pits as a fulcrum and press in a parabolic arc.", pt: "Alavanca atrás dos joelhos e pressão em parábola." } },
-      { category: "offense", topicId: "fundamentals", name: { zh: "左拳、右拳／勾拳／上勾拳", en: "Straight / Hook / Uppercut", pt: "Retos / Cruzado / Uppercut" }, detail: { zh: "左前右後直線出拳、轉肩膀身體不前傾下壓、直線原路線收拳回下巴；勾拳與上勾拳不蓄力、手心朝自己保護手腕，勾拳打肋骨、上勾拳打下巴。", en: "No wind-up, hip rotation, straight return to chin; palms inward on hooks/uppercuts.", pt: "Sem telegrafar, giro de quadril e retorno direto para a guarda." } },
-      { category: "offense", topicId: "fundamentals", name: { zh: "肘擊／側踢／膝撞", en: "Elbow / Round Kick / Knee", pt: "Cotovelo / Chute / Joelho" }, detail: { zh: "側踢轉髖用屁股發力帶到腳、膝蓋向下扭轉、用脛骨攻擊且先收髖收屁股再收回腿；肘擊與膝撞另一手維持護頭／護太陽穴。", en: "Kick with shin and retract hip first; guard head on elbows and knees.", pt: "Chute com a canela e mantenha a guarda alta em cotovelos e joelhos." } },
-      { category: "control", topicId: "combos", name: { zh: "Ground Control / Pinning（地面壓制）", en: "Ground Control / Pinning", pt: "Ground Control / Pinning" }, detail: { zh: "雙腳微張跪姿降重心，雙手肘內夾控制對方臀部防蝦式逃脫；邊壓制邊打擊時另一側手肘維持釘住臀部，臉緊貼朝向打擊方向。", en: "Pin hips with tucked elbows to stop shrimps while striking.", pt: "Cotovelos fechados nos quadris contra fuga de quadril." } },
-      { category: "control", topicId: "combos", name: { zh: "Back Control（背部控制）", en: "Back Control", pt: "Back Control" }, detail: { zh: "左膝前移到對手身體正下方配合髖腿槓桿後仰翻坐，雙腳鎖死；整體交扣位置在對手腋下，腋下手在上方從上往下壓住環抱手，疊手不抱人、不十指交扣，接觸點為手腕。", en: "Off-center seatbelt grip, wrist contact, no interlocked fingers.", pt: "Pegada fora do centro com contato nos punhos." } },
-      { category: "control", topicId: "positioning", name: { zh: "Cage Control（籠邊壓制）", en: "Cage Control", pt: "Controle na Grade" }, detail: { zh: "攻擊方用Underhook內勾控制上半身，膝蓋固定在對手雙腳中間屈膝重心往前往下，頭貼下巴、另一手控腕，可用膝撞或單／雙腿抱摔。", en: "Underhook, head under chin, knee wedge, and wrist control.", pt: "Underhook, cabeça no queixo e controle de punho na grade." } },
-      { category: "defense", topicId: "combos", name: { zh: "Sprawl（防抱摔）", en: "Sprawl", pt: "Sprawl" }, detail: { zh: "面朝方向的手往肩上下勾（手肘內夾與下沉框死），另一手往腋下上勾；Sprawl雙腿後跳大張，全身及屁股下壓防反轉。", en: "Overhook/underhook frame, wide legs back, low hips.", pt: "Controle de ombro/axila, pernas abertas atrás e quadril baixo." } },
-      { category: "defense", topicId: "fundamentals", name: { zh: "格擋／閃躲／格擋踢擊", en: "Block / Slip / Check Kick", pt: "Bloqueio / Esquiva / Defesa de Chute" }, detail: { zh: "格擋雙手緊貼臉部與太陽穴上滑不留縫；閃躲靠膝蓋彎曲橫移下潛不折腰；格擋踢擊外轉髖45度角、腳尖下壓讓對手踢在脛骨上。", en: "Tight high guard; bend knees to slip; check kicks at 45° with toes down.", pt: "Guarda justa; dobre os joelhos para esquivar; defesa a 45°." } },
-      { category: "defense", topicId: "shrimp", name: { zh: "蝦式原地逃脫（Shrimp / Hip Escape）", en: "Shrimp / Hip Escape", pt: "Fuga de Quadril (Shrimp)" }, detail: { zh: "橋式屁股離地、腳底板貼地，側身腳蹬地、髖往後往側向推、身體下壓，腳和髖帶動身體收回原姿勢並換邊。", en: "Bridge, turn to side, push hips out, recover and switch.", pt: "Ponte, vire de lado, empurre o quadril e recupere." } },
-      { category: "submission", topicId: "combos", name: { zh: "Rear Naked Choke（裸絞）", en: "Rear Naked Choke", pt: "Mata-Leão (RNC)" }, detail: { zh: "對手把腋下上方手掌扒掉時，環抱手掌先放肩膀固定，另一手夾住放後腦杓鎖緊前壓；臉緊貼頭部，胸口微頂、雙肘內收往後壓。", en: "Anchor on shoulder, clamp behind head, chest pressure and elbows back.", pt: "Apoie no ombro, prenda atrás da nuca e pressione cotovelos." } }
+      { category: "offense", topicId: "combos", name: { zh: "Takedown（抱摔）", en: "Takedown", pt: "Takedown (Queda)" }, detail: { zh: "起始腳取決於對方的站位（以右撇為主）左腳往前下跪，右腳前滑製造推力，雙手環抱對手膝窩（槓桿點破壞對手重心），左肩頂住對手往前下壓（像個下墜拋物線）避免習慣性用整個上半身一起壓。", en: "Wrap knee pits as a fulcrum and press in a parabolic arc.", pt: "Alavanca atrás dos joelhos e pressão em parábola." } },
+      { category: "offense", topicId: "fundamentals", name: { zh: "左拳、右拳", en: "Jab / Cross", pt: "Jab / Direto" }, detail: { zh: "左前右後直線出拳、轉肩膀身體不前傾下壓、髖和腳扭轉；直線原路線收拳，手不下掉回下巴防禦。", en: "Straight line out and back without dropping hands; rotate shoulders, hips, and feet.", pt: "Retos em linha reta sem baixar a guarda; giro de ombros e quadril." } },
+      { category: "offense", topicId: "fundamentals", name: { zh: "勾拳", en: "Hook", pt: "Cruzado / Gancho" }, detail: { zh: "核心轉動出拳，不蓄力、手心朝自己保護手腕；打擊點為肋骨而非側腰，收拳直線收回。", en: "No wind-up, palm facing yourself, target ribs, straight return.", pt: "Sem telegrafar, palma voltada para si, alvo nas costelas." } },
+      { category: "offense", topicId: "fundamentals", name: { zh: "上勾拳", en: "Uppercut", pt: "Uppercut" }, detail: { zh: "微下潛收手、手肘內夾不蓄力；踩地往上微轉腰送拳至下巴，手心朝自己且直線收回。", en: "Drive from knees and hips to the chin with palm inward.", pt: "Suba com pernas e quadril para o queixo, palma voltada para si." } },
+      { category: "offense", topicId: "fundamentals", name: { zh: "肘擊", en: "Elbow", pt: "Cotovelo" }, detail: { zh: "短距離高殺傷力；一手護太陽穴防守，攻擊手收下巴下方穩定後轉髖轉肩肘擊。", en: "Close-range strike while keeping opposite hand guarding the temple.", pt: "Golpe curto com a mão oposta protegendo a têmpora." } },
+      { category: "offense", topicId: "fundamentals", name: { zh: "側踢", en: "Side Kick", pt: "Chute Lateral" }, detail: { zh: "支撐腳先轉角度，轉髖用屁股發力帶到腳、膝蓋向下扭轉；用脛骨攻擊，先收髖再收回腿。", en: "Pivot support foot, drive with hips/glutes, strike with shin, retract hip first.", pt: "Gire o pé de apoio, chute com a canela e recolha o quadril primeiro." } },
+      { category: "offense", topicId: "fundamentals", name: { zh: "膝撞", en: "Knee", pt: "Joelho" }, detail: { zh: "送髖膝蓋往前從上往下壓；雙手不放掉，持續護住頭部。", en: "Drive hips forward and press knee down while guarding the head.", pt: "Projete o quadril e pressione o joelho mantendo a guarda alta." } },
+      { category: "control", topicId: "combos", name: { zh: "Ground Control / Pinning（地面壓制）", en: "Ground Control / Pinning", pt: "Ground Control / Pinning" }, detail: { zh: "雙腳微張跪姿降重心，雙手肘內夾控制對方臀部防蝦式逃脫；邊壓制邊打擊時另一側手肘維持釘住臀部。", en: "Pin hips with tucked elbows to stop shrimps while striking.", pt: "Cotovelos fechados nos quadris contra fuga de quadril." } },
+      { category: "control", topicId: "combos", name: { zh: "Back Control（背部控制）", en: "Back Control", pt: "Back Control" }, detail: { zh: "左膝前移到對手身體正下方配合髖腿槓桿後仰翻坐，雙腳鎖死；腋下手在上方疊手壓住環抱手，接觸點為手腕。", en: "Off-center seatbelt grip, wrist contact, no interlocked fingers.", pt: "Pegada fora do centro com contato nos punhos." } },
+      { category: "control", topicId: "positioning", name: { zh: "Cage Control（籠邊壓制）", en: "Cage Control", pt: "Controle na Grade" }, detail: { zh: "攻擊方用Underhook內勾控制上半身，膝蓋固定在對手雙腳中間屈膝重心往前往下，頭貼下巴、另一手控腕。", en: "Underhook, head under chin, knee wedge, and wrist control.", pt: "Underhook, cabeça no queixo e controle de punho na grade." } },
+      { category: "defense", topicId: "combos", name: { zh: "Sprawl（防抱摔）", en: "Sprawl", pt: "Sprawl" }, detail: { zh: "面朝方向的手往肩上下勾，另一手往腋下上勾；Sprawl雙腿後跳大張，全身及屁股下壓防反轉。", en: "Overhook/underhook frame, wide legs back, low hips.", pt: "Controle de ombro/axila, pernas abertas atrás e quadril baixo." } },
+      { category: "defense", topicId: "fundamentals", name: { zh: "格擋", en: "Block", pt: "Bloqueio" }, detail: { zh: "原本在下巴位置的雙手緊貼臉部與太陽穴上滑，不留縫隙避免打到自己。", en: "Tight high guard along face and temples with no gaps.", pt: "Guarda alta e justa no rosto e têmporas." } },
+      { category: "defense", topicId: "fundamentals", name: { zh: "閃躲", en: "Slip", pt: "Esquiva" }, detail: { zh: "靠膝蓋彎曲橫移下潛閃避，不折腰。", en: "Bend knees to slip laterally without bending at the waist.", pt: "Dobre os joelhos para esquivar sem dobrar a cintura." } },
+      { category: "defense", topicId: "fundamentals", name: { zh: "格擋踢擊", en: "Check Kick", pt: "Defesa de Chute" }, detail: { zh: "外轉髖45度角維持平衡，腳尖下壓讓對手踢在脛骨上。", en: "Check kicks at 45° on the shin with toes pointing down.", pt: "Defesa a 45° na canela com ponta do pé para baixo." } },
+      { category: "defense", topicId: "shrimp", name: { zh: "蝦式原地逃脫（Shrimp / Hip Escape）", en: "Shrimp / Hip Escape", pt: "Fuga de Quadril (Shrimp)" }, detail: { zh: "橋式屁股離地、腳底板貼地，側身腳蹬地、髖往後往側向推、身體下壓，腳和髖帶動收回原姿勢。", en: "Bridge, turn to side, push hips out, recover and switch.", pt: "Ponte, vire de lado, empurre o quadril e recupere." } },
+      { category: "submission", topicId: "combos", name: { zh: "Rear Naked Choke（裸絞）", en: "Rear Naked Choke", pt: "Mata-Leão (RNC)" }, detail: { zh: "對手把腋下上方手掌扒掉時，環抱手掌先放肩膀固定，另一手夾住放後腦杓鎖緊前壓；胸口微頂、雙肘內收往後壓。", en: "Anchor on shoulder, clamp behind head, chest pressure and elbows back.", pt: "Apoie no ombro, prenda atrás da nuca e pressione cotovelos." } }
     ];
 
     const BJJ_TOPICS = [
@@ -1603,11 +1616,13 @@
 
     const BJJ_MOVES = [
       { category: "offense", topicId: "bjj-lever-sweep", name: { zh: "下位槓桿掃摔（Open Guard Lever Sweep）", en: "Open Guard Lever Sweep", pt: "Raspagem de Alavanca" }, detail: { zh: "雙腳抵髖、袖口反抓，蝦子調整角度並勾臂，膝蓋切入胯下建支點後以雙腿與髖槓桿扳倒。", en: "Reverse cuff grips, hook arm, knee fulcrum, lever to top.", pt: "Pegada reversa, gancho, cunha de joelho e alavanca." } },
-      { category: "offense", topicId: "bjj-standing", name: { zh: "足拂（De Ashi Barai）＆ 大外勾（O Soto Gari）", en: "De Ashi Barai / O Soto Gari", pt: "De Ashi Barai / O Soto Gari" }, detail: { zh: "先以拉-推-拉破壞重心；跨步時外掃腳踝，若抽腳閃過則改勾膝窩往後勾倒。", en: "Off-balance then sweep ankle or reap behind the knee.", pt: "Desequilibre e varra o tornozelo ou aplique o gancho externo." } },
+      { category: "offense", topicId: "bjj-standing", name: { zh: "足拂（De Ashi Barai）", en: "De Ashi Barai", pt: "De Ashi Barai" }, detail: { zh: "先以拉-推-拉破壞重心；對手跨步時向前一步，用左腳從外側掃右腳腳踝。", en: "Off-balance then sweep the ankle from outside on the step.", pt: "Desequilibre e varra o tornozelo por fora no passo." } },
+      { category: "offense", topicId: "bjj-standing", name: { zh: "大外勾（O Soto Gari）", en: "O Soto Gari", pt: "O Soto Gari" }, detail: { zh: "對手抽腳閃過掃踝時，換右腳從外側勾膝窩往後方勾倒。", en: "Switch to outside knee hook and reap backward when they pull back.", pt: "Encaixe por fora no joelho e derrube para trás." } },
       { category: "control", topicId: "bjj-lever-sweep", name: { zh: "側向控制雙腿基底", en: "Side Control Leg Base", pt: "Base no Controle Lateral" }, detail: { zh: "不併攏、不坐地，前後錯開紮穩基底；髖側腳在前下支撐，遠側腳在後上防翻推。", en: "Staggered feet for hip pressure and anti-reversal.", pt: "Pés alternados para pressão e defesa de inversão." } },
       { category: "control", topicId: "bjj-lapel", name: { zh: "背部固定衣角控場（Lapel Trap）", en: "Lapel Trap Control", pt: "Controle com Lapela" }, detail: { zh: "封閉防架下抽衣角交手並抓後背衣角，蝦子後轉三角或拿背。", en: "Feed lapel across and trap back lapel to set triangle or back.", pt: "Passe a lapela e prenda nas costas para triângulo ou costas." } },
       { category: "defense", topicId: "bjj-lever-sweep", name: { zh: "破下位槓桿掃摔", en: "Lever Sweep Defense", pt: "Defesa da Raspagem" }, detail: { zh: "對手左腳勾右手時下壓解鎖，順勢側身切入下壓控制，不可坐地。", en: "Clear the leg hook and cut to side control without sitting.", pt: "Solte o gancho e estabilize lateralmente sem sentar." } },
-      { category: "defense", topicId: "bjj-shrimp", name: { zh: "蝦式原地逃脫／地板橫移", en: "Shrimp & Tripod Drills", pt: "Shrimp e Tripé" }, detail: { zh: "橋式離地側身推髖；橫向移動以雙肩單臀三角節奏換位。", en: "Bridge, hip-escape, and move in a shoulder-hip tripod.", pt: "Ponte, fuga de quadril e deslocamento em tripé." } },
+      { category: "defense", topicId: "bjj-shrimp", name: { zh: "蝦式原地逃脫", en: "Shrimp Escape", pt: "Fuga de Quadril" }, detail: { zh: "橋式離地、腳底板貼地，側身蹬地推髖下壓後收回換邊。", en: "Bridge, hip-escape to the side, and recover.", pt: "Ponte, fuga de quadril e recuperação." } },
+      { category: "defense", topicId: "bjj-shrimp", name: { zh: "地板橫向移動", en: "Tripod Lateral Walk", pt: "Caminhada em Tripé" }, detail: { zh: "雙肩單臀三角節奏：先移臀，反方向內側肩大幅移動落地後，前方肩下放穩定。", en: "Move hips first, swing far inside shoulder across, then plant front shoulder.", pt: "Quadril primeiro, ombro oposto por cima e estabilize." } },
       { category: "submission", topicId: "bjj-lapel", name: { zh: "交叉衣角絞（Lapel Cross Choke）", en: "Lapel Cross Choke", pt: "Estrangulamento de Lapela" }, detail: { zh: "封閉防架下以衣角繞過換手反向抓握，配合控制完成勒絞。", en: "Feed lapel under for reverse grip choke from closed guard.", pt: "Pegada reversa com lapela na guarda fechada." } },
       { category: "submission", topicId: "bjj-lapel", name: { zh: "衣角三角絞（Lapel Triangle Choke）", en: "Lapel Triangle Choke", pt: "Triângulo de Lapela" }, detail: { zh: "衣角鎖臂後轉成近乎垂直角度（不可側身），橋式抬臀並雙腿內夾。", en: "Trap arm with lapel, shrimp perpendicular, bridge and squeeze.", pt: "Trave o braço, ajuste perpendicular, faça a ponte e finalize." } }
     ];
@@ -1670,21 +1685,21 @@
         siteTitleSuffix: "課程紀錄", coach: "Bruno教練", code: "ZH",
         tabFlow: "課程紀錄", tabMoves: "招式查詢", tabPlan: "訓練計畫",
         secSuffix: "SECTIONS",
-        planScheduleTitle: "每週訓練課表（9 週循環）", planMenuTitle: "肌群訓練菜單",
+        planScheduleTitle: "每週訓練課表", planMenuTitle: "肌群訓練菜單",
         thDay: "日期", thLoc: "館別", thClass: "課程與重訓", thGroup: "肌群", thExercises: "動作菜單"
       },
       en: {
         siteTitleSuffix: "Course Log", coach: "Coach Bruno", code: "EN",
         tabFlow: "Course Log", tabMoves: "Moves Lookup", tabPlan: "Training Plan",
         secSuffix: "SECTIONS",
-        planScheduleTitle: "Weekly Training Schedule (9 Weeks)", planMenuTitle: "Workout Menu",
+        planScheduleTitle: "Weekly Training Schedule", planMenuTitle: "Workout Menu",
         thDay: "Day", thLoc: "Location", thClass: "Class & Workout", thGroup: "Muscle Group", thExercises: "Exercises"
       },
       pt: {
         siteTitleSuffix: "Registro", coach: "Coach Bruno", code: "PT",
         tabFlow: "Registro", tabMoves: "Consulta", tabPlan: "Plano de Treino",
         secSuffix: "SEÇÕES",
-        planScheduleTitle: "Cronograma Semanal (9 Semanas)", planMenuTitle: "Menu de Treino",
+        planScheduleTitle: "Cronograma Semanal", planMenuTitle: "Menu de Treino",
         thDay: "Dia", thLoc: "Unidade", thClass: "Aula e Treino", thGroup: "Grupo Muscular", thExercises: "Exercícios"
       }
     };
@@ -1960,7 +1975,6 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    /* Firm-gummy pill pinned flush to bottom & centered */
     const pinWrap = document.getElementById("pinSweepWrap");
     const pinBtn = document.getElementById("pinSweepBtn");
     const pinPath = document.getElementById("pinSweepPath");
