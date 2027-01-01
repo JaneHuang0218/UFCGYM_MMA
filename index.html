@@ -71,7 +71,10 @@
       color: #050505;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
     html { scroll-behavior: smooth; }
 
     body {
@@ -84,6 +87,14 @@
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       transition: background-color 0.24s ease, color 0.24s ease;
+    }
+
+    button,
+    a,
+    [role="button"],
+    [role="menuitem"] {
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
     }
 
     header {
@@ -116,7 +127,7 @@
     .ufc-logo {
       display: inline-flex;
       flex-direction: column;
-      align-items: flex-start;
+      align-items: center;
       width: fit-content;
       line-height: 1;
       flex-shrink: 0;
@@ -128,7 +139,7 @@
       font-family: "Space Grotesk", sans-serif;
       font-style: italic;
       font-weight: 700;
-      font-size: 1.38rem;
+      font-size: 1.54rem;
       letter-spacing: -0.02em;
       text-transform: uppercase;
       white-space: nowrap;
@@ -136,13 +147,16 @@
     }
 
     .ufc-logo-sub {
-      margin-top: 3px;
-      transform: translateX(-0.65em);
+      margin-top: 0;
+      transform: translateY(1px);
+      width: 100%;
+      text-align: center;
       color: var(--logo-sub);
       font-family: "Space Grotesk", sans-serif;
       font-weight: 600;
-      font-size: 0.56rem;
-      letter-spacing: 0.21em;
+      font-size: 0.48rem;
+      letter-spacing: 0.12em;
+      line-height: 1;
       text-transform: uppercase;
       white-space: nowrap;
     }
@@ -210,6 +224,7 @@
       font-size: 0.72rem;
       letter-spacing: 0.08em;
       cursor: pointer;
+      user-select: none;
       transition: color 0.18s ease, transform 0.16s ease;
     }
 
@@ -277,6 +292,7 @@
       font-weight: 400;
       text-align: left;
       cursor: pointer;
+      user-select: none;
       transition: background-color 0.15s ease, color 0.15s ease;
     }
 
@@ -397,6 +413,7 @@
       letter-spacing: 0.03em;
       line-height: 1;
       cursor: pointer;
+      user-select: none;
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease;
     }
 
@@ -449,6 +466,7 @@
       font-size: 0.92rem;
       letter-spacing: 0.01em;
       cursor: pointer;
+      user-select: none;
       transform: scale(1);
       transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.24s ease, border-color 0.24s ease, color 0.24s ease;
     }
@@ -504,6 +522,7 @@
       font-size: 0.84rem;
       font-weight: 300;
       cursor: pointer;
+      user-select: none;
       transition: transform 0.16s ease, border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
     }
 
@@ -638,6 +657,7 @@
       font-weight: 400;
       letter-spacing: 0.08em;
       cursor: pointer;
+      user-select: none;
       transition: transform 0.16s ease, border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
     }
 
@@ -712,6 +732,7 @@
       font-size: 0.7rem;
       letter-spacing: 0.1em;
       cursor: pointer;
+      user-select: none;
       text-decoration: underline;
       text-decoration-thickness: 0.5px;
       text-decoration-color: var(--line-strong);
@@ -1658,18 +1679,6 @@
       ]
     };
 
-    const BJJ_PLAN_NOTES = {
-      zh: [
-        { heading: "1. BJJ 課堂筆記同步重點", items: ["已同步 20270101_BJJ課堂筆記：BJJ 賽制規則、地板技基礎作業、站立連攜摔技、衣角控制（Lapel System）與槓桿掃摔攻防。", "衣角控制（Lapel System）部分章節標記為暫時紀錄，待後續補齊細節。"] }
-      ],
-      en: [
-        { heading: "1. BJJ Notes Sync", items: ["Synced from 20270101_BJJ課堂筆記: rules, mat drills, standing takedowns, lapel system, and lever sweeps."] }
-      ],
-      pt: [
-        { heading: "1. Sincronização de Notas BJJ", items: ["Sincronizado de 20270101_BJJ課堂筆記: regras, mobilidade, quedas em pé, lapela e raspagens."] }
-      ]
-    };
-
     const WORKOUT_MENU = [
       { group: { zh: "胸（Chest）", en: "Chest", pt: "Peito" }, exercises: "Pec Deck Fly (Butterfly Machine), Iso-Lateral Plate-Loaded Chest Press" },
       { group: { zh: "背（Back）", en: "Back", pt: "Costas" }, exercises: "Iso-Lateral Plate-Loaded Row (High / Mid / Low Grips), Roman Chair Back Extension" },
@@ -1883,9 +1892,7 @@
         </tr>
       `).join("");
 
-      const notes = currentDiscipline === "MMA"
-        ? (TRAINING_NOTES[currentLang] || TRAINING_NOTES.zh)
-        : (BJJ_PLAN_NOTES[currentLang] || BJJ_PLAN_NOTES.zh);
+      const notes = TRAINING_NOTES[currentLang] || TRAINING_NOTES.zh;
 
       document.getElementById("planNotesList").innerHTML = notes.map((sec, idx) => `
         <article class="entry" style="--i:${idx}">
