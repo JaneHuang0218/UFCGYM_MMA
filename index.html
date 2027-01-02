@@ -101,10 +101,17 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: var(--header-bg);
-      backdrop-filter: blur(10px);
-      border-bottom: 0.5px solid var(--line);
-      transition: background-color 0.24s ease, border-color 0.24s ease;
+      background: transparent;
+      border-bottom: 0;
+      pointer-events: none;
+    }
+
+    .header-inner {
+      pointer-events: none;
+    }
+
+    .header-controls {
+      pointer-events: auto;
     }
 
     .header-inner {
@@ -113,92 +120,24 @@
       padding: 13px 24px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       gap: 16px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      min-width: 0;
-    }
-
-    .ufc-logo {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      width: fit-content;
-      line-height: 1;
-      flex-shrink: 0;
-      user-select: none;
-    }
-
-    .ufc-logo-main {
-      color: var(--ufc-red);
-      font-family: "Space Grotesk", sans-serif;
-      font-style: italic;
-      font-weight: 700;
-      font-size: 1.54rem;
-      letter-spacing: -0.02em;
-      text-transform: uppercase;
-      white-space: nowrap;
-      padding-right: 2px;
-    }
-
-    .ufc-logo-sub {
-      margin-top: 0;
-      transform: translateY(3px);
-      width: 100%;
-      text-align: center;
-      color: var(--logo-sub);
-      font-family: "Space Grotesk", sans-serif;
-      font-weight: 600;
-      font-size: 0.48rem;
-      letter-spacing: 0.19em;
-      line-height: 1;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .brand-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      border-left: 0.5px solid var(--line);
-      padding-left: 16px;
-      min-width: 0;
-    }
-
-    .brand-meta .slash {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.72rem;
-      color: var(--accent-bright);
-      transition: color 0.22s ease;
-    }
-
-    .brand h1 {
-      margin: 0;
-      font-size: 0.98rem;
-      font-weight: 500;
-      letter-spacing: -0.015em;
-      color: var(--text-strong);
-      white-space: nowrap;
     }
 
     .coach-badge {
       display: inline-flex;
       align-items: center;
-      padding: 2px 10px;
+      padding: 3px 12px;
       border-radius: 999px;
       border: 0.5px solid var(--accent);
       background: transparent;
       color: var(--accent-bright);
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 500;
       letter-spacing: 0.04em;
       line-height: 1.25;
       white-space: nowrap;
+      margin-bottom: 4px;
       transition: border-color 0.22s ease, color 0.22s ease;
     }
 
@@ -316,7 +255,7 @@
     main {
       max-width: 1040px;
       margin: 0 auto;
-      padding: 36px 24px 120px;
+      padding: 32px 24px 120px;
     }
 
     .masthead {
@@ -325,6 +264,12 @@
       border-bottom: 0.5px solid var(--line);
       margin-bottom: 24px;
       overflow: hidden;
+    }
+
+    .masthead-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
     }
 
     .masthead-switcher {
@@ -656,6 +601,108 @@
       font-size: 0.85em;
     }
 
+    /* Homework Drill Buttons & Expanded Red Panel */
+    .hw-drill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 10px;
+      margin-right: 4px;
+      border-radius: 999px;
+      border: 0.5px solid var(--ufc-red);
+      background: transparent;
+      color: var(--ufc-red-bright);
+      font-family: "Space Grotesk", "Noto Sans TC", sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+    }
+
+    .hw-drill-btn:hover {
+      background: rgba(210, 10, 10, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .hw-drill-btn.active {
+      background: var(--ufc-red);
+      color: #050505;
+      font-weight: 600;
+    }
+
+    .hw-expand-panel {
+      margin-top: 14px;
+      padding: 18px 20px;
+      border-radius: 8px;
+      background: #d20a0a;
+      color: #050505;
+      cursor: pointer;
+      animation: panelReveal 0.24s ease both;
+      transition: opacity 0.18s ease;
+    }
+
+    .hw-expand-panel:hover {
+      opacity: 0.95;
+    }
+
+    .hw-expand-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 0.5px solid rgba(5, 5, 5, 0.28);
+    }
+
+    .hw-expand-header h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #050505;
+    }
+
+    .hw-expand-date {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #050505;
+      opacity: 0.82;
+    }
+
+    .hw-expand-section {
+      margin-bottom: 12px;
+    }
+
+    .hw-expand-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .hw-expand-section h4 {
+      margin: 0 0 6px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #050505;
+    }
+
+    .hw-expand-section ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .hw-expand-section li {
+      margin-bottom: 4px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      line-height: 1.62;
+      color: #050505;
+    }
+
+    .hw-expand-section li::marker {
+      color: #050505;
+    }
+
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
@@ -875,7 +922,6 @@
         gap: 6px;
         padding: 16px;
       }
-      .brand-meta { display: none; }
 
       .pin-sweep-wrap {
         left: auto;
@@ -899,18 +945,6 @@
 <body data-discipline="MMA">
   <header>
     <div class="header-inner">
-      <div class="brand">
-        <div class="ufc-logo" aria-label="UFC GYM COURSE RECORDS">
-          <span class="ufc-logo-main">UFC GYM</span>
-          <span class="ufc-logo-sub">COURSE RECORDS</span>
-        </div>
-        <div class="brand-meta">
-          <span class="slash">//</span>
-          <h1 id="siteTitle">MMA課程紀錄</h1>
-          <span class="coach-badge" id="coachBadge">Bruno教練</span>
-        </div>
-      </div>
-
       <div class="header-controls">
         <button class="ctrl-btn icon-btn" id="themeBtn" type="button" onclick="toggleTheme()" aria-label="Toggle theme" title="Theme">
           <span id="themeIcon" aria-hidden="true"></span>
@@ -940,6 +974,9 @@
 
   <main>
     <div class="masthead" id="mastheadBox">
+      <div class="masthead-badge-row">
+        <span class="coach-badge" id="coachBadge">Bruno教練</span>
+      </div>
       <div class="masthead-switcher">
         <button class="masthead-title" id="mastheadTitle" type="button" onclick="triggerDisciplineCounterSwitch()" aria-label="試探並切換主視覺">MMA</button>
         <button class="discipline-switch-btn" id="disciplineSwitchBtn" type="button" onclick="triggerDisciplineCounterSwitch()" aria-label="切換 MMA 與 BJJ">
@@ -1029,6 +1066,138 @@
       control: { zh: "控制／壓制", en: "Control", pt: "Controle" },
       defense: { zh: "防禦", en: "Defense", pt: "Defesa" },
       submission: { zh: "降伏／收尾", en: "Submission", pt: "Finalização" }
+    };
+
+    const HOMEWORK_DRILLS = {
+      muaythai: {
+        id: "muaythai",
+        date: "2026.1210",
+        title: { zh: "泰拳基礎作業", en: "Muay Thai Drills", pt: "Exercícios de Muay Thai" },
+        sections: {
+          zh: [
+            {
+              heading: "1. 防禦格擋出拳",
+              items: [
+                "格擋腳抬起45度角，腳尖下壓",
+                "下放轉肩出拳"
+              ]
+            },
+            {
+              heading: "2. 彈力帶爆發力訓練",
+              items: [
+                "距離，彈力繩綁在柱子上，前走至彈力帶緊繃即可",
+                "出拳手抓握彈力帶，轉髖轉腳轉肩，身體不下壓，模仿出拳動作但不出拳"
+              ]
+            }
+          ],
+          en: [
+            {
+              heading: "1. Check & Punch",
+              items: [
+                "Lift checking leg to 45° with toes pointed down.",
+                "Plant back down, rotate shoulder, and throw punch."
+              ]
+            },
+            {
+              heading: "2. Resistance Band Explosive Drill",
+              items: [
+                "Distance: anchor band to post and walk forward until taut.",
+                "Punching hand grips band; rotate hips, feet, and shoulders without dropping torso, mimicking punch motion without throwing."
+              ]
+            }
+          ],
+          pt: [
+            {
+              heading: "1. Defesa e Soco",
+              items: [
+                "Eleve a perna de bloqueio a 45° com a ponta do pé para baixo.",
+                "Apoie de volta, gire o ombro e solte o soco."
+              ]
+            },
+            {
+              heading: "2. Explosão com Elástico",
+              items: [
+                "Distância: prenda o elástico no poste e avance até tensionar.",
+                "Mão do golpe segura o elástico; gire quadril, pés e ombros sem baixar o tronco, simulando o soco sem golpear."
+              ]
+            }
+          ]
+        }
+      },
+      shrimp: {
+        id: "shrimp",
+        date: "2026.1203",
+        title: { zh: "地板技基礎作業", en: "Shrimp Drills", pt: "Exercícios de Fuga de Quadril" },
+        sections: {
+          zh: [
+            {
+              heading: "1. 蝦式原地逃脫",
+              items: [
+                "橋式，屁股離地，腳底版貼地",
+                "側身，腳蹬地，髖往後往側向推，身體下壓",
+                "腳和髖帶動身體收回，回原姿勢，換邊"
+              ]
+            },
+            {
+              heading: "2. 地板原地轉圈",
+              items: ["屁股抬起往旋轉方向移動放下，上半身緊接抬起移動放下，就能持續旋轉"]
+            },
+            {
+              heading: "3. 地板橫向移動",
+              items: [
+                "像三角椅移動，肩膀兩個點、屁股一個點",
+                "屁股先往前進方向抬起移動放下，肩膀順勢抬起後“反方向的內側肩膀”先大幅度移動落地後，前方的肩膀才下放做穩定"
+              ]
+            }
+          ],
+          en: [
+            {
+              heading: "1. In-Place Shrimp Escape",
+              items: [
+                "Bridge hips off floor with soles flat.",
+                "Turn to side, push off foot, drive hips back/laterally, drop body down.",
+                "Use legs and hips to recover to starting posture; switch sides."
+              ]
+            },
+            {
+              heading: "2. In-Place Floor Spin",
+              items: [
+                "Lift and shift hips toward rotation direction then set down; immediately follow with upper body to keep spinning."
+              ]
+            },
+            {
+              heading: "3. Lateral Floor Movement",
+              items: [
+                "Move like a tripod chair (two shoulders, one hip).",
+                "Shift hips forward first; as shoulders lift, swing opposite inside shoulder far across and land before lowering front shoulder to stabilize."
+              ]
+            }
+          ],
+          pt: [
+            {
+              heading: "1. Fuga de Quadril no Lugar",
+              items: [
+                "Ponte tirando o quadril do chão com solas apoiadas.",
+                "Vire de lado, empurre com o pé, jogue o quadril para trás/lado e baixe o corpo.",
+                "Recupere com pernas e quadril para a base inicial; troque de lado."
+              ]
+            },
+            {
+              heading: "2. Giro no Solo no Lugar",
+              items: [
+                "Eleve e desloque o quadril na direção do giro e apoie; em seguida mova o tronco para continuar girando."
+              ]
+            },
+            {
+              heading: "3. Deslocamento Lateral no Solo",
+              items: [
+                "Como cadeira em tripé (dois ombros, um quadril).",
+                "Mova o quadril à frente primeiro; ao subir os ombros, leve o ombro interno oposto bem à frente e apoie antes de baixar o ombro frontal para estabilizar."
+              ]
+            }
+          ]
+        }
+      }
     };
 
     const MMA_TOPICS = [
@@ -1630,135 +1799,6 @@
             }
           ]
         }
-      },
-      {
-        id: "muaythai",
-        date: "2026.1210",
-        title: { zh: "泰拳基礎作業", en: "Muay Thai Drills", pt: "Exercícios de Muay Thai" },
-        sections: {
-          zh: [
-            {
-              heading: "1. 防禦格擋出拳",
-              items: [
-                "格擋腳抬起45度角，腳尖下壓",
-                "下放轉肩出拳"
-              ]
-            },
-            {
-              heading: "2. 彈力帶爆發力訓練",
-              items: [
-                "距離，彈力繩綁在柱子上，前走至彈力帶緊繃即可",
-                "出拳手抓握彈力帶，轉髖轉腳轉肩，身體不下壓，模仿出拳動作但不出拳"
-              ]
-            }
-          ],
-          en: [
-            {
-              heading: "1. Check & Punch",
-              items: [
-                "Lift checking leg to 45° with toes pointed down.",
-                "Plant back down, rotate shoulder, and throw punch."
-              ]
-            },
-            {
-              heading: "2. Resistance Band Explosive Drill",
-              items: [
-                "Distance: anchor band to post and walk forward until taut.",
-                "Punching hand grips band; rotate hips, feet, and shoulders without dropping torso, mimicking punch motion without throwing."
-              ]
-            }
-          ],
-          pt: [
-            {
-              heading: "1. Defesa e Soco",
-              items: [
-                "Eleve a perna de bloqueio a 45° com a ponta do pé para baixo.",
-                "Apoie de volta, gire o ombro e solte o soco."
-              ]
-            },
-            {
-              heading: "2. Explosão com Elástico",
-              items: [
-                "Distância: prenda o elástico no poste e avance até tensionar.",
-                "Mão do golpe segura o elástico; gire quadril, pés e ombros sem baixar o tronco, simulando o soco sem golpear."
-              ]
-            }
-          ]
-        }
-      },
-      {
-        id: "shrimp",
-        date: "2026.1203",
-        title: { zh: "地板技基礎作業", en: "Shrimp Drills", pt: "Exercícios de Fuga de Quadril" },
-        sections: {
-          zh: [
-            {
-              heading: "1. 蝦式原地逃脫",
-              items: [
-                "橋式，屁股離地，腳底版貼地",
-                "側身，腳蹬地，髖往後往側向推，身體下壓",
-                "腳和髖帶動身體收回，回原姿勢，換邊"
-              ]
-            },
-            {
-              heading: "2. 地板原地轉圈",
-              items: ["屁股抬起往旋轉方向移動放下，上半身緊接抬起移動放下，就能持續旋轉"]
-            },
-            {
-              heading: "3. 地板橫向移動",
-              items: [
-                "像三角椅移動，肩膀兩個點、屁股一個點",
-                "屁股先往前進方向抬起移動放下，肩膀順勢抬起後“反方向的內側肩膀”先大幅度移動落地後，前方的肩膀才下放做穩定"
-              ]
-            }
-          ],
-          en: [
-            {
-              heading: "1. In-Place Shrimp Escape",
-              items: [
-                "Bridge hips off floor with soles flat.",
-                "Turn to side, push off foot, drive hips back/laterally, drop body down.",
-                "Use legs and hips to recover to starting posture; switch sides."
-              ]
-            },
-            {
-              heading: "2. In-Place Floor Spin",
-              items: [
-                "Lift and shift hips toward rotation direction then set down; immediately follow with upper body to keep spinning."
-              ]
-            },
-            {
-              heading: "3. Lateral Floor Movement",
-              items: [
-                "Move like a tripod chair (two shoulders, one hip).",
-                "Shift hips forward first; as shoulders lift, swing opposite inside shoulder far across and land before lowering front shoulder to stabilize."
-              ]
-            }
-          ],
-          pt: [
-            {
-              heading: "1. Fuga de Quadril no Lugar",
-              items: [
-                "Ponte tirando o quadril do chão com solas apoiadas.",
-                "Vire de lado, empurre com o pé, jogue o quadril para trás/lado e baixe o corpo.",
-                "Recupere com pernas e quadril para a base inicial; troque de lado."
-              ]
-            },
-            {
-              heading: "2. Giro no Solo no Lugar",
-              items: [
-                "Eleve e desloque o quadril na direção do giro e apoie; em seguida mova o tronco para continuar girando."
-              ]
-            },
-            {
-              heading: "3. Deslocamento Lateral no Solo",
-              items: [
-                "Como cadeira em tripé (dois ombros, um quadril).",
-                "Mova o quadril à frente primeiro; ao subir os ombros, leve o ombro interno oposto bem à frente e apoie antes de baixar o ombro frontal para estabilizar."
-              ]
-            }
-          ]
-        }
       }
     ];
 
@@ -1777,7 +1817,7 @@
       { category: "defense", topicId: "fundamentals", name: { zh: "格擋", en: "Block", pt: "Bloqueio" }, detail: { zh: "原本在下巴位置的雙手緊貼臉部與太陽穴上滑，不留縫隙避免打到自己。", en: "Tight high guard along face and temples with no gaps.", pt: "Guarda alta e justa no rosto e têmporas." } },
       { category: "defense", topicId: "fundamentals", name: { zh: "閃躲", en: "Slip", pt: "Esquiva" }, detail: { zh: "靠膝蓋彎曲橫移下潛閃避，不折腰。", en: "Bend knees to slip laterally without bending at the waist.", pt: "Dobre os joelhos para esquivar sem dobrar a cintura." } },
       { category: "defense", topicId: "fundamentals", name: { zh: "格擋踢擊", en: "Check Kick", pt: "Defesa de Chute" }, detail: { zh: "外轉髖45度角維持平衡，腳尖下壓讓對手踢在脛骨上。", en: "Check kicks at 45° on the shin with toes pointing down.", pt: "Defesa a 45° na canela com ponta do pé para baixo." } },
-      { category: "defense", topicId: "shrimp", name: { zh: "蝦式原地逃脫（Shrimp / Hip Escape）", en: "Shrimp / Hip Escape", pt: "Fuga de Quadril (Shrimp)" }, detail: { zh: "橋式屁股離地、腳底板貼地，側身腳蹬地、髖往後往側向推、身體下壓，腳和髖帶動收回原姿勢。", en: "Bridge, turn to side, push hips out, recover and switch.", pt: "Ponte, vire de lado, empurre o quadril e recupere." } },
+      { category: "defense", topicId: "combos", name: { zh: "蝦式原地逃脫（Shrimp / Hip Escape）", en: "Shrimp / Hip Escape", pt: "Fuga de Quadril (Shrimp)" }, detail: { zh: "橋式屁股離地、腳底板貼地，側身腳蹬地、髖往後往側向推、身體下壓，腳和髖帶動收回原姿勢。", en: "Bridge, turn to side, push hips out, recover and switch.", pt: "Ponte, vire de lado, empurre o quadril e recupere." } },
       { category: "submission", topicId: "combos", name: { zh: "Rear Naked Choke（裸絞）", en: "Rear Naked Choke", pt: "Mata-Leão (RNC)" }, detail: { zh: "對手把腋下上方手掌扒掉時，環抱手掌先放肩膀固定，另一手夾住放後腦杓鎖緊前壓；胸口微頂、雙肘內收往後壓。", en: "Anchor on shoulder, clamp behind head, chest pressure and elbows back.", pt: "Apoie no ombro, prenda atrás da nuca e pressione cotovelos." } }
     ];
 
@@ -2160,80 +2200,6 @@
             { heading: "4. Faltas Comuns", items: ["(Título de seção no documento; sem itens detalhados ainda.)"] }
           ]
         }
-      },
-      {
-        id: "bjj-shrimp",
-        date: "2026.1203",
-        title: { zh: "地板技基礎作業", en: "Mat Mobility Drills", pt: "Mobilidade no Solo BJJ" },
-        sections: {
-          zh: [
-            {
-              heading: "1. 蝦式原地逃脫",
-              items: [
-                "橋式，屁股離地，腳底版貼地",
-                "側身，腳蹬地，髖往後往側向推，身體下壓",
-                "腳和髖帶動身體收回，回原姿勢，換邊"
-              ]
-            },
-            {
-              heading: "2. 地板原地轉圈",
-              items: ["屁股抬起往旋轉方向移動放下，上半身緊接抬起移動放下，就能持續旋轉"]
-            },
-            {
-              heading: "3. 地板橫向移動",
-              items: [
-                "像三角椅移動，肩膀兩個點、屁股一個點",
-                "屁股先往前進方向抬起移動放下，肩膀順勢抬起後“反方向的內側肩膀”先大幅度移動落地後，前方的肩膀才下放做穩定"
-              ]
-            }
-          ],
-          en: [
-            {
-              heading: "1. In-Place Shrimp Escape",
-              items: [
-                "Bridge hips off floor with soles flat.",
-                "Turn to side, push off foot, drive hips back/laterally, drop body down.",
-                "Use legs and hips to recover; switch sides."
-              ]
-            },
-            {
-              heading: "2. In-Place Floor Spin",
-              items: [
-                "Lift and shift hips toward rotation direction then set down; immediately follow with upper body to spin continuously."
-              ]
-            },
-            {
-              heading: "3. Lateral Floor Movement",
-              items: [
-                "Move like a tripod chair (two shoulders, one hip).",
-                "Shift hips forward first; swing opposite inside shoulder far across and land before lowering front shoulder to stabilize."
-              ]
-            }
-          ],
-          pt: [
-            {
-              heading: "1. Fuga de Quadril no Lugar",
-              items: [
-                "Ponte tirando o quadril do chão com solas apoiadas.",
-                "Vire de lado, empurre com o pé, jogue o quadril para trás/lado e baixe o corpo.",
-                "Recupere com pernas e quadril; troque de lado."
-              ]
-            },
-            {
-              heading: "2. Giro no Solo no Lugar",
-              items: [
-                "Eleve e desloque o quadril na direção do giro e apoie; siga com o tronco para continuar girando."
-              ]
-            },
-            {
-              heading: "3. Deslocamento Lateral no Solo",
-              items: [
-                "Como cadeira em tripé (dois ombros, um quadril).",
-                "Mova o quadril à frente primeiro; leve o ombro interno oposto bem à frente e apoie antes de baixar o ombro frontal para estabilizar."
-              ]
-            }
-          ]
-        }
       }
     ];
 
@@ -2244,8 +2210,7 @@
       { category: "control", topicId: "bjj-lever-sweep", name: { zh: "側向控制雙腿基底", en: "Side Control Leg Base", pt: "Base no Controle Lateral" }, detail: { zh: "不併攏、不坐地，前後錯開紮穩基底；髖側腳在前下支撐，遠側腳在後上防翻推。", en: "Staggered feet for hip pressure and anti-reversal.", pt: "Pés alternados para pressão e defesa de inversão." } },
       { category: "control", topicId: "bjj-lapel", name: { zh: "背部固定衣角控場（Lapel Trap）", en: "Lapel Trap Control", pt: "Controle com Lapela" }, detail: { zh: "封閉防架下抽衣角交手並抓後背衣角，蝦子後轉三角或拿背。", en: "Feed lapel across and trap back lapel to set triangle or back.", pt: "Passe a lapela e prenda nas costas para triângulo ou costas." } },
       { category: "defense", topicId: "bjj-lever-sweep", name: { zh: "破下位槓桿掃摔", en: "Lever Sweep Defense", pt: "Defesa da Raspagem" }, detail: { zh: "對手左腳勾右手時下壓解鎖，順勢側身切入下壓控制，不可坐地。", en: "Clear the leg hook and cut to side control without sitting.", pt: "Solte o gancho e estabilize lateralmente sem sentar." } },
-      { category: "defense", topicId: "bjj-shrimp", name: { zh: "蝦式原地逃脫", en: "Shrimp Escape", pt: "Fuga de Quadril" }, detail: { zh: "橋式離地、腳底板貼地，側身蹬地推髖下壓後收回換邊。", en: "Bridge, hip-escape to the side, and recover.", pt: "Ponte, fuga de quadril e recuperação." } },
-      { category: "defense", topicId: "bjj-shrimp", name: { zh: "地板橫向移動", en: "Tripod Lateral Walk", pt: "Caminhada em Tripé" }, detail: { zh: "雙肩單臀三角節奏：先移臀，反方向內側肩大幅移動落地後，前方肩下放穩定。", en: "Move hips first, swing far inside shoulder across, then plant front shoulder.", pt: "Quadril primeiro, ombro oposto por cima e estabilize." } },
+      { category: "defense", topicId: "bjj-lever-sweep", name: { zh: "蝦式原地逃脫", en: "Shrimp Escape", pt: "Fuga de Quadril" }, detail: { zh: "橋式離地、腳底板貼地，側身蹬地推髖下壓後收回換邊。", en: "Bridge, hip-escape to the side, and recover.", pt: "Ponte, fuga de quadril e recuperação." } },
       { category: "submission", topicId: "bjj-lapel", name: { zh: "交叉衣角絞（Lapel Cross Choke）", en: "Lapel Cross Choke", pt: "Estrangulamento de Lapela" }, detail: { zh: "封閉防架下以衣角繞過換手反向抓握，配合控制完成勒絞。", en: "Feed lapel under for reverse grip choke from closed guard.", pt: "Pegada reversa com lapela na guarda fechada." } },
       { category: "submission", topicId: "bjj-lapel", name: { zh: "衣角三角絞（Lapel Triangle Choke）", en: "Lapel Triangle Choke", pt: "Triângulo de Lapela" }, detail: { zh: "衣角鎖臂後轉成近乎垂直角度（不可側身），橋式抬臀並雙腿內夾。", en: "Trap arm with lapel, shrimp perpendicular, bridge and squeeze.", pt: "Trave o braço, ajuste perpendicular, faça a ponte e finalize." } }
     ];
@@ -2264,19 +2229,43 @@
       zh: [
         { heading: "1. 有氧（Cardio）", items: ["單車：20 分鐘｜阻力 10｜70–90 RPM", "跑步：12 分鐘｜速度 6–8"] },
         { heading: "2. 預約規則（Booking）", items: ["1-on-1 一對一：前一天私訊教練預約", "BJJ（週六／週日）：前一天私訊教練確認是否開課"] },
-        { heading: "3. 作業內容（週三＆週六）", items: ["型態與時長：每項 3 組（做 2 分鐘、休 1 分鐘），總計約 40 分鐘", "地板作業：蝦式、換髖／轉圈、左右橫移", "泰拳作業：提脛防踢接快拳、抗阻轉拳（10 kg）"] },
+        {
+          heading: "3. 作業內容（週三＆週六）",
+          isHomework: true,
+          items: [
+            "型態與時長：每項 3 組（做 2 分鐘、休 1 分鐘），總計約 40 分鐘",
+            { type: "drillBtn", drillId: "shrimp", label: "地板作業", desc: "：蝦式、換髖／轉圈、左右橫移" },
+            { type: "drillBtn", drillId: "muaythai", label: "泰拳作業", desc: "：提脛防踢接快拳、抗阻轉拳（10 kg）" }
+          ]
+        },
         { heading: "4. 1-on-1 課程結構（3 週輪替）", items: ["第 1 週：打擊（拳擊）＋ 摔柔（BJJ）", "第 2 週：打擊（泰拳）＋ 摔柔（BJJ）", "第 3 週：MMA"] }
       ],
       en: [
         { heading: "1. Cardio", items: ["Cycling: 20 min | Resistance 10 | 70–90 RPM", "Running: 12 min | Speed 6–8"] },
         { heading: "2. Booking", items: ["1-on-1 Class: DM coach the day before to book", "BJJ Class (Saturday / Sunday): DM coach the day before to confirm if class is running"] },
-        { heading: "3. Homework (Wednesday & Saturday)", items: ["Format & Duration: 3 sets per drill (2 min work, 1 min rest), ~40 min total", "Ground Drills: Shrimp, Hip Switch / Spin, Side-to-Side Drills", "Muay Thai Drills: Leg Block (Check) into Fast Punches, Resisted Punch Rotation (10 kg)"] },
+        {
+          heading: "3. Homework (Wednesday & Saturday)",
+          isHomework: true,
+          items: [
+            "Format & Duration: 3 sets per drill (2 min work, 1 min rest), ~40 min total",
+            { type: "drillBtn", drillId: "shrimp", label: "Ground Drills", desc: ": Shrimp, Hip Switch / Spin, Side-to-Side Drills" },
+            { type: "drillBtn", drillId: "muaythai", label: "Muay Thai Drills", desc: ": Leg Block (Check) into Fast Punches, Resisted Punch Rotation (10 kg)" }
+          ]
+        },
         { heading: "4. 1-on-1 Class Structure (3-Week Rotation)", items: ["Week 1: Striking (Boxing) + Grappling (BJJ)", "Week 2: Striking (Muay Thai) + Grappling (BJJ)", "Week 3: MMA"] }
       ],
       pt: [
         { heading: "1. Cardio", items: ["Bike: 20 min | Resistência 10 | 70–90 RPM", "Corrida: 12 min | Velocidade 6–8"] },
         { heading: "2. Agendamento", items: ["1-on-1: Enviar mensagem ao coach no dia anterior", "BJJ (Sábado / Domingo): Confirmar com o coach no dia anterior"] },
-        { heading: "3. Dever de Casa (Quarta e Sábado)", items: ["Formato: 3 séries por exercício (2 min ativo, 1 min descanso), ~40 min no total", "Solo: Shrimp, Troca de Quadril / Giro, Deslocamento Lateral", "Muay Thai: Defesa de Chute com Socos Rápidos, Rotação Resistida (10 kg)"] },
+        {
+          heading: "3. Dever de Casa (Quarta e Sábado)",
+          isHomework: true,
+          items: [
+            "Formato: 3 séries por exercício (2 min ativo, 1 min descanso), ~40 min no total",
+            { type: "drillBtn", drillId: "shrimp", label: "Solo", desc: ": Shrimp, Troca de Quadril / Giro, Deslocamento Lateral" },
+            { type: "drillBtn", drillId: "muaythai", label: "Muay Thai", desc: ": Defesa de Chute com Socos Rápidos, Rotação Resistida (10 kg)" }
+          ]
+        },
         { heading: "4. Estrutura 1-on-1 (Ciclo de 3 Semanas)", items: ["Semana 1: Trocação (Boxe) + Grappling (BJJ)", "Semana 2: Trocação (Muay Thai) + Grappling (BJJ)", "Semana 3: MMA"] }
       ]
     };
@@ -2324,6 +2313,7 @@
     let currentCategory = "all";
     let currentTab = "flow";
     let currentTheme = localStorage.getItem("mma_theme") || "dark";
+    let activeDrillId = null;
     let isSwitchingDiscipline = false;
 
     const getTopics = () => currentDiscipline === "MMA" ? MMA_TOPICS : BJJ_TOPICS;
@@ -2331,12 +2321,42 @@
     const parseSortDate = (d) => parseInt(d.replace(/\./g, "").slice(0, 8), 10) || 0;
     const getTopicById = (id) => getTopics().find(t => t.id === id) || getTopics()[0];
 
+    function toggleDrill(drillId) {
+      activeDrillId = activeDrillId === drillId ? null : drillId;
+      renderPlan();
+    }
+
     function renderItem(item) {
       if (typeof item === "string") return `<li>${item}</li>`;
+      if (item.type === "drillBtn") {
+        const isActive = activeDrillId === item.drillId;
+        return `<li><button type="button" class="hw-drill-btn ${isActive ? "active" : ""}" onclick="toggleDrill('${item.drillId}')">${item.label}</button>${item.desc}</li>`;
+      }
       const subHtml = item.sub && item.sub.length
         ? `<ul>${item.sub.map(s => `<li>${s}</li>`).join("")}</ul>`
         : "";
       return `<li>${item.text}${subHtml}</li>`;
+    }
+
+    function renderDrillExpandPanel() {
+      if (!activeDrillId || !HOMEWORK_DRILLS[activeDrillId]) return "";
+      const drill = HOMEWORK_DRILLS[activeDrillId];
+      const title = drill.title[currentLang] || drill.title.zh;
+      const sections = drill.sections[currentLang] || drill.sections.zh;
+      return `
+        <div class="hw-expand-panel" onclick="toggleDrill('${activeDrillId}')" role="button" tabindex="0" title="點擊收回">
+          <div class="hw-expand-header">
+            <h3>${title}</h3>
+            <span class="hw-expand-date">${drill.date}</span>
+          </div>
+          ${sections.map(sec => `
+            <div class="hw-expand-section">
+              <h4>${sec.heading}</h4>
+              <ul>${sec.items.map(s => `<li>${s}</li>`).join("")}</ul>
+            </div>
+          `).join("")}
+        </div>
+      `;
     }
 
     function applyTheme() {
@@ -2502,6 +2522,7 @@
           <div class="entry-body">
             <h2>${sec.heading}</h2>
             <ul>${sec.items.map(renderItem).join("")}</ul>
+            ${sec.isHomework ? renderDrillExpandPanel() : ""}
           </div>
         </article>
       `).join("");
@@ -2522,8 +2543,7 @@
       document.documentElement.setAttribute("data-discipline", currentDiscipline);
       document.body.setAttribute("data-discipline", currentDiscipline);
       document.documentElement.lang = currentLang === "zh" ? "zh-Hant" : currentLang;
-      document.title = `${headerTitle} — UFC GYM`;
-      document.getElementById("siteTitle").textContent = headerTitle;
+      document.title = `${headerTitle}`;
       document.getElementById("coachBadge").textContent = ui.coach;
       document.getElementById("mastheadTitle").textContent = currentDiscipline;
       document.getElementById("switchTargetLabel").textContent = nextDiscipline;
