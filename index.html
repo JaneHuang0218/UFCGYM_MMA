@@ -916,7 +916,41 @@
       fill: var(--accent-bright);
     }
 
+    /* Plain-text extra notes below flow cards */
+    .flow-extra-notes {
+      margin-top: 20px;
+      padding: 4px 6px 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 300;
+      line-height: 1.72;
+    }
+
+    .flow-extra-notes .extra-notes-title {
+      font-family: "JetBrains Mono", "Noto Sans TC", monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--accent-bright);
+      margin: 0 0 8px;
+      text-transform: uppercase;
+    }
+
+    .flow-extra-notes p {
+      margin: 0 0 6px;
+    }
+
+    .flow-extra-notes p:last-child {
+      margin-bottom: 0;
+    }
+
     @media (max-width: 720px) {
+      .coach-badge {
+        font-size: 0.62rem;
+        padding: 2px 9px;
+        margin-bottom: 3px;
+      }
+
       .entry {
         grid-template-columns: 1fr;
         gap: 6px;
@@ -925,12 +959,23 @@
 
       .pin-sweep-wrap {
         left: auto;
-        right: 16px;
-        transform: translateY(10px);
+        right: 0;
+        bottom: max(42px, calc(env(safe-area-inset-bottom, 0px) + 28px));
+        transform: translateX(10px);
       }
 
       .pin-sweep-wrap.visible {
-        transform: translateY(0);
+        transform: translateX(0);
+      }
+
+      .pin-sweep-pill {
+        width: 18px;
+        height: 72px;
+      }
+
+      .pin-sweep-pill svg {
+        width: 18px;
+        height: 72px;
       }
     }
 
@@ -2443,7 +2488,11 @@
       document.getElementById("topicDateMicro").textContent = topic.date;
       document.getElementById("topicCountMicro").textContent = `${String(list.length).padStart(2, "0")} ${UI[currentLang].secSuffix}`;
 
-      document.getElementById("flowList").innerHTML = list.map((sec, idx) => `
+      const isExtraNote = (sec) => /^(額外筆記|Extra Notes|Notas Extras)$/i.test((sec.heading || "").trim());
+      const mainSections = list.filter(sec => !isExtraNote(sec));
+      const extraSections = list.filter(sec => isExtraNote(sec));
+
+      const cardsHtml = mainSections.map((sec, idx) => `
         <article class="entry" style="--i:${idx}" onclick="this.classList.toggle('is-highlighted')" title="點擊畫重點 / 再次點擊取消">
           <div class="entry-rail">${String(idx + 1).padStart(2, "0")} //</div>
           <div class="entry-body">
@@ -2452,6 +2501,18 @@
           </div>
         </article>
       `).join("");
+
+      const extraHtml = extraSections.map(sec => `
+        <div class="flow-extra-notes">
+          <div class="extra-notes-title">// ${sec.heading}</div>
+          ${sec.items.map(item => {
+            const text = typeof item === "string" ? item : item.text;
+            return `<p>${text}</p>`;
+          }).join("")}
+        </div>
+      `).join("");
+
+      document.getElementById("flowList").innerHTML = cardsHtml + extraHtml;
     }
 
     function renderMoves() {
@@ -2613,7 +2674,41 @@
     let currentPress = 0;
     let isHolding = false;
 
+    const isMobileViewport = () => window.matchMedia("(max-width: 720px)").matches;
+
+    function syncPinSvgOrientation() {
+      const svg = pinBtn.querySelector("svg");
+      if (!svg) return;
+      if (isMobileViewport()) {
+        svg.setAttribute("viewBox", "0 0 18 72");
+      } else {
+        svg.setAttribute("viewBox", "0 0 72 18");
+      }
+      pinPath.setAttribute("d", buildGummyPillPath(currentPress, 0));
+    }
+
     function buildGummyPillPath(t, liftPx = 0) {
+      if (isMobileViewport()) {
+        // Vertical pill flush to the right edge (x = 18), bulging/squeezing left
+        const midDrop = t * 1.7;
+        const sideLift = t * 0.85 + liftPx;
+        const leftX = 2 + liftPx;
+        const rightX = 18;
+        const topY = 9 - t * 0.5;
+        const botY = 63 + t * 0.5;
+        const ctrlMidX = leftX + midDrop;
+        const edgeLeftX = leftX - sideLift;
+
+        return [
+          `M ${edgeLeftX.toFixed(2)} ${topY.toFixed(2)}`,
+          `Q ${ctrlMidX.toFixed(2)} 36 ${edgeLeftX.toFixed(2)} ${botY.toFixed(2)}`,
+          `A 7 7 0 0 0 ${rightX.toFixed(2)} ${botY.toFixed(2)}`,
+          `L ${rightX.toFixed(2)} ${topY.toFixed(2)}`,
+          `A 7 7 0 0 0 ${edgeLeftX.toFixed(2)} ${topY.toFixed(2)}`,
+          `Z`
+        ].join(" ");
+      }
+
       const midDrop = t * 1.7;
       const sideLift = t * 0.85 + liftPx;
       const topY = 2 + liftPx;
@@ -2709,7 +2804,10 @@
     }
 
     window.addEventListener("scroll", updatePinSweepVisibility, { passive: true });
-    window.addEventListener("resize", updatePinSweepVisibility, { passive: true });
+    window.addEventListener("resize", () => {
+      syncPinSvgOrientation();
+      updatePinSweepVisibility();
+    }, { passive: true });
 
     document.querySelectorAll(".lang-option").forEach(btn => {
       btn.addEventListener("click", (e) => {
@@ -2723,6 +2821,7 @@
 
     applyTheme();
     render();
+    syncPinSvgOrientation();
     updatePinSweepVisibility();
   </script>
 </body>
