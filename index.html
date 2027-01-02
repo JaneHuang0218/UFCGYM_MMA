@@ -360,86 +360,86 @@
     table.plan-table th { font-family: "JetBrains Mono", monospace; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; color: var(--accent-bright); text-transform: uppercase; }
     table.plan-table tr:last-child td { border-bottom: 0; }
 
-    /* Editorial Index / Atlas layout for Workout Menu (distinct from cards & tables) */
-    .atlas-shell {
-      border-top: 0.5px solid var(--line-strong);
-      border-bottom: 0.5px solid var(--line-strong);
-      background: var(--bg);
-    }
-    .atlas-row {
-      display: grid;
-      grid-template-columns: 76px 190px 1fr;
-      gap: 20px;
-      padding: 24px 12px;
-      border-bottom: 0.5px solid var(--line);
-      align-items: start;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-    }
-    .atlas-row:last-child { border-bottom: 0; }
-    .atlas-row:hover { background: var(--surface); }
-    .atlas-index {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.75rem;
-      letter-spacing: 0.14em;
-      color: var(--accent-bright);
-      padding-top: 4px;
-    }
-    .atlas-group-title {
-      font-size: clamp(1.35rem, 2.4vw, 1.85rem);
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-      color: var(--text-strong);
-    }
-    .atlas-group-count {
-      margin-top: 6px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.68rem;
-      letter-spacing: 0.1em;
-      color: var(--micro);
-    }
-    .atlas-machines {
+    /* Borderless Editorial Index: Group Title > Machine Name > Muscle Groups */
+    .atlas-stack {
       display: flex;
       flex-direction: column;
+      gap: 44px;
+    }
+    .atlas-band {
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+    .atlas-band-head {
+      display: flex;
+      align-items: baseline;
       gap: 12px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 0.5px solid var(--line-strong);
+    }
+    .atlas-index {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+    .atlas-group-title {
+      margin: 0;
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--accent-bright);
+    }
+    .atlas-machines {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 36px;
     }
     .atlas-machine-item {
-      display: grid;
-      grid-template-columns: minmax(190px, 1.1fr) minmax(220px, 1.4fr);
-      gap: 14px;
-      padding-bottom: 12px;
-      border-bottom: 0.5px dashed var(--line);
+      padding: 10px 0;
+      border-bottom: 0.5px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.18s ease;
     }
-    .atlas-machine-item:last-child {
-      padding-bottom: 0;
-      border-bottom: 0;
+    .atlas-machine-item:hover {
+      border-bottom-color: var(--line-strong);
+    }
+    .atlas-machine-item.is-open {
+      border-bottom-color: var(--accent);
     }
     .atlas-machine-name {
-      font-size: 0.9rem;
-      font-weight: 500;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
       color: var(--text-strong);
+      line-height: 1.35;
+      transition: color 0.16s ease;
     }
-    .atlas-muscle-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-    .muscle-chip {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 9px;
-      border-radius: 999px;
-      border: 0.5px solid var(--line-strong);
-      font-size: 0.74rem;
-      color: var(--text);
-      background: var(--surface-2);
-    }
-    .muscle-chip.primary {
-      border-color: var(--accent);
+    .atlas-machine-item.is-open .atlas-machine-name {
       color: var(--accent-bright);
-      background: transparent;
-      font-weight: 500;
+    }
+    .atlas-muscle-line {
+      display: none;
+      font-size: 0.78rem;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.5;
+      padding-top: 2px;
+    }
+    .atlas-machine-item.is-open .atlas-muscle-line {
+      display: block;
+      animation: panelReveal 0.2s ease both;
+    }
+    .atlas-muscle-primary {
+      color: var(--text);
+      font-weight: 400;
     }
 
     .pin-sweep-wrap {
@@ -456,8 +456,8 @@
     .pin-sweep-pill:hover path { fill: var(--accent-bright); }
 
     @media (max-width: 820px) {
-      .atlas-row { grid-template-columns: 1fr; gap: 10px; padding: 20px 6px; }
-      .atlas-machine-item { grid-template-columns: 1fr; gap: 6px; }
+      .atlas-machines { grid-template-columns: 1fr; gap: 4px; }
+      .atlas-stack { gap: 36px; }
     }
 
     @media (max-width: 720px) {
@@ -565,12 +565,12 @@
 
       <div class="entry-stack" id="planNotesList" style="margin-bottom:18px;"></div>
 
-      <div class="plan-card">
+      <div class="atlas-section" style="margin-top: 64px;">
         <div class="plan-header">
-          <h2 id="planMenuTitle">重訓內容 · 機械肌群對照</h2>
+          <h2 id="planMenuTitle">重訓肌群</h2>
           <span class="plan-sub" id="planMenuSub">MUSCLE ATLAS</span>
         </div>
-        <div class="atlas-shell" id="menuAtlas"></div>
+        <div class="atlas-stack" id="menuAtlas"></div>
       </div>
     </section>
   </main>
@@ -2076,7 +2076,7 @@
         tabFlow: "課程紀錄", tabMoves: "招式查詢", tabPlan: "訓練計畫",
         secSuffix: "SECTIONS",
         planScheduleTitle: "訓練課表", planScheduleSub: "9-WEEK CYCLE",
-        planMenuTitle: "重訓內容 · 機械肌群對照", planMenuSub: "MUSCLE ATLAS",
+        planMenuTitle: "重訓肌群", planMenuSub: "MUSCLE ATLAS",
         thDay: "日期", thLoc: "地點", thClass: "課程 / 重訓"
       },
       en: {
@@ -2084,7 +2084,7 @@
         tabFlow: "Course Log", tabMoves: "Moves Lookup", tabPlan: "Training Plan",
         secSuffix: "SECTIONS",
         planScheduleTitle: "Training Schedule", planScheduleSub: "9-WEEK CYCLE",
-        planMenuTitle: "Strength Content · Muscle Atlas", planMenuSub: "MUSCLE ATLAS",
+        planMenuTitle: "Strength Muscle Groups", planMenuSub: "MUSCLE ATLAS",
         thDay: "Day", thLoc: "Location", thClass: "Class / Workout"
       },
       pt: {
@@ -2092,7 +2092,7 @@
         tabFlow: "Registro", tabMoves: "Consulta", tabPlan: "Plano de Treino",
         secSuffix: "SEÇÕES",
         planScheduleTitle: "Cronograma de Treino", planScheduleSub: "CICLO DE 9 SEMANAS",
-        planMenuTitle: "Conteúdo de Força · Mapa Muscular", planMenuSub: "MAPA MUSCULAR",
+        planMenuTitle: "Grupos Musculares", planMenuSub: "MAPA MUSCULAR",
         thDay: "Dia", thLoc: "Local", thClass: "Aula / Treino"
       }
     };
@@ -2329,25 +2329,29 @@
       `).join("");
 
       document.getElementById("menuAtlas").innerHTML = WORKOUT_ATLAS.map(block => `
-        <div class="atlas-row">
-          <div class="atlas-index">${block.index} //</div>
-          <div>
-            <div class="atlas-group-title">${block.group[currentLang]}</div>
-            <div class="atlas-group-count">${block.machines.length} ${currentLang === "zh" ? "項訓練" : currentLang === "pt" ? "exercícios" : "drills"}</div>
+        <section class="atlas-band">
+          <div class="atlas-band-head">
+            <span class="atlas-index">${block.index}</span>
+            <h3 class="atlas-group-title">${block.group[currentLang]}</h3>
           </div>
           <div class="atlas-machines">
             ${block.machines.map(m => `
-              <div class="atlas-machine-item">
+              <div class="atlas-machine-item" role="button" tabindex="0" aria-expanded="false" onclick="toggleAtlasMachine(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleAtlasMachine(this);}">
                 <div class="atlas-machine-name">${m.name[currentLang]}</div>
-                <div class="atlas-muscle-meta">
-                  <span class="muscle-chip primary">${m.primary[currentLang]}</span>
-                  <span class="muscle-chip">${m.secondary[currentLang]}</span>
+                <div class="atlas-muscle-line">
+                  <span class="atlas-muscle-primary">${m.primary[currentLang]}</span>
+                  <span> · ${m.secondary[currentLang]}</span>
                 </div>
               </div>
             `).join("")}
           </div>
-        </div>
+        </section>
       `).join("");
+    }
+
+    function toggleAtlasMachine(el) {
+      const isOpen = el.classList.toggle("is-open");
+      el.setAttribute("aria-expanded", String(isOpen));
     }
 
     function render() {
