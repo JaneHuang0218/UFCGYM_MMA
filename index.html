@@ -61,20 +61,10 @@
       --accent-bright: var(--bjj-blue-bright);
     }
 
-    ::selection {
-      background: var(--accent);
-      color: #050505;
-    }
+    ::selection { background: var(--accent); color: #050505; }
+    ::-moz-selection { background: var(--accent); color: #050505; }
 
-    ::-moz-selection {
-      background: var(--accent);
-      color: #050505;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; }
 
     body {
@@ -89,901 +79,398 @@
       transition: background-color 0.24s ease, color 0.24s ease;
     }
 
-    button,
-    a,
-    [role="button"],
-    [role="menuitem"] {
+    button, a, [role="button"], [role="menuitem"] {
       -webkit-tap-highlight-color: transparent;
       -webkit-touch-callout: none;
     }
 
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: transparent;
-      border-bottom: 0;
-      pointer-events: none;
-    }
-
-    .header-inner {
-      pointer-events: none;
-    }
-
-    .header-controls {
-      pointer-events: auto;
-    }
-
-    .header-inner {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 13px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 16px;
-    }
+    header { position: sticky; top: 0; z-index: 20; background: transparent; border-bottom: 0; pointer-events: none; }
+    .header-inner { max-width: 1040px; margin: 0 auto; padding: 13px 24px; display: flex; align-items: center; justify-content: flex-end; gap: 16px; pointer-events: none; }
+    .header-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; pointer-events: auto; }
 
     .coach-badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 12px;
-      border-radius: 999px;
-      border: 0.5px solid var(--accent);
-      background: transparent;
-      color: var(--accent-bright);
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      line-height: 1.25;
-      white-space: nowrap;
-      margin-bottom: 4px;
-      transition: border-color 0.22s ease, color 0.22s ease;
-    }
-
-    .header-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
+      display: inline-flex; align-items: center; padding: 3px 12px; border-radius: 999px;
+      border: 0.5px solid var(--accent); background: transparent; color: var(--accent-bright);
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.04em; line-height: 1.25;
+      white-space: nowrap; margin-bottom: 4px; transition: border-color 0.22s ease, color 0.22s ease;
     }
 
     .ctrl-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      height: 34px;
-      padding: 0 10px;
-      border: 0;
-      border-radius: 999px;
-      background: transparent;
-      color: var(--text);
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      cursor: pointer;
-      user-select: none;
-      transition: color 0.18s ease, transform 0.16s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; padding: 0 10px;
+      border: 0; border-radius: 999px; background: transparent; color: var(--text);
+      font-family: "JetBrains Mono", monospace; font-size: 0.72rem; letter-spacing: 0.08em;
+      cursor: pointer; user-select: none; transition: color 0.18s ease, transform 0.16s ease;
     }
-
-    .icon-btn {
-      width: 34px;
-      padding: 0;
-    }
-
-    #themeIcon {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      height: 100%;
-      line-height: 0;
-    }
-
+    .icon-btn { width: 34px; padding: 0; }
+    #themeIcon { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; line-height: 0; }
     #themeIcon svg { display: block; }
-
-    .ctrl-btn:hover {
-      color: var(--text-strong);
-      transform: translateY(-1px);
-    }
-
+    .ctrl-btn:hover { color: var(--text-strong); transform: translateY(-1px); }
     .ctrl-btn:active { transform: translateY(1px); }
 
     .lang-menu { position: relative; }
-
     .lang-dropdown {
-      position: absolute;
-      right: 0;
-      top: calc(100% + 6px);
-      min-width: 162px;
-      padding: 4px;
-      border-radius: 12px;
-      border: 0.5px solid var(--line-strong);
-      background: var(--surface);
-      box-shadow: var(--shadow);
-      z-index: 30;
-      opacity: 0;
-      transform: translateY(-6px);
-      transform-origin: top right;
-      pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.18s ease;
+      position: absolute; right: 0; top: calc(100% + 6px); min-width: 162px; padding: 4px;
+      border-radius: 12px; border: 0.5px solid var(--line-strong); background: var(--surface);
+      box-shadow: var(--shadow); z-index: 30; opacity: 0; transform: translateY(-6px);
+      transform-origin: top right; pointer-events: none; transition: opacity 0.18s ease, transform 0.18s ease;
     }
-
-    .lang-dropdown.open {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-
+    .lang-dropdown.open { opacity: 1; transform: translateY(0); pointer-events: auto; }
     .lang-option {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 12px;
-      border: 0;
-      border-radius: 999px;
-      background: transparent;
-      color: var(--muted);
-      font-family: "Space Grotesk", "Noto Sans TC", sans-serif;
-      font-size: 0.84rem;
-      font-weight: 400;
-      text-align: left;
-      cursor: pointer;
-      user-select: none;
-      transition: background-color 0.15s ease, color 0.15s ease;
+      width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 8px 12px;
+      border: 0; border-radius: 999px; background: transparent; color: var(--muted);
+      font-family: "Space Grotesk", "Noto Sans TC", sans-serif; font-size: 0.84rem; font-weight: 400;
+      text-align: left; cursor: pointer; user-select: none; transition: background-color 0.15s ease, color 0.15s ease;
     }
+    .lang-option span { font-family: "JetBrains Mono", monospace; font-size: 0.68rem; opacity: 0.75; }
+    .lang-option:hover { background: var(--surface-2); color: var(--text-strong); }
+    .lang-option.active { background: var(--accent); color: #050505; font-weight: 600; }
 
-    .lang-option span {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.68rem;
-      opacity: 0.75;
-    }
-
-    .lang-option:hover {
-      background: var(--surface-2);
-      color: var(--text-strong);
-    }
-
-    .lang-option.active {
-      background: var(--accent);
-      color: #050505;
-      font-weight: 600;
-    }
-
-    main {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 32px 24px 120px;
-    }
-
-    .masthead {
-      position: relative;
-      padding-bottom: 24px;
-      border-bottom: 0.5px solid var(--line);
-      margin-bottom: 24px;
-      overflow: hidden;
-    }
-
-    .masthead-badge-row {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-    }
-
-    .masthead-switcher {
-      position: relative;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      gap: 20px;
-    }
+    main { max-width: 1040px; margin: 0 auto; padding: 32px 24px 120px; }
+    .masthead { position: relative; padding-bottom: 24px; border-bottom: 0.5px solid var(--line); margin-bottom: 24px; overflow: hidden; }
+    .masthead-badge-row { display: flex; align-items: center; justify-content: flex-start; }
+    .masthead-switcher { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 20px; }
 
     .masthead-title {
-      margin: 0;
-      border: 0;
-      background: transparent;
-      padding: 0;
-      text-decoration: none;
-      outline: none;
-      font-family: "Space Grotesk", sans-serif;
-      font-size: clamp(4.8rem, 13vw, 9.2rem);
-      font-weight: 700;
-      letter-spacing: -0.055em;
-      line-height: 0.86;
-      color: var(--text-strong);
-      user-select: none;
-      cursor: pointer;
+      margin: 0; border: 0; background: transparent; padding: 0; text-decoration: none; outline: none;
+      font-family: "Space Grotesk", sans-serif; font-size: clamp(4.8rem, 13vw, 9.2rem); font-weight: 700;
+      letter-spacing: -0.055em; line-height: 0.86; color: var(--text-strong); user-select: none; cursor: pointer;
     }
-
-    .masthead-title:focus,
-    .masthead-title:focus-visible {
-      text-decoration: none;
-      outline: none;
-    }
-
-    .masthead-title:hover {
-      color: var(--text-strong);
-      animation: probeFeint 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    @keyframes probeFeint {
-      0% { transform: translateX(0); }
-      38% { transform: translateX(2.5px); }
-      100% { transform: translateX(0); }
-    }
-
-    .masthead.is-probing .masthead-title {
-      animation: heroProbe 0.24s cubic-bezier(0.25, 0.9, 0.3, 1) forwards;
-    }
-
-    @keyframes heroProbe {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(4px); }
-    }
-
-    .masthead.is-countering .discipline-switch-btn {
-      animation: targetCounter 0.2s cubic-bezier(0.25, 0.9, 0.3, 1) both;
-    }
-
-    @keyframes targetCounter {
-      0% { transform: translate(0, 0); }
-      45% { transform: translate(-2px, 0.5px); }
-      100% { transform: translate(0, 0); }
-    }
-
-    .masthead.is-settling .masthead-title {
-      animation: heroSettle 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    @keyframes heroSettle {
-      0% { transform: translateX(4px); }
-      100% { transform: translateX(0); }
-    }
+    .masthead-title:focus, .masthead-title:focus-visible { text-decoration: none; outline: none; }
+    .masthead-title:hover { color: var(--text-strong); animation: probeFeint 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes probeFeint { 0% { transform: translateX(0); } 38% { transform: translateX(2.5px); } 100% { transform: translateX(0); } }
+    .masthead.is-probing .masthead-title { animation: heroProbe 0.24s cubic-bezier(0.25, 0.9, 0.3, 1) forwards; }
+    @keyframes heroProbe { 0% { transform: translateX(0); } 100% { transform: translateX(4px); } }
+    .masthead.is-countering .discipline-switch-btn { animation: targetCounter 0.2s cubic-bezier(0.25, 0.9, 0.3, 1) both; }
+    @keyframes targetCounter { 0% { transform: translate(0, 0); } 45% { transform: translate(-2px, 0.5px); } 100% { transform: translate(0, 0); } }
+    .masthead.is-settling .masthead-title { animation: heroSettle 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes heroSettle { 0% { transform: translateX(4px); } 100% { transform: translateX(0); } }
 
     .discipline-switch-btn {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 4px;
-      padding: 0 0 8px 0;
-      border: 0;
-      background: transparent;
-      text-decoration: none;
-      outline: none;
-      color: var(--ufc-red-bright);
-      font-family: "Space Grotesk", sans-serif;
-      font-size: clamp(1.2rem, 2.2vw, 1.65rem);
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      line-height: 1;
-      cursor: pointer;
-      user-select: none;
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease;
+      display: inline-flex; align-items: flex-end; gap: 4px; padding: 0 0 8px 0; border: 0; background: transparent;
+      text-decoration: none; outline: none; color: var(--ufc-red-bright); font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(1.2rem, 2.2vw, 1.65rem); font-weight: 600; letter-spacing: 0.03em; line-height: 1;
+      cursor: pointer; user-select: none; transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease;
     }
+    [data-discipline="BJJ"] .discipline-switch-btn { color: var(--bjj-blue-bright); }
+    .discipline-switch-btn:hover { animation: targetProbeLeft 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes targetProbeLeft { 0% { transform: translateX(0); } 38% { transform: translateX(-2.5px); } 100% { transform: translateX(0); } }
+    .switch-arrow { display: inline-flex; align-items: center; color: inherit; margin-bottom: 1px; transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease; }
+    .switch-arrow.point-left { transform: rotate(180deg); }
+    .switch-target { color: inherit; }
 
-    [data-discipline="BJJ"] .discipline-switch-btn {
-      color: var(--bjj-blue-bright);
-    }
-
-    .discipline-switch-btn:hover {
-      animation: targetProbeLeft 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    @keyframes targetProbeLeft {
-      0% { transform: translateX(0); }
-      38% { transform: translateX(-2.5px); }
-      100% { transform: translateX(0); }
-    }
-
-    .switch-arrow {
-      display: inline-flex;
-      align-items: center;
-      color: inherit;
-      margin-bottom: 1px;
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease;
-    }
-
-    .switch-arrow.point-left {
-      transform: rotate(180deg);
-    }
-
-    .switch-target {
-      color: inherit;
-    }
-
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
     .tabs button {
-      border: 0.5px solid var(--line-strong);
-      border-radius: 999px;
-      background: var(--surface);
-      color: var(--text);
-      font-weight: 400;
-      padding: 9px 22px;
-      font-family: "Space Grotesk", "Noto Sans TC", sans-serif;
-      font-size: 0.92rem;
-      letter-spacing: 0.01em;
-      cursor: pointer;
-      user-select: none;
-      transform: scale(1);
+      border: 0.5px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--text);
+      font-weight: 400; padding: 9px 22px; font-family: "Space Grotesk", "Noto Sans TC", sans-serif; font-size: 0.92rem;
+      letter-spacing: 0.01em; cursor: pointer; user-select: none; transform: scale(1);
       transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.24s ease, border-color 0.24s ease, color 0.24s ease;
     }
+    .tabs button:hover { transform: scale(1.006); border-color: var(--accent); color: var(--text-strong); }
+    .tabs button:active { transform: scale(0.988); transition-duration: 0.14s; }
+    .tabs button.is-impact { animation: tabImpact 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes tabImpact { 0% { transform: scale(0.988); } 55% { transform: scale(1.005); } 100% { transform: scale(1); } }
+    .tabs button.active { background: var(--accent); border-color: var(--accent); color: #050505; font-weight: 600; }
 
-    .tabs button:hover {
-      transform: scale(1.006);
-      border-color: var(--accent);
-      color: var(--text-strong);
-    }
-
-    .tabs button:active {
-      transform: scale(0.988);
-      transition-duration: 0.14s;
-    }
-
-    .tabs button.is-impact {
-      animation: tabImpact 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    @keyframes tabImpact {
-      0% { transform: scale(0.988); }
-      55% { transform: scale(1.005); }
-      100% { transform: scale(1); }
-    }
-
-    .tabs button.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #050505;
-      font-weight: 600;
-    }
-
-    .flow-subbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 14px;
-      border: 0.5px solid var(--line);
-      border-radius: 8px;
-      background: var(--surface);
-    }
-
+    .flow-subbar { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px; border: 0.5px solid var(--line); border-radius: 8px; background: var(--surface); }
     .topic-pill {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 6px;
-      border: 0.5px solid var(--line);
-      background: transparent;
-      color: var(--muted);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-family: "Space Grotesk", "Noto Sans TC", sans-serif;
-      font-size: 0.84rem;
-      font-weight: 300;
-      cursor: pointer;
-      user-select: none;
+      display: inline-flex; align-items: baseline; gap: 6px; border: 0.5px solid var(--line); background: transparent;
+      color: var(--muted); padding: 6px 14px; border-radius: 999px; font-family: "Space Grotesk", "Noto Sans TC", sans-serif;
+      font-size: 0.84rem; font-weight: 300; cursor: pointer; user-select: none;
       transition: transform 0.16s ease, border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
     }
-
-    .topic-pill .idx {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.66rem;
-      color: var(--micro);
-    }
-
-    .topic-pill:hover {
-      border-color: var(--line-strong);
-      color: var(--text-strong);
-      transform: translateY(-1px);
-    }
-
+    .topic-pill .idx { font-family: "JetBrains Mono", monospace; font-size: 0.66rem; color: var(--micro); }
+    .topic-pill:hover { border-color: var(--line-strong); color: var(--text-strong); transform: translateY(-1px); }
     .topic-pill:active { transform: translateY(1px); }
-
-    .topic-pill.active {
-      border-color: var(--accent);
-      background: var(--surface-2);
-      color: var(--text-strong);
-      font-weight: 500;
-    }
-
+    .topic-pill.active { border-color: var(--accent); background: var(--surface-2); color: var(--text-strong); font-weight: 500; }
     .topic-pill.active .idx { color: var(--accent-bright); }
 
     .topic-meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 2px 16px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      color: var(--micro);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 2px 16px;
+      font-family: "JetBrains Mono", monospace; font-size: 0.72rem; letter-spacing: 0.12em; color: var(--micro);
     }
 
     .view-panel { animation: panelReveal 0.28s ease both; }
+    @keyframes panelReveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-    @keyframes panelReveal {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .entry-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
+    .entry-stack { display: flex; flex-direction: column; gap: 12px; }
     .entry {
-      display: grid;
-      grid-template-columns: 76px 1fr;
-      gap: 20px;
-      padding: 20px 22px;
-      border: 0.5px solid var(--line);
-      border-radius: 8px;
-      background: var(--surface);
-      animation: entryIn 0.28s ease both;
-      animation-delay: calc(var(--i, 0) * 30ms);
-      transition: border-color 0.18s ease;
+      display: grid; grid-template-columns: 76px 1fr; gap: 20px; padding: 20px 22px;
+      border: 0.5px solid var(--line); border-radius: 8px; background: var(--surface);
+      animation: entryIn 0.28s ease both; animation-delay: calc(var(--i, 0) * 30ms); transition: border-color 0.18s ease;
     }
-
     .entry:hover { border-color: var(--line-strong); }
-
-    #viewFlow .entry {
-      cursor: pointer;
-    }
-
+    #viewFlow .entry { cursor: pointer; }
     #viewFlow .entry .key-hl {
       text-decoration: none;
       background-image: linear-gradient(transparent calc(100% - 0.75px), rgba(239, 35, 60, 0.55) calc(100% - 0.75px));
-      background-size: 0% 100%;
-      background-repeat: no-repeat;
-      transition: background-size 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
-      padding-bottom: 0.5px;
+      background-size: 0% 100%; background-repeat: no-repeat;
+      transition: background-size 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease; padding-bottom: 0.5px;
+    }
+    #viewFlow .entry.is-highlighted { border-color: var(--line); }
+    #viewFlow .entry.is-highlighted .key-hl { background-size: 100% 100%; color: inherit; }
+    @keyframes entryIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .entry-rail { font-family: "JetBrains Mono", monospace; font-size: 0.74rem; color: var(--accent-bright); letter-spacing: 0.08em; padding-top: 4px; }
+    .entry-body h2, .entry-body h3 { margin: 0 0 10px; font-size: 1.22rem; font-weight: 600; letter-spacing: -0.02em; color: var(--text-strong); }
+    .entry-body ul { margin: 0; padding-left: 18px; }
+    .entry-body li { margin-bottom: 6px; font-size: 0.86rem; font-weight: 300; line-height: 1.68; color: var(--text); }
+    .entry-body ul ul { margin-top: 5px; padding-left: 18px; }
+    .entry-body li::marker { color: var(--accent-bright); font-family: "JetBrains Mono", monospace; font-size: 0.85em; }
+
+        /* Schedule split rows */
+    .schedule-split { display: flex; flex-direction: column; gap: 6px; }
+    .schedule-line { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .schedule-tag {
+      display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 999px;
+      font-family: "JetBrains Mono", monospace; font-size: 0.68rem; letter-spacing: 0.04em;
+      border: 0.5px solid var(--line-strong); color: var(--text-strong); background: var(--surface-2);
+    }
+    .schedule-tag.course { border-color: var(--accent); color: var(--accent-bright); background: transparent; }
+
+    /* BJJ unified blue for 3.作業 button & expanded panel */
+    [data-discipline="BJJ"] .hw-drill-btn {
+      border-color: var(--bjj-blue-bright);
+      color: var(--bjj-blue-bright);
+    }
+    [data-discipline="BJJ"] .hw-drill-btn:hover {
+      background: rgba(19, 72, 184, 0.16);
+    }
+    [data-discipline="BJJ"] .hw-drill-btn.active {
+      background: var(--bjj-blue-bright);
+      border-color: var(--bjj-blue-bright);
+      color: #ffffff;
+    }
+    [data-discipline="BJJ"] .hw-expand-panel {
+      background: #1348b8;
+      color: #ffffff;
+    }
+    [data-discipline="BJJ"] .hw-expand-header {
+      border-bottom-color: rgba(255, 255, 255, 0.28);
+    }
+    [data-discipline="BJJ"] .hw-expand-header h3,
+    [data-discipline="BJJ"] .hw-expand-date,
+    [data-discipline="BJJ"] .hw-expand-section h4,
+    [data-discipline="BJJ"] .hw-expand-section li,
+    [data-discipline="BJJ"] .hw-expand-section li::marker {
+      color: #ffffff;
     }
 
-    #viewFlow .entry.is-highlighted {
-      border-color: var(--line);
+    /* Course log: extra notes without box border, visually separated by accent left bar */
+    .flow-extra-notes {
+      margin-top: 22px;
+      padding: 10px 0 10px 18px;
+      border: 0;
+      border-left: 2.5px solid var(--accent-bright);
+      border-radius: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 300;
+      line-height: 1.72;
     }
-
-    #viewFlow .entry.is-highlighted .key-hl {
-      background-size: 100% 100%;
-      color: inherit;
-    }
-
-    @keyframes entryIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .entry-rail {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.74rem;
-      color: var(--accent-bright);
-      letter-spacing: 0.08em;
-      padding-top: 4px;
-    }
-
-    .entry-body h2,
-    .entry-body h3 {
+    .flow-extra-notes .extra-notes-title {
       margin: 0 0 10px;
+      font-family: "Space Grotesk", "Noto Sans TC", sans-serif;
       font-size: 1.22rem;
       font-weight: 600;
       letter-spacing: -0.02em;
       color: var(--text-strong);
+      line-height: 1.35;
     }
-
-    .entry-body ul {
-      margin: 0;
-      padding-left: 18px;
-    }
-
-    .entry-body li {
-      margin-bottom: 6px;
-      font-size: 0.86rem;
-      font-weight: 300;
-      line-height: 1.68;
-      color: var(--text);
-    }
-
-    .entry-body ul ul {
-      margin-top: 5px;
-      padding-left: 18px;
-    }
-
-    .entry-body li::marker {
-      color: var(--accent-bright);
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.85em;
-    }
-
-    /* Homework Drill Buttons & Expanded Red Panel */
-    .hw-drill-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 2px 10px;
-      margin-right: 4px;
-      border-radius: 999px;
-      border: 0.5px solid var(--ufc-red);
-      background: transparent;
-      color: var(--ufc-red-bright);
+    .flow-extra-notes p { margin: 0 0 6px; color: var(--text); font-size: 0.86rem; }
+    .flow-extra-notes p:last-child { margin-bottom: 0; }
+    .flow-extra-notes .extra-notes-title {
+      margin: 0 0 10px;
       font-family: "Space Grotesk", "Noto Sans TC", sans-serif;
-      font-size: 0.8rem;
-      font-weight: 500;
-      cursor: pointer;
-      user-select: none;
-      transition: background-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
-    }
-
-    .hw-drill-btn:hover {
-      background: rgba(210, 10, 10, 0.14);
-      transform: translateY(-1px);
-    }
-
-    .hw-drill-btn.active {
-      background: var(--ufc-red);
-      color: #050505;
+      font-size: 1.22rem;
       font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-strong);
+      line-height: 1.35;
     }
+    .flow-extra-notes p { margin: 0 0 6px; color: var(--text); font-size: 0.86rem; }
+    .flow-extra-notes p:last-child { margin-bottom: 0; }
+
+    .hw-drill-btn {
+      display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; margin-right: 4px;
+      border-radius: 999px; border: 0.5px solid var(--ufc-red); background: transparent; color: var(--ufc-red-bright);
+      font-family: "Space Grotesk", "Noto Sans TC", sans-serif; font-size: 0.8rem; font-weight: 500;
+      cursor: pointer; user-select: none; transition: background-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+    }
+    .hw-drill-btn:hover { background: rgba(210, 10, 10, 0.14); transform: translateY(-1px); }
+    .hw-drill-btn.active { background: var(--ufc-red); color: #050505; font-weight: 600; }
 
     .hw-expand-panel {
-      margin-top: 14px;
-      padding: 18px 20px;
-      border-radius: 8px;
-      background: #d20a0a;
-      color: #050505;
-      cursor: pointer;
-      animation: panelReveal 0.24s ease both;
-      transition: opacity 0.18s ease;
+      margin-top: 14px; padding: 18px 20px; border-radius: 8px; background: #d20a0a; color: #050505;
+      cursor: pointer; animation: panelReveal 0.24s ease both; transition: opacity 0.18s ease;
     }
+    .hw-expand-panel:hover { opacity: 0.95; }
+    .hw-expand-header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 0.5px solid rgba(5, 5, 5, 0.28); }
+    .hw-expand-header h3 { margin: 0; font-size: 1.05rem; font-weight: 700; color: #050505; }
+    .hw-expand-date { font-family: "JetBrains Mono", monospace; font-size: 0.7rem; font-weight: 600; color: #050505; opacity: 0.82; }
+    .hw-expand-section { margin-bottom: 12px; }
+    .hw-expand-section:last-child { margin-bottom: 0; }
+    .hw-expand-section h4 { margin: 0 0 6px; font-size: 0.94rem; font-weight: 700; color: #050505; }
+    .hw-expand-section ul { margin: 0; padding-left: 18px; }
+    .hw-expand-section li { margin-bottom: 4px; font-size: 0.85rem; font-weight: 500; line-height: 1.62; color: #050505; }
+    .hw-expand-section li::marker { color: #050505; }
 
-    .hw-expand-panel:hover {
-      opacity: 0.95;
-    }
-
-    .hw-expand-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-      border-bottom: 0.5px solid rgba(5, 5, 5, 0.28);
-    }
-
-    .hw-expand-header h3 {
-      margin: 0;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #050505;
-    }
-
-    .hw-expand-date {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: #050505;
-      opacity: 0.82;
-    }
-
-    .hw-expand-section {
-      margin-bottom: 12px;
-    }
-
-    .hw-expand-section:last-child {
-      margin-bottom: 0;
-    }
-
-    .hw-expand-section h4 {
-      margin: 0 0 6px;
-      font-size: 0.94rem;
-      font-weight: 700;
-      color: #050505;
-    }
-
-    .hw-expand-section ul {
-      margin: 0;
-      padding-left: 18px;
-    }
-
-    .hw-expand-section li {
-      margin-bottom: 4px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      line-height: 1.62;
-      color: #050505;
-    }
-
-    .hw-expand-section li::marker {
-      color: #050505;
-    }
-
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 12px 14px;
-      border: 0.5px solid var(--line);
-      border-radius: 8px;
-      background: var(--surface);
-      margin-bottom: 20px;
-    }
-
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 14px; border: 0.5px solid var(--line); border-radius: 8px; background: var(--surface); margin-bottom: 20px; }
     .filter-btn {
-      border: 0.5px solid var(--line);
-      background: transparent;
-      color: var(--muted);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.74rem;
-      font-weight: 400;
-      letter-spacing: 0.08em;
-      cursor: pointer;
-      user-select: none;
+      border: 0.5px solid var(--line); background: transparent; color: var(--muted); padding: 6px 14px;
+      border-radius: 999px; font-family: "JetBrains Mono", monospace; font-size: 0.74rem; font-weight: 400;
+      letter-spacing: 0.08em; cursor: pointer; user-select: none;
       transition: transform 0.16s ease, border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
     }
-
-    .filter-btn:hover {
-      border-color: var(--line-strong);
-      color: var(--text-strong);
-      transform: translateY(-1px);
-    }
-
+    .filter-btn:hover { border-color: var(--line-strong); color: var(--text-strong); transform: translateY(-1px); }
     .filter-btn:active { transform: translateY(1px); }
+    .filter-btn.active { border-color: var(--accent); background: var(--accent); color: #050505; font-weight: 600; }
 
-    .filter-btn.active {
-      border-color: var(--accent);
-      background: var(--accent);
-      color: #050505;
-      font-weight: 600;
-    }
-
-    .group-box {
-      border: 0.5px solid var(--line);
-      border-radius: 8px;
-      padding: 16px;
-      background: var(--surface);
-      margin-bottom: 18px;
-    }
-
+    .group-box { border: 0.5px solid var(--line); border-radius: 8px; padding: 16px; background: var(--surface); margin-bottom: 18px; }
     .group-title {
-      margin: 0 0 14px;
-      padding-bottom: 10px;
-      border-bottom: 0.5px solid var(--line);
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--accent-bright);
+      margin: 0 0 14px; padding-bottom: 10px; border-bottom: 0.5px solid var(--line);
+      font-family: "JetBrains Mono", monospace; font-size: 0.74rem; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--accent-bright);
     }
-
     .group-box .entry { background: var(--bg); }
-
-    .move-tag {
-      display: inline-block;
-      margin-bottom: 6px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.66rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent-bright);
-    }
-
-    .muted {
-      color: var(--text);
-      font-size: 0.86rem;
-      font-weight: 300;
-      line-height: 1.68;
-      margin: 0;
-    }
-
-    .move-footer {
-      margin-top: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .move-tag { display: inline-block; margin-bottom: 6px; font-family: "JetBrains Mono", monospace; font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-bright); }
+    .muted { color: var(--text); font-size: 0.86rem; font-weight: 300; line-height: 1.68; margin: 0; }
+    .move-footer { margin-top: 12px; display: flex; align-items: center; gap: 8px; }
     .move-date-link {
-      appearance: none;
-      border: 0;
-      background: transparent;
-      padding: 0;
-      color: var(--micro);
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.7rem;
-      letter-spacing: 0.1em;
-      cursor: pointer;
-      user-select: none;
-      text-decoration: underline;
-      text-decoration-thickness: 0.5px;
-      text-decoration-color: var(--line-strong);
-      text-underline-offset: 3px;
+      appearance: none; border: 0; background: transparent; padding: 0; color: var(--micro);
+      font-family: "JetBrains Mono", monospace; font-size: 0.7rem; letter-spacing: 0.1em;
+      cursor: pointer; user-select: none; text-decoration: underline; text-decoration-thickness: 0.5px;
+      text-decoration-color: var(--line-strong); text-underline-offset: 3px;
       transition: color 0.16s ease, transform 0.16s ease, text-decoration-color 0.16s ease;
     }
+    .move-date-link:hover { color: var(--accent-bright); text-decoration-color: var(--accent-bright); transform: translateX(2px); }
 
-    .move-date-link:hover {
-      color: var(--accent-bright);
-      text-decoration-color: var(--accent-bright);
-      transform: translateX(2px);
-    }
-
-    .plan-card {
-      border: 0.5px solid var(--line);
-      border-radius: 8px;
-      background: var(--surface);
-      padding: 20px 22px;
-      margin-bottom: 16px;
-    }
-
+    /* Requirement 4: Editorial / Aonnoy Sengupta-inspired layout for Training Plan & Muscle Matrix */
+    .plan-card { border: 0.5px solid var(--line); border-radius: 8px; background: var(--surface); padding: 22px 24px; margin-bottom: 18px; }
     .plan-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      border-bottom: 0.5px solid var(--line);
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px;
+      padding-bottom: 14px; margin-bottom: 18px; border-bottom: 0.5px solid var(--line);
     }
-
-    .plan-header h2 {
-      margin: 0;
-      font-size: 1.16rem;
-      font-weight: 600;
-      color: var(--text-strong);
-    }
+    .plan-header h2 { margin: 0; font-size: 1.32rem; font-weight: 600; letter-spacing: -0.025em; color: var(--text-strong); }
+    .plan-sub { font-family: "JetBrains Mono", monospace; font-size: 0.72rem; letter-spacing: 0.1em; color: var(--accent-bright); }
 
     .table-wrap { overflow-x: auto; }
-
-    table.plan-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.86rem;
-      font-weight: 300;
-    }
-
-    table.plan-table th,
-    table.plan-table td {
-      padding: 11px 12px;
-      border-bottom: 0.5px solid var(--line);
-      text-align: left;
-      vertical-align: top;
-    }
-
-    table.plan-table th {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      color: var(--accent-bright);
-      text-transform: uppercase;
-    }
-
+    table.plan-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; font-weight: 300; }
+    table.plan-table th, table.plan-table td { padding: 12px 14px; border-bottom: 0.5px solid var(--line); text-align: left; vertical-align: top; }
+    table.plan-table th { font-family: "JetBrains Mono", monospace; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; color: var(--accent-bright); text-transform: uppercase; }
     table.plan-table tr:last-child td { border-bottom: 0; }
 
-    .pin-sweep-wrap {
-      position: fixed;
-      left: 50%;
-      right: auto;
-      bottom: 0;
-      z-index: 25;
-      opacity: 0;
-      transform: translate(-50%, 10px);
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    /* Editorial Index / Atlas layout for Workout Menu (distinct from cards & tables) */
+    .atlas-shell {
+      border-top: 0.5px solid var(--line-strong);
+      border-bottom: 0.5px solid var(--line-strong);
+      background: var(--bg);
     }
-
-    .pin-sweep-wrap.visible {
-      opacity: 1;
-      transform: translate(-50%, 0);
-      pointer-events: auto;
+    .atlas-row {
+      display: grid;
+      grid-template-columns: 76px 190px 1fr;
+      gap: 20px;
+      padding: 24px 12px;
+      border-bottom: 0.5px solid var(--line);
+      align-items: start;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
-
-    .pin-sweep-pill {
-      display: block;
-      width: 72px;
-      height: 18px;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      cursor: pointer;
-      touch-action: none;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-      will-change: transform;
-    }
-
-    .pin-sweep-pill svg {
-      display: block;
-      width: 100%;
-      height: 100%;
-      overflow: visible;
-    }
-
-    .pin-sweep-pill path {
-      fill: var(--accent);
-      transition: fill 0.16s ease;
-    }
-
-    .pin-sweep-pill:hover path {
-      fill: var(--accent-bright);
-    }
-
-    /* Plain-text extra notes below flow cards */
-    .flow-extra-notes {
-      margin-top: 20px;
-      padding: 4px 6px 0;
-      color: var(--muted);
-      font-size: 0.84rem;
-      font-weight: 300;
-      line-height: 1.72;
-    }
-
-    .flow-extra-notes .extra-notes-title {
-      font-family: "JetBrains Mono", "Noto Sans TC", monospace;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
+    .atlas-row:last-child { border-bottom: 0; }
+    .atlas-row:hover { background: var(--surface); }
+    .atlas-index {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
       color: var(--accent-bright);
-      margin: 0 0 8px;
-      text-transform: uppercase;
+      padding-top: 4px;
+    }
+    .atlas-group-title {
+      font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--text-strong);
+    }
+    .atlas-group-count {
+      margin-top: 6px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: var(--micro);
+    }
+    .atlas-machines {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .atlas-machine-item {
+      display: grid;
+      grid-template-columns: minmax(190px, 1.1fr) minmax(220px, 1.4fr);
+      gap: 14px;
+      padding-bottom: 12px;
+      border-bottom: 0.5px dashed var(--line);
+    }
+    .atlas-machine-item:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+    .atlas-machine-name {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-strong);
+    }
+    .atlas-muscle-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .muscle-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 0.5px solid var(--line-strong);
+      font-size: 0.74rem;
+      color: var(--text);
+      background: var(--surface-2);
+    }
+    .muscle-chip.primary {
+      border-color: var(--accent);
+      color: var(--accent-bright);
+      background: transparent;
+      font-weight: 500;
     }
 
-    .flow-extra-notes p {
-      margin: 0 0 6px;
+    .pin-sweep-wrap {
+      position: fixed; left: 50%; right: auto; bottom: 0; z-index: 25; opacity: 0;
+      transform: translate(-50%, 10px); pointer-events: none; transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    .pin-sweep-wrap.visible { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+    .pin-sweep-pill {
+      display: block; width: 72px; height: 18px; padding: 0; border: 0; background: transparent;
+      cursor: pointer; touch-action: none; user-select: none; -webkit-tap-highlight-color: transparent; will-change: transform;
+    }
+    .pin-sweep-pill svg { display: block; width: 100%; height: 100%; overflow: visible; }
+    .pin-sweep-pill path { fill: var(--accent); transition: fill 0.16s ease; }
+    .pin-sweep-pill:hover path { fill: var(--accent-bright); }
 
-    .flow-extra-notes p:last-child {
-      margin-bottom: 0;
+    @media (max-width: 820px) {
+      .atlas-row { grid-template-columns: 1fr; gap: 10px; padding: 20px 6px; }
+      .atlas-machine-item { grid-template-columns: 1fr; gap: 6px; }
     }
 
     @media (max-width: 720px) {
-      .coach-badge {
-        font-size: 0.62rem;
-        padding: 2px 9px;
-        margin-bottom: 3px;
-      }
-
-      .entry {
-        grid-template-columns: 1fr;
-        gap: 6px;
-        padding: 16px;
-      }
-
-      .pin-sweep-wrap {
-        left: auto;
-        right: 0;
-        bottom: max(42px, calc(env(safe-area-inset-bottom, 0px) + 28px));
-        transform: translateX(10px);
-      }
-
-      .pin-sweep-wrap.visible {
-        transform: translateX(0);
-      }
-
-      .pin-sweep-pill {
-        width: 18px;
-        height: 72px;
-      }
-
-      .pin-sweep-pill svg {
-        width: 18px;
-        height: 72px;
-      }
+      .coach-badge { font-size: 0.62rem; padding: 2px 9px; margin-bottom: 3px; }
+      .entry { grid-template-columns: 1fr; gap: 6px; padding: 16px; }
+      .pin-sweep-wrap { left: auto; right: 0; bottom: max(42px, calc(env(safe-area-inset-bottom, 0px) + 28px)); transform: translateX(10px); }
+      .pin-sweep-wrap.visible { transform: translateX(0); }
+      .pin-sweep-pill { width: 18px; height: 72px; }
+      .pin-sweep-pill svg { width: 18px; height: 72px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
@@ -1059,15 +546,16 @@
     <section id="viewPlan" class="view-panel" style="display:none;">
       <div class="plan-card">
         <div class="plan-header">
-          <h2 id="planScheduleTitle">每週訓練課表</h2>
+          <h2 id="planScheduleTitle">訓練課表</h2>
+          <span class="plan-sub" id="planScheduleSub">9-WEEK CYCLE</span>
         </div>
         <div class="table-wrap">
           <table class="plan-table">
             <thead>
               <tr>
-                <th id="thDay">Day</th>
-                <th id="thLoc">Location</th>
-                <th id="thClass">Class &amp; Workout</th>
+                <th id="thDay">日期</th>
+                <th id="thLoc">地點</th>
+                <th id="thClass">課程 / 重訓</th>
               </tr>
             </thead>
             <tbody id="scheduleBody"></tbody>
@@ -1075,23 +563,14 @@
         </div>
       </div>
 
-      <div class="entry-stack" id="planNotesList" style="margin-bottom:16px;"></div>
+      <div class="entry-stack" id="planNotesList" style="margin-bottom:18px;"></div>
 
       <div class="plan-card">
         <div class="plan-header">
-          <h2 id="planMenuTitle">肌群訓練菜單</h2>
+          <h2 id="planMenuTitle">重訓內容 · 機械肌群對照</h2>
+          <span class="plan-sub" id="planMenuSub">MUSCLE ATLAS</span>
         </div>
-        <div class="table-wrap">
-          <table class="plan-table">
-            <thead>
-              <tr>
-                <th id="thGroup">Muscle Group</th>
-                <th id="thExercises">Exercises</th>
-              </tr>
-            </thead>
-            <tbody id="menuBody"></tbody>
-          </table>
-        </div>
+        <div class="atlas-shell" id="menuAtlas"></div>
       </div>
     </section>
   </main>
@@ -1178,7 +657,7 @@
             {
               heading: "1. 蝦式原地逃脫",
               items: [
-                "橋式，屁股離地，腳底版貼地",
+                "橋式，屁股離地，腳底板貼地",
                 "側身，腳蹬地，髖往後往側向推，身體下壓",
                 "腳和髖帶動身體收回，回原姿勢，換邊"
               ]
@@ -1509,7 +988,7 @@
               items: [
                 "泰拳、MMA使用，拳擊不可",
                 "短距離、殺傷力高",
-                "一手<span class=\"key-hl\">護太陽穴防守</span>，攻擊手收下巴下方穩定後用<span class=\"key-hl\">核心轉髖轉肩肘攻擊</span>"
+                "一手<span class=\"key-hl\">護太陽穴手肘夾緊防守</span>，攻擊手收下巴下方穩定後用<span class=\"key-hl\">核心轉髖轉肩肘攻擊</span>"
               ]
             },
             {
@@ -1524,7 +1003,7 @@
                 "<span class=\"key-hl\">支撐腳先轉角度</span>，穩定重心",
                 "<span class=\"key-hl\">轉髖用屁股發力帶到腳</span>，膝蓋向下扭轉多一些，膝蓋不刻意彎曲太多(會像跆拳道)",
                 "用<span class=\"key-hl\">脛骨攻擊</span>而不是腳踝或腳背",
-                "收腿也是<span class=\"key-hl\">先收髖收屁股再收回腿</span>，不刻意彎曲膝蓋收腿(會像跆拳道)",
+                "收腿也是<span class=\"key-hl\">先收髖收屁股再收腿</span>，不刻意彎曲膝蓋收腿(會像跆拳道)",
                 "低中高的側踢技巧基本是一樣的，想要踢更高需加強柔軟度和平衡"
               ]
             },
@@ -1599,7 +1078,7 @@
               items: [
                 "Used in Muay Thai and MMA, not boxing.",
                 "Short range, high damage.",
-                "One hand <span class=\"key-hl\">guards temple</span>; striking arm stabilizes under chin then <span class=\"key-hl\">rotates core, hips, shoulders, and elbow</span>."
+                "One hand <span class=\"key-hl\">guards temple with elbow tucked tight</span>; striking arm stabilizes under chin then <span class=\"key-hl\">rotates core, hips, shoulders, and elbow</span>."
               ]
             },
             {
@@ -1689,7 +1168,7 @@
               items: [
                 "Usado em Muay Thai e MMA, não no boxe.",
                 "Curta distância, alto dano.",
-                "Uma mão <span class=\"key-hl\">protege a têmpora</span>; braço de ataque firma sob o queixo e <span class=\"key-hl\">gira core, quadril, ombros e cotovelo</span>."
+                "Uma mão <span class=\"key-hl\">protege a têmpora com cotovelo fechado</span>; braço de ataque firma sob o queixo e <span class=\"key-hl\">gira core, quadril, ombros e cotovelo</span>."
               ]
             },
             {
@@ -1775,72 +1254,144 @@
             {
               heading: "1. 中心站位",
               items: [
-                "站在<span class=\"key-hl\">八角龍正中間擁有絕對優勢</span>，小幅度角度旋轉就可讓對手在移動上吃力",
-                "中心有<span class=\"key-hl\">主攻權</span>讓對手要不斷側移退後閃躲",
-                "外圈防守方<span class=\"key-hl\">不可往後退兩步</span>，高機率被對手前衝撞擊倒抱摔"
+                "站在<span class=\"key-hl\">八角籠正中間擁有絕對優勢</span>，雙方需優先搶主控位。",
+                "中心位小幅度角度旋轉就可讓對手在移動上吃力，對手要不斷側移退後閃躲。",
+                "容易在對手“繞圈橫移”時被切入角度反擊。",
+                "<span class=\"key-hl\">不直線追人，用橫向側移堵住對手繞圈</span>（直線易被對手繞開而翻轉局勢）。"
               ]
             },
             {
-              heading: "2. 籠邊站位(待補)",
+              heading: "2. 籠邊站位(壓制方)",
               items: [
-                "攻擊方用<span class=\"key-hl\">Underhook內勾</span>控制對手上半身，面朝對手方向，腳膝蓋固定在對手雙腳中間屈膝重心往前往下，<span class=\"key-hl\">頭貼對方下巴，另一手控制手腕</span>，全身壓制防止對方逃脫",
-                "攻擊方可以用膝撞、單腿或雙腿抱摔(<span class=\"key-hl\">降重心不可彎腰</span>)",
-                "被壓制方須脫離籠邊設法反壓制，身體微前傾，雙腳緊貼籠邊膝蓋微屈，<span class=\"key-hl\">腳尖不朝前(易被放倒)</span>",
-                "<span class=\"key-hl\">推對方頸部</span>反轉攻防位置",
-                "？？？"
+                "壓制方用<span class=\"key-hl\">Underhook內勾</span>控制對手上半身，面朝對手方向，腳膝蓋固定在對手雙腳中間屈膝重心往前往下，<span class=\"key-hl\">頭貼對手下巴，另一手控制手腕</span>，全身壓制防止對方逃脫",
+                "攻擊方可以用膝撞、單腿或雙腿抱摔(<span class=\"key-hl\">降重心不可彎腰</span>)"
               ]
             },
             {
-              heading: "3. 環繞攻擊(待補)",
-              items: ["（文件標題列有此節，目前無細項內容。）"]
+              heading: "3. 籠邊站位(被壓制方)",
+              items: [
+                "被壓制方須脫離籠邊設法反壓制，身體微前傾，下巴收好，雙腳側面緊貼籠邊膝蓋微屈，<span class=\"key-hl\">腳尖平行不垂直籠子</span>(易被放倒)。",
+                {
+                  text: "<span class=\"key-hl\">開空間搶內勾</span>（擇一發動）：",
+                  sub: [
+                    "<strong>方法 A（控頸）</strong>：右手下壓側推對手後頸，製造空隙後左手搶 Underhook。",
+                    "<strong>方法 B（推手肘）</strong>：推開對手手肘（打開門），上推對方頸部後左手搶 Underhook。"
+                  ]
+                },
+                "<span class=\"key-hl\">反轉動作</span>：左手搶到 Underhook 後，左腳前跨轉身、右腳跟上，將對手翻轉貼向鐵網。",
+                "反轉後選擇：繼續壓制對手，或脫離後連帶攻擊（不直線後退）。"
+              ]
+            },
+            {
+              heading: "4. 外圈站位",
+              items: [
+                "利用<span class=\"key-hl\">橫向側移／繞圈（Circle Out）</span>，打斷對手的進攻節奏，找機會繞回中心。",
+                "<span class=\"key-hl\">絕不連續往後直退</span>（退兩步就容易撞網，高機率被對手前衝撞擊倒抱摔。）",
+                "多用角度閃避，避免被逼退到籠邊。（課堂練習：出兩拳退一步閃避、出兩拳退一步閃避後側移兩步）",
+                "<span class=\"key-hl\">往對手前手外側或空檔側繞</span>（雙方都右撇就左移），避免走進後手重拳／高掃路徑"
+              ]
+            },
+            {
+              heading: "額外筆記",
+              items: [
+                "問題：如何往左移，對方左拳出很快，左移腳步不順一直被打到"
+              ]
             }
           ],
           en: [
             {
               heading: "1. Center Control",
               items: [
-                "Holding the <span class=\"key-hl\">exact center of the octagon gives a major advantage</span>; small angle rotations make opponent movement difficult.",
-                "Center grants <span class=\"key-hl\">initiative</span>, forcing opponent to circle, retreat, and evade constantly.",
-                "Outside defender <span class=\"key-hl\">must not step straight back twice</span>—high risk of being blitz-takedowned."
+                "Holding the <span class=\"key-hl\">exact center of the octagon gives a major advantage</span>; both fighters prioritize claiming control.",
+                "Small angle rotations from center make opponent movement difficult, forcing them to circle, retreat, and evade constantly.",
+                "Vulnerable to being angled and countered when the opponent circles out laterally.",
+                "<span class=\"key-hl\">Do not chase in a straight line; cut off circling with lateral steps</span> (chasing straight lets them pivot out and flip control)."
               ]
             },
             {
-              heading: "2. Cage Control (To Be Updated)",
+              heading: "2. Cage Control (Attacker / Pinning)",
               items: [
                 "Attacker uses <span class=\"key-hl\">underhook</span> to control upper body, faces opponent, wedges knees between opponent legs with knees bent and weight forward/down, <span class=\"key-hl\">head against chin, other hand controls wrist</span>, full-body pin to prevent escape.",
-                "Attacker can throw knees, single-leg, or double-leg takedowns (<span class=\"key-hl\">drop level, do not bend at waist</span>).",
-                "Pinned defender must clear the cage and reverse: slight forward lean, feet tight to cage with knees slightly bent, <span class=\"key-hl\">toes not pointing straight ahead (easy to trip)</span>.",
-                "<span class=\"key-hl\">Push opponent neck</span> to reverse offense/defense position.",
-                "???"
+                "Attacker can throw knees, single-leg, or double-leg takedowns (<span class=\"key-hl\">drop level, do not bend at waist</span>)."
               ]
             },
             {
-              heading: "3. Circling Attacks (To Be Updated)",
-              items: ["(Section header in document; no sub-items recorded yet.)"]
+              heading: "3. Cage Control (Defender / Pinned)",
+              items: [
+                "Defender must clear the cage and reverse: slight forward lean, chin tucked, feet flat against cage laterally with knees slightly bent, <span class=\"key-hl\">toes parallel rather than perpendicular to the fence</span> (easy to trip).",
+                {
+                  text: "<span class=\"key-hl\">Create space and fight for underhook</span> (pick one):",
+                  sub: [
+                    "<strong>Method A (Neck Control)</strong>: right hand presses down/sideways on opponent back of neck to make room, then left hand digs for underhook.",
+                    "<strong>Method B (Push Elbow)</strong>: push opponent elbow open (open the door), push neck up, then left hand digs for underhook."
+                  ]
+                },
+                "<span class=\"key-hl\">Reversal</span>: once left hand secures underhook, step left foot forward, pivot body, follow with right foot, and turn opponent against the cage.",
+                "Post-reversal options: continue pinning opponent, or disengage with follow-up strikes (do not retreat straight back)."
+              ]
+            },
+            {
+              heading: "4. Outside Positioning",
+              items: [
+                "Use <span class=\"key-hl\">lateral movement / Circle Out</span> to break opponent rhythm and look to circle back to center.",
+                "<span class=\"key-hl\">Never retreat straight back consecutively</span> (two steps hit the cage, high risk of blitz takedown).",
+                "Use angled evasions to avoid getting backed into the fence. (Class drill: throw 2 punches, step back to evade; throw 2 punches, step back to evade then sidestep twice.)",
+                "<span class=\"key-hl\">Circle toward opponent lead hand outside or open side</span> (if both orthodox, circle left) to stay away from rear power punch / head kick."
+              ]
+            },
+            {
+              heading: "Extra Notes",
+              items: [
+                "Question: How to move left when opponent's jab is very fast—left footwork feels clunky and keeps getting hit."
+              ]
             }
           ],
           pt: [
             {
               heading: "1. Controle do Centro",
               items: [
-                "Ocupar o <span class=\"key-hl\">centro do octógono dá vantagem absoluta</span>; pequenos giros de ângulo dificultam o deslocamento do oponente.",
-                "O centro dá <span class=\"key-hl\">iniciativa</span>, obrigando o oponente a circular, recuar e esquivar o tempo todo.",
-                "Quem defende fora <span class=\"key-hl\">não deve recuar dois passos retos</span>—alto risco de ser atropelado e quedado."
+                "Ocupar o <span class=\"key-hl\">centro do octógono dá vantagem absoluta</span>; ambos buscam prioridade nesse controle.",
+                "Pequenos giros de ângulo dificultam o deslocamento do oponente, obrigando-o a circular, recuar e esquivar o tempo todo.",
+                "Vulnerável a ser angulado e contra-atacado quando o oponente circula lateralmente.",
+                "<span class=\"key-hl\">Não persiga em linha reta; corte o círculo com deslocamento lateral</span> (linha reta facilita ser girado)."
               ]
             },
             {
-              heading: "2. Controle na Grade (A Completar)",
+              heading: "2. Controle na Grade (Atacante)",
               items: [
                 "Atacante usa <span class=\"key-hl\">underhook</span> para controlar o tronco, de frente para o oponente, cunha os joelhos entre as pernas com peso à frente/baixo, <span class=\"key-hl\">cabeça no queixo, outra mão controla o punho</span> e pressiona o corpo todo.",
-                "Atacante pode usar joelhadas, single-leg ou double-leg (<span class=\"key-hl\">baixar o nível sem curvar a coluna</span>).",
-                "Quem está preso deve sair da grade e inverter: leve inclinação à frente, pés colados na grade com joelhos semiflexionados, <span class=\"key-hl\">pontas dos pés não viradas para frente (fácil derrubar)</span>.",
-                "<span class=\"key-hl\">Empurre o pescoço do oponente</span> para inverter a posição.",
-                "???"
+                "Atacante pode usar joelhadas, single-leg ou double-leg (<span class=\"key-hl\">baixar o nível sem curvar a coluna</span>)."
               ]
             },
             {
-              heading: "3. Ataques Circulando (A Completar)",
-              items: ["(Título de seção no documento; sem itens detalhados ainda.)"]
+              heading: "3. Controle na Grade (Defensor)",
+              items: [
+                "Quem está preso deve sair da grade e inverter: leve inclinação à frente, queixo protegido, pés colados na grade com joelhos semiflexionados, <span class=\"key-hl\">pontas dos pés paralelas e não perpendiculares à grade</span> (fácil derrubar).",
+                {
+                  text: "<span class=\"key-hl\">Abrir espaço e disputar underhook</span> (escolha uma):",
+                  sub: [
+                    "<strong>Método A (Controle de Nuca)</strong>: mão direita pressiona/empurra a nuca lateralmente para abrir espaço, depois mão esquerda ganha underhook.",
+                    "<strong>Método B (Empurrar Cotovelo)</strong>: empurre o cotovelo abrindo espaço, empurre o pescoço para cima e mão esquerda ganha underhook."
+                  ]
+                },
+                "<span class=\"key-hl\">Inversão</span>: após a esquerda garantir o underhook, avance o pé esquerdo, gire o tronco, acompanhe com o direito e prenda o oponente na grade.",
+                "Após inverter: continue pressionando ou saia atacando em sequência (não recuar reto)."
+              ]
+            },
+            {
+              heading: "4. Posicionamento Externo",
+              items: [
+                "Use <span class=\"key-hl\">deslocamento lateral / Circle Out</span> para quebrar o ritmo do oponente e voltar ao centro.",
+                "<span class=\"key-hl\">Nunca recue em linha reta repetidamente</span> (dois passos batem na grade, alto risco de queda).",
+                "Use ângulos para não ser encurralado. (Treino: dois golpes, passo atrás esquivando; dois golpes, passo atrás e dois passos laterais.)",
+                "<span class=\"key-hl\">Circule para o lado externo da mão da frente ou brecha</span> (ambos destros, circule à esquerda) para evitar mão traseira forte / chute alto."
+              ]
+            },
+            {
+              heading: "Notas Extras",
+              items: [
+                "Dúvida: Como deslocar para a esquerda quando o jab do oponente é muito rápido; os passos à esquerda travam e continuo levando golpes."
+              ]
             }
           ]
         }
@@ -1852,12 +1403,12 @@
       { category: "offense", topicId: "fundamentals", name: { zh: "左拳、右拳", en: "Jab / Cross", pt: "Jab / Direto" }, detail: { zh: "左前右後直線出拳、轉肩膀身體不前傾下壓、髖和腳扭轉；直線原路線收拳，手不下掉回下巴防禦。", en: "Straight line out and back without dropping hands; rotate shoulders, hips, and feet.", pt: "Retos em linha reta sem baixar a guarda; giro de ombros e quadril." } },
       { category: "offense", topicId: "fundamentals", name: { zh: "勾拳", en: "Hook", pt: "Cruzado / Gancho" }, detail: { zh: "核心轉動出拳，不蓄力、手心朝自己保護手腕；打擊點為肋骨而非側腰，收拳直線收回。", en: "No wind-up, palm facing yourself, target ribs, straight return.", pt: "Sem telegrafar, palma voltada para si, alvo nas costelas." } },
       { category: "offense", topicId: "fundamentals", name: { zh: "上勾拳", en: "Uppercut", pt: "Uppercut" }, detail: { zh: "微下潛收手、手肘內夾不蓄力；踩地往上微轉腰送拳至下巴，手心朝自己且直線收回。", en: "Drive from knees and hips to the chin with palm inward.", pt: "Suba com pernas e quadril para o queixo, palma voltada para si." } },
-      { category: "offense", topicId: "fundamentals", name: { zh: "肘擊", en: "Elbow", pt: "Cotovelo" }, detail: { zh: "短距離高殺傷力；一手護太陽穴防守，攻擊手收下巴下方穩定後轉髖轉肩肘擊。", en: "Close-range strike while keeping opposite hand guarding the temple.", pt: "Golpe curto com a mão oposta protegendo a têmpora." } },
+      { category: "offense", topicId: "fundamentals", name: { zh: "肘擊", en: "Elbow", pt: "Cotovelo" }, detail: { zh: "短距離高殺傷力；一手護太陽穴手肘夾緊防守，攻擊手收下巴下方穩定後轉髖轉肩肘擊。", en: "Close-range strike while keeping opposite hand guarding the temple with elbow tucked tight.", pt: "Golpe curto com a mão oposta protegendo a têmpora e cotovelo fechado." } },
       { category: "offense", topicId: "fundamentals", name: { zh: "側踢", en: "Side Kick", pt: "Chute Lateral" }, detail: { zh: "支撐腳先轉角度，轉髖用屁股發力帶到腳、膝蓋向下扭轉；用脛骨攻擊，先收髖再收回腿。", en: "Pivot support foot, drive with hips/glutes, strike with shin, retract hip first.", pt: "Gire o pé de apoio, chute com a canela e recolha o quadril primeiro." } },
       { category: "offense", topicId: "fundamentals", name: { zh: "膝撞", en: "Knee", pt: "Joelho" }, detail: { zh: "送髖膝蓋往前從上往下壓；雙手不放掉，持續護住頭部。", en: "Drive hips forward and press knee down while guarding the head.", pt: "Projete o quadril e pressione o joelho mantendo a guarda alta." } },
       { category: "control", topicId: "combos", name: { zh: "Ground Control / Pinning（地面壓制）", en: "Ground Control / Pinning", pt: "Ground Control / Pinning" }, detail: { zh: "雙腳微張跪姿降重心，雙手肘內夾控制對方臀部防蝦式逃脫；邊壓制邊打擊時另一側手肘維持釘住臀部。", en: "Pin hips with tucked elbows to stop shrimps while striking.", pt: "Cotovelos fechados nos quadris contra fuga de quadril." } },
       { category: "control", topicId: "combos", name: { zh: "Back Control（背部控制）", en: "Back Control", pt: "Back Control" }, detail: { zh: "左膝前移到對手身體正下方配合髖腿槓桿後仰翻坐，雙腳鎖死；腋下手在上方疊手壓住環抱手，接觸點為手腕。", en: "Off-center seatbelt grip, wrist contact, no interlocked fingers.", pt: "Pegada fora do centro com contato nos punhos." } },
-      { category: "control", topicId: "positioning", name: { zh: "Cage Control（籠邊壓制）", en: "Cage Control", pt: "Controle na Grade" }, detail: { zh: "攻擊方用Underhook內勾控制上半身，膝蓋固定在對手雙腳中間屈膝重心往前往下，頭貼下巴、另一手控腕。", en: "Underhook, head under chin, knee wedge, and wrist control.", pt: "Underhook, cabeça no queixo e controle de punho na grade." } },
+      { category: "control", topicId: "positioning", name: { zh: "Cage Control（籠邊壓制）", en: "Cage Control", pt: "Controle na Grade" }, detail: { zh: "壓制方用Underhook內勾控制上半身，膝蓋固定在對手雙腳中間屈膝重心往前往下，頭貼下巴、另一手控腕。", en: "Underhook, head under chin, knee wedge, and wrist control.", pt: "Underhook, cabeça no queixo e controle de punho na grade." } },
       { category: "defense", topicId: "combos", name: { zh: "Sprawl（防抱摔）", en: "Sprawl", pt: "Sprawl" }, detail: { zh: "面朝方向的手往肩上下勾，另一手往腋下上勾；Sprawl雙腿後跳大張，全身及屁股下壓防反轉。", en: "Overhook/underhook frame, wide legs back, low hips.", pt: "Controle de ombro/axila, pernas abertas atrás e quadril baixo." } },
       { category: "defense", topicId: "fundamentals", name: { zh: "格擋", en: "Block", pt: "Bloqueio" }, detail: { zh: "原本在下巴位置的雙手緊貼臉部與太陽穴上滑，不留縫隙避免打到自己。", en: "Tight high guard along face and temples with no gaps.", pt: "Guarda alta e justa no rosto e têmporas." } },
       { category: "defense", topicId: "fundamentals", name: { zh: "閃躲", en: "Slip", pt: "Esquiva" }, detail: { zh: "靠膝蓋彎曲橫移下潛閃避，不折腰。", en: "Bend knees to slip laterally without bending at the waist.", pt: "Dobre os joelhos para esquivar sem dobrar a cintura." } },
@@ -1901,10 +1452,11 @@
               ]
             },
             {
-              heading: "4. 側向控制雙腿邏輯",
+              heading: "額外筆記",
               items: [
-                "<span class=\"key-hl\">不併攏、不坐地</span>，前後錯開紮穩基底",
-                "靠近對手髖側的腳在<span class=\"key-hl\">前下方(支撐基底)</span>，距離較遠的在<span class=\"key-hl\">後上方(防翻推)</span>"
+                "側向控制雙腿邏輯",
+                "不併攏、不坐地，前後錯開紮穩基底",
+                "靠近對手髖側的腳在前下方(支撐基底)，距離較遠的在後上方(防翻推)"
               ]
             }
           ],
@@ -1937,10 +1489,11 @@
               ]
             },
             {
-              heading: "4. Side Control Leg Base Logic",
+              heading: "Extra Notes",
               items: [
-                "<span class=\"key-hl\">Do not bring feet together or sit</span>; stagger front/back for a solid base.",
-                "Hip-side leg <span class=\"key-hl\">lower/forward (support base)</span>, far-side leg <span class=\"key-hl\">higher/back (anti-reversal)</span>."
+                "Side Control Leg Base Logic",
+                "Do not bring feet together or sit; stagger front/back for a solid base.",
+                "Hip-side leg lower/forward (support base), far-side leg higher/back (anti-reversal)."
               ]
             }
           ],
@@ -1973,10 +1526,11 @@
               ]
             },
             {
-              heading: "4. Lógica das Pernas no Controle Lateral",
+              heading: "Notas Extras",
               items: [
-                "<span class=\"key-hl\">Não junte os pés nem sente</span>; alterne frente/trás para base firme.",
-                "Perna do lado do quadril <span class=\"key-hl\">à frente/baixo (base)</span>, perna distante <span class=\"key-hl\">atrás/cima (anti-inversão)</span>."
+                "Lógica das Pernas no Controle Lateral",
+                "Não junte os pés nem sente; alterne frente/trás para base firme.",
+                "Perna do lado do quadril à frente/baixo (base), perna distante atrás/cima (anti-inversão)."
               ]
             }
           ]
@@ -1985,7 +1539,8 @@
       {
         id: "bjj-lapel",
         date: "2026.1227",
-        title: { zh: "衣角控制（Lapel System）", en: "Lapel System (Draft)", pt: "Sistema de Lapela" },
+        /* Requirement 2: 中文按鈕“衣角控制”後的英文刪掉 */
+        title: { zh: "衣角控制", en: "Lapel System (Draft)", pt: "Sistema de Lapela" },
         sections: {
           zh: [
             {
@@ -2260,69 +1815,259 @@
       { category: "submission", topicId: "bjj-lapel", name: { zh: "衣角三角絞（Lapel Triangle Choke）", en: "Lapel Triangle Choke", pt: "Triângulo de Lapela" }, detail: { zh: "衣角鎖臂後轉成近乎垂直角度（不可側身），橋式抬臀並雙腿內夾。", en: "Trap arm with lapel, shrimp perpendicular, bridge and squeeze.", pt: "Trave o braço, ajuste perpendicular, faça a ponte e finalize." } }
     ];
 
+    /* Requirement 3: “訓練計畫”文件更新成中文，三種語言全部調整 */
     const TRAINING_SCHEDULE = [
-      { day: { zh: "週一", en: "Monday", pt: "Segunda" }, loc: { zh: "敦南", en: "Dunnan", pt: "Dunnan" }, detail: { zh: "課程：Muay Thai \"C\"、Boxing \"T\"｜重訓：胸（高強度）、二頭、下背", en: "Class: Muay Thai \"C\", Boxing \"T\" | Workout: Chest (Hard), Biceps, Lower Back", pt: "Aula: Muay Thai \"C\", Boxe \"T\" | Treino: Peito (Intenso), Bíceps, Lombar" } },
-      { day: { zh: "週二", en: "Tuesday", pt: "Terça" }, loc: { zh: "內湖", en: "Neihu", pt: "Neihu" }, detail: { zh: "課程：Muay Thai \"C\"、Muay Thai \"T\"｜重訓：全身（輕量）", en: "Class: Muay Thai \"C\", Muay Thai \"T\" | Workout: Full Body (Light)", pt: "Aula: Muay Thai \"C\", Muay Thai \"T\" | Treino: Corpo Inteiro (Leve)" } },
-      { day: { zh: "週三", en: "Wednesday", pt: "Quarta" }, loc: "—", detail: { zh: "課程：休息｜重訓：休息｜作業（Homework）", en: "Class: Day Off | Workout: Day Off | Homework", pt: "Aula: Folga | Treino: Folga | Dever de Casa" } },
-      { day: { zh: "週四", en: "Thursday", pt: "Quinta" }, loc: { zh: "敦南", en: "Dunnan", pt: "Dunnan" }, detail: { zh: "課程：1-on-1 一對一｜重訓：背（高強度）、三頭、核心", en: "Class: 1-on-1 Class | Workout: Back (Hard), Triceps, Abs", pt: "Aula: 1-on-1 | Treino: Costas (Intenso), Tríceps, Abdômen" } },
-      { day: { zh: "週五", en: "Friday", pt: "Sexta" }, loc: { zh: "內湖", en: "Neihu", pt: "Neihu" }, detail: { zh: "課程：Muay Thai \"B\"、MMA \"B\"｜重訓：腿日（高強度）", en: "Class: Muay Thai \"B\", MMA \"B\" | Workout: Leg Day (Hard)", pt: "Aula: Muay Thai \"B\", MMA \"B\" | Treino: Pernas (Intenso)" } },
-      { day: { zh: "週六", en: "Saturday", pt: "Sábado" }, loc: { zh: "內湖", en: "Neihu", pt: "Neihu" }, detail: { zh: "課程：BJJ 18:00｜重訓：休息｜作業（Homework）", en: "Class: BJJ Class 18:00 | Workout: Day Off | Homework", pt: "Aula: BJJ 18:00 | Treino: Folga | Dever de Casa" } },
-      { day: { zh: "週日", en: "Sunday", pt: "Domingo" }, loc: { zh: "敦南", en: "Dunnan", pt: "Dunnan" }, detail: { zh: "課程：MMA \"B\"、BJJ 17:00｜重訓：背（中等）、核心", en: "Class: MMA \"B\", BJJ Class 17:00 | Workout: Back (Medium), Abs", pt: "Aula: MMA \"B\", BJJ 17:00 | Treino: Costas (Médio), Abdômen" } }
+      {
+        day: { zh: "週一", en: "Monday (Mon)", pt: "Segunda-feira (Seg)" },
+        loc: { zh: "敦南", en: "Dunnan", pt: "Dunnan" },
+        course: { zh: "泰拳體適能、拳擊技巧訓練", en: "Muay Thai Conditioning, Boxing Tech", pt: "Condicionamento Muay Thai, Boxe Técnico" },
+        workout: { zh: "胸（高強度）、二頭、下背", en: "Chest (High), Biceps, Lower Back", pt: "Peito (Alto), Bíceps, Lombar" }
+      },
+      {
+        day: { zh: "週二", en: "Tuesday (Tue)", pt: "Terça-feira (Ter)" },
+        loc: { zh: "內湖", en: "Neihu", pt: "Neihu" },
+        course: { zh: "泰拳體適能、泰拳技巧訓練", en: "Muay Thai Conditioning, Muay Thai Tech", pt: "Condicionamento Muay Thai, Muay Thai Técnico" },
+        workout: { zh: "全身（輕量）", en: "Full Body (Light)", pt: "Corpo Inteiro (Leve)" }
+      },
+      {
+        day: { zh: "週三", en: "Wednesday (Wed)", pt: "Quarta-feira (Qua)" },
+        loc: "—",
+        course: { zh: "休息日（作業：週三＆週六）", en: "Rest Day (Homework)", pt: "Descanso (Dever de Casa)" },
+        workout: { zh: "休息日", en: "Rest Day", pt: "Descanso" }
+      },
+      {
+        day: { zh: "週四", en: "Thursday (Thu)", pt: "Quinta-feira (Qui)" },
+        loc: { zh: "敦南", en: "Dunnan", pt: "Dunnan" },
+        course: { zh: "一對一課程", en: "1-on-1 Session", pt: "Sessão 1-on-1" },
+        workout: { zh: "背（高強度）、三頭、腹肌", en: "Back (High), Triceps, Abs", pt: "Costas (Alto), Tríceps, Abdômen" }
+      },
+      {
+        day: { zh: "週五", en: "Friday (Fri)", pt: "Sexta-feira (Sex)" },
+        loc: { zh: "內湖", en: "Neihu", pt: "Neihu" },
+        course: { zh: "泰拳技巧訓練、泰拳基礎、MMA基礎", en: "Muay Thai Tech, Muay Thai Basics, MMA Basics", pt: "Muay Thai Técnico, Básico Muay Thai, Básico MMA" },
+        workout: { zh: "腿日（高強度）", en: "Leg Day (High)", pt: "Pernas (Alto)" }
+      },
+      {
+        day: { zh: "週六", en: "Saturday (Sat)", pt: "Sábado (Sáb)" },
+        loc: { zh: "內湖", en: "Neihu", pt: "Neihu" },
+        course: { zh: "泰拳體適能、BJJ 課程 18:00｜作業", en: "Muay Thai Conditioning, BJJ 18:00 | Homework", pt: "Condicionamento Muay Thai, BJJ 18:00 | Dever de Casa" },
+        workout: { zh: "休息日", en: "Rest Day", pt: "Descanso" }
+      },
+      {
+        day: { zh: "週日", en: "Sunday (Sun)", pt: "Domingo (Dom)" },
+        loc: { zh: "敦南", en: "Dunnan", pt: "Dunnan" },
+        course: { zh: "MMA基礎、BJJ課程 17:00", en: "MMA Basics, BJJ 17:00", pt: "Básico MMA, BJJ 17:00" },
+        workout: { zh: "背（中等強度）、腹肌", en: "Back (Medium), Abs", pt: "Costas (Médio), Abdômen" }
+      }
     ];
 
     const TRAINING_NOTES = {
       zh: [
-        { heading: "1. 有氧（Cardio）", items: ["單車：20 分鐘｜阻力 10｜70–90 RPM", "跑步：12 分鐘｜速度 6–8"] },
-        { heading: "2. 預約規則（Booking）", items: ["1-on-1 一對一：前一天私訊教練預約", "BJJ（週六／週日）：前一天私訊教練確認是否開課"] },
+        { heading: "1. 有氧", items: ["飛輪：20 分鐘｜阻力 10｜70–90 RPM", "跑步：12 分鐘｜速度 6–8"] },
+        { heading: "2. 預約規則", items: ["一對一課程：前一天私訊教練預約", "BJJ 課程（週六／週日）：前一天私訊教練確認是否開課"] },
         {
-          heading: "3. 作業內容（週三＆週六）",
+          heading: "3. 作業（週三＆週六）",
           isHomework: true,
           items: [
-            "型態與時長：每項 3 組（做 2 分鐘、休 1 分鐘），總計約 40 分鐘",
-            { type: "drillBtn", drillId: "shrimp", label: "地板作業", desc: "：蝦式、換髖／轉圈、左右橫移" },
-            { type: "drillBtn", drillId: "muaythai", label: "泰拳作業", desc: "：提脛防踢接快拳、抗阻轉拳（10 kg）" }
+            "組數與時間：每個訓練項目 3 組（訓練 2 分鐘、休息 1 分鐘），總計約 40 分鐘",
+            { type: "drillBtn", drillId: "shrimp", label: "地板訓練", desc: "：蝦式逃脫、轉髖／原地轉圈、左右橫向移動" },
+            { type: "drillBtn", drillId: "muaythai", label: "泰拳訓練", desc: "：格擋（Check）接快速出拳、抗阻轉身出拳（10 kg）" }
           ]
         },
-        { heading: "4. 1-on-1 課程結構（3 週輪替）", items: ["第 1 週：打擊（拳擊）＋ 摔柔（BJJ）", "第 2 週：打擊（泰拳）＋ 摔柔（BJJ）", "第 3 週：MMA"] }
+        { heading: "4. 一對一課程架構（3 週輪替）", items: ["第 1 週：打擊（拳擊）＋ 摔技／寢技（BJJ）", "第 2 週：打擊（泰拳）＋ 摔技／寢技（BJJ）", "第 3 週：MMA"] },
+        { heading: "5. 團體課程", items: ["一個月 16 堂，每週平均 4 堂", "優先次序：拳擊技巧訓練 > MMA基礎 > 泰拳技巧 > 泰拳體適能", "BJJ 為教練額外加開，不列入團課範圍"] }
       ],
       en: [
-        { heading: "1. Cardio", items: ["Cycling: 20 min | Resistance 10 | 70–90 RPM", "Running: 12 min | Speed 6–8"] },
-        { heading: "2. Booking", items: ["1-on-1 Class: DM coach the day before to book", "BJJ Class (Saturday / Sunday): DM coach the day before to confirm if class is running"] },
+        { heading: "1. Cardio", items: ["Spin Bike: 20 min | Resistance 10 | 70–90 RPM", "Running: 12 min | Speed 6–8"] },
+        { heading: "2. Booking Rules", items: ["1-on-1 Sessions: Message coach the day before to reserve", "BJJ Classes (Sat / Sun): Message coach the day before to confirm class"] },
         {
-          heading: "3. Homework (Wednesday & Saturday)",
+          heading: "3. Homework (Wed & Sat)",
           isHomework: true,
           items: [
-            "Format & Duration: 3 sets per drill (2 min work, 1 min rest), ~40 min total",
-            { type: "drillBtn", drillId: "shrimp", label: "Ground Drills", desc: ": Shrimp, Hip Switch / Spin, Side-to-Side Drills" },
-            { type: "drillBtn", drillId: "muaythai", label: "Muay Thai Drills", desc: ": Leg Block (Check) into Fast Punches, Resisted Punch Rotation (10 kg)" }
+            "Sets & Time: 3 sets per drill (2 min work, 1 min rest), ~40 min total",
+            { type: "drillBtn", drillId: "shrimp", label: "Floor Drills", desc: ": Shrimp escape, hip switch / spin, lateral movement" },
+            { type: "drillBtn", drillId: "muaythai", label: "Muay Thai Drills", desc: ": Check into fast punches, resisted rotational punches (10 kg)" }
           ]
         },
-        { heading: "4. 1-on-1 Class Structure (3-Week Rotation)", items: ["Week 1: Striking (Boxing) + Grappling (BJJ)", "Week 2: Striking (Muay Thai) + Grappling (BJJ)", "Week 3: MMA"] }
+        { heading: "4. 1-on-1 Structure (3-Week Rotation)", items: ["Week 1: Striking (Boxing) + Grappling (BJJ)", "Week 2: Striking (Muay Thai) + Grappling (BJJ)", "Week 3: MMA"] },
+        { heading: "5. Group Classes", items: ["16 classes/month (~4/week avg)", "Priority: Boxing Tech > MMA Basics > Muay Thai Tech > Muay Thai Conditioning", "BJJ is an extra coach session outside the group pass"] }
       ],
       pt: [
-        { heading: "1. Cardio", items: ["Bike: 20 min | Resistência 10 | 70–90 RPM", "Corrida: 12 min | Velocidade 6–8"] },
-        { heading: "2. Agendamento", items: ["1-on-1: Enviar mensagem ao coach no dia anterior", "BJJ (Sábado / Domingo): Confirmar com o coach no dia anterior"] },
+        { heading: "1. Cardio", items: ["Bike Indoor: 20 min | Resistência 10 | 70–90 RPM", "Corrida: 12 min | Velocidade 6–8"] },
+        { heading: "2. Regras de Agendamento", items: ["Sessões 1-on-1: Avisar o coach no dia anterior", "Aulas de BJJ (Sáb / Dom): Confirmar com o coach no dia anterior"] },
         {
-          heading: "3. Dever de Casa (Quarta e Sábado)",
+          heading: "3. Dever de Casa (Qua e Sáb)",
           isHomework: true,
           items: [
-            "Formato: 3 séries por exercício (2 min ativo, 1 min descanso), ~40 min no total",
-            { type: "drillBtn", drillId: "shrimp", label: "Solo", desc: ": Shrimp, Troca de Quadril / Giro, Deslocamento Lateral" },
-            { type: "drillBtn", drillId: "muaythai", label: "Muay Thai", desc: ": Defesa de Chute com Socos Rápidos, Rotação Resistida (10 kg)" }
+            "Séries e Tempo: 3 séries por exercício (2 min ativo, 1 min descanso), ~40 min no total",
+            { type: "drillBtn", drillId: "shrimp", label: "Solo", desc: ": Fuga de quadril, troca/giro, deslocamento lateral" },
+            { type: "drillBtn", drillId: "muaythai", label: "Muay Thai", desc: ": Defesa com socos rápidos, rotação resistida (10 kg)" }
           ]
         },
-        { heading: "4. Estrutura 1-on-1 (Ciclo de 3 Semanas)", items: ["Semana 1: Trocação (Boxe) + Grappling (BJJ)", "Semana 2: Trocação (Muay Thai) + Grappling (BJJ)", "Semana 3: MMA"] }
+        { heading: "4. Estrutura 1-on-1 (Ciclo de 3 Semanas)", items: ["Semana 1: Trocação (Boxe) + Grappling (BJJ)", "Semana 2: Trocação (Muay Thai) + Grappling (BJJ)", "Semana 3: MMA"] },
+        { heading: "5. Aulas em Grupo", items: ["16 aulas/mês (média de 4/semana)", "Prioridade: Boxe Técnico > Básico MMA > Muay Thai Técnico > Condicionamento", "BJJ é aula extra do coach fora do pacote em grupo"] }
       ]
     };
 
-    const WORKOUT_MENU = [
-      { group: { zh: "胸（Chest）", en: "Chest", pt: "Peito" }, exercises: "Pec Deck Fly (Butterfly Machine), Iso-Lateral Plate-Loaded Chest Press" },
-      { group: { zh: "背（Back）", en: "Back", pt: "Costas" }, exercises: "Iso-Lateral Plate-Loaded Row (High / Mid / Low Grips), Roman Chair Back Extension" },
-      { group: { zh: "腿（Legs）", en: "Legs", pt: "Pernas" }, exercises: "Barbell Back Squat, Romanian Deadlift (RDL), Seated Leg Curl Machine, Leg Extension Machine, Hip Adduction Machine, Cable Glute Kickback, Cable Hip Abduction (Side Kick), Calf Raise Machine" },
-      { group: { zh: "核心（Core）", en: "Core", pt: "Abdômen" }, exercises: "Bench Crunch, Kneeling Cable Crunch, Cable Woodchopper (Obliques)" },
-      { group: { zh: "肩（Shoulders）", en: "Shoulders", pt: "Ombros" }, exercises: "Dumbbell Shoulder Press, Dumbbell Lateral Raise" },
-      { group: { zh: "二頭（Biceps）", en: "Biceps", pt: "Bíceps" }, exercises: "Dumbbell Hammer Curl" },
-      { group: { zh: "三頭（Triceps）", en: "Triceps", pt: "Tríceps" }, exercises: "Cable Triceps Pushdown" }
+    /* Requirement 4: 重訓菜單表現形式 + 各機械訓練肌群對照（三語支援） */
+    const WORKOUT_ATLAS = [
+      {
+        index: "01",
+        group: { zh: "胸", en: "Chest", pt: "Peito" },
+        machines: [
+          {
+            name: { zh: "蝴蝶夾胸機", en: "Pec Deck Fly Machine", pt: "Crucifixo Máquina" },
+            primary: { zh: "胸大肌內側／中束", en: "Inner / Mid Pectoralis Major", pt: "Peitoral Médio / Interno" },
+            secondary: { zh: "前三角肌、胸鎖穩定", en: "Front Delts", pt: "Deltóide Anterior" }
+          },
+          {
+            name: { zh: "槓片式分邊推胸機", en: "Iso-Lateral Chest Press", pt: "Supino Articulado" },
+            primary: { zh: "胸大肌中下束", en: "Lower-Mid Pectoralis Major", pt: "Peitoral Inferior/Médio" },
+            secondary: { zh: "前三角肌、三頭肌", en: "Front Delts, Triceps", pt: "Deltóide, Tríceps" }
+          }
+        ]
+      },
+      {
+        index: "02",
+        group: { zh: "背", en: "Back", pt: "Costas" },
+        machines: [
+          {
+            name: { zh: "槓片式分邊划船機 — 高握把", en: "Iso-Lateral Row — High Grip", pt: "Remada Articulada — Pegada Alta" },
+            primary: { zh: "闊背肌上緣、斜方肌中下束", en: "Upper Lat, Mid/Lower Trap", pt: "Dorsal Superior, Trapézio" },
+            secondary: { zh: "菱形肌、後三角肌", en: "Rhomboids, Rear Delts", pt: "Rombóides, Posterior" }
+          },
+          {
+            name: { zh: "槓片式分邊划船機 — 中握把", en: "Iso-Lateral Row — Mid Grip", pt: "Remada Articulada — Pegada Média" },
+            primary: { zh: "闊背肌中段、菱形肌", en: "Mid Lat, Rhomboids", pt: "Dorsal Médio, Rombóides" },
+            secondary: { zh: "斜方肌、二頭肌", en: "Traps, Biceps", pt: "Trapézio, Bíceps" }
+          },
+          {
+            name: { zh: "槓片式分邊划船機 — 低握把", en: "Iso-Lateral Row — Low Grip", pt: "Remada Articulada — Pegada Baixa" },
+            primary: { zh: "闊背肌下緣", en: "Lower Lat", pt: "Dorsal Inferior" },
+            secondary: { zh: "豎脊肌、後三角肌", en: "Erectors, Rear Delts", pt: "Eretores, Posterior" }
+          },
+          {
+            name: { zh: "滑輪面拉", en: "Cable Face Pull", pt: "Face Pull na Polia" },
+            primary: { zh: "後三角肌、斜方肌中下束", en: "Rear Delts, Mid/Lower Trap", pt: "Posterior, Trapézio" },
+            secondary: { zh: "菱形肌、旋轉肌袖", en: "Rhomboids, Rotator Cuff", pt: "Manguito Rotador" }
+          },
+          {
+            name: { zh: "滑輪下拉", en: "Lat Pulldown", pt: "Puxada na Polia" },
+            primary: { zh: "闊背肌、大圓肌", en: "Lats, Teres Major", pt: "Dorsais, Redondo Maior" },
+            secondary: { zh: "二頭肌、下斜方肌", en: "Biceps, Lower Trap", pt: "Bíceps" }
+          },
+          {
+            name: { zh: "羅馬椅挺身", en: "Roman Chair Extension", pt: "Extensão Lombar" },
+            primary: { zh: "豎脊肌、臀大肌", en: "Erectors, Gluteus Maximus", pt: "Eretores, Glúteo Máximo" },
+            secondary: { zh: "腿後腱肌群", en: "Hamstrings", pt: "Isquiotibiais" }
+          }
+        ]
+      },
+      {
+        index: "03",
+        group: { zh: "腿", en: "Legs", pt: "Pernas" },
+        machines: [
+          {
+            name: { zh: "槓鈴背蹲舉", en: "Barbell Back Squat", pt: "Agachamento Livre" },
+            primary: { zh: "股四頭肌、臀大肌", en: "Quads, Glutes", pt: "Quadríceps, Glúteos" },
+            secondary: { zh: "內收肌群、核心", en: "Adductors, Core", pt: "Adutores, Core" }
+          },
+          {
+            name: { zh: "羅馬尼亞硬舉 RDL", en: "Romanian Deadlift (RDL)", pt: "Stiff / RDL" },
+            primary: { zh: "腿後腱肌群、臀大肌", en: "Hamstrings, Glutes", pt: "Posterior, Glúteos" },
+            secondary: { zh: "豎脊肌、握力", en: "Erectors, Grip", pt: "Lombar, Pegada" }
+          },
+          {
+            name: { zh: "坐姿腿後勾機", en: "Seated Leg Curl Machine", pt: "Mesa Flexora Sentada" },
+            primary: { zh: "腿後腱肌群", en: "Hamstrings", pt: "Posterior de Coxa" },
+            secondary: { zh: "腓腸肌、骨盆穩定", en: "Calves, Pelvis", pt: "Panturrilha" }
+          },
+          {
+            name: { zh: "腿前伸展機", en: "Leg Extension Machine", pt: "Cadeira Extensora" },
+            primary: { zh: "股四頭肌", en: "Quadriceps", pt: "Quadríceps" },
+            secondary: { zh: "膝關節穩定肌群", en: "Knee Stabilizers", pt: "Estabilizadores" }
+          },
+          {
+            name: { zh: "髖內夾機", en: "Hip Adduction Machine", pt: "Cadeira Adutora" },
+            primary: { zh: "大腿內收肌群", en: "Hip Adductors", pt: "Adutores" },
+            secondary: { zh: "骨盆底與核心", en: "Core / Pelvis", pt: "Core" }
+          },
+          {
+            name: { zh: "滑輪後踢臀", en: "Cable Glute Kickback", pt: "Coice na Polia" },
+            primary: { zh: "臀大肌", en: "Gluteus Maximus", pt: "Glúteo Máximo" },
+            secondary: { zh: "腿後腱肌群", en: "Hamstrings", pt: "Posterior" }
+          },
+          {
+            name: { zh: "滑輪外展／側踢", en: "Cable Abduction / Side Kick", pt: "Abdução na Polia" },
+            primary: { zh: "臀中肌、臀小肌", en: "Gluteus Medius / Minimus", pt: "Glúteo Médio" },
+            secondary: { zh: "闊筋膜張肌", en: "TFL", pt: "TFL" }
+          },
+          {
+            name: { zh: "坐姿提踵機", en: "Seated Calf Raise", pt: "Panturrilha Sentado" },
+            primary: { zh: "比目魚肌", en: "Soleus", pt: "Sóleo" },
+            secondary: { zh: "腓腸肌", en: "Gastrocnemius", pt: "Gastrocnêmio" }
+          }
+        ]
+      },
+      {
+        index: "04",
+        group: { zh: "核心", en: "Core", pt: "Core" },
+        machines: [
+          {
+            name: { zh: "仰臥捲腹", en: "Supine Crunch", pt: "Abdominal Supra" },
+            primary: { zh: "腹直肌上部", en: "Upper Rectus Abdominis", pt: "Reto Superior" },
+            secondary: { zh: "腹橫肌", en: "Transverse Abdominis", pt: "Transverso" }
+          },
+          {
+            name: { zh: "跪姿滑輪捲腹", en: "Kneeling Cable Crunch", pt: "Abdominal na Polia" },
+            primary: { zh: "腹直肌全程", en: "Full Rectus Abdominis", pt: "Reto Abdominal" },
+            secondary: { zh: "前臂／握力", en: "Forearms / Grip", pt: "Antebraço" }
+          },
+          {
+            name: { zh: "滑輪單側負重側屈", en: "Single-Arm Cable Side Bend", pt: "Flexão Lateral na Polia" },
+            primary: { zh: "腹內外斜肌、腰方肌", en: "Obliques, QL", pt: "Oblíquos, QL" },
+            secondary: { zh: "抗側屈核心", en: "Anti-Lateral Core", pt: "Estabilidade" }
+          }
+        ]
+      },
+      {
+        index: "05",
+        group: { zh: "肩", en: "Shoulders", pt: "Ombros" },
+        machines: [
+          {
+            name: { zh: "啞鈴肩推", en: "Dumbbell Shoulder Press", pt: "Desenvolvimento Halteres" },
+            primary: { zh: "前三角肌、側三角肌", en: "Front & Side Delts", pt: "Deltóide Anterior/Médio" },
+            secondary: { zh: "三頭肌、上斜方肌", en: "Triceps, Traps", pt: "Tríceps" }
+          },
+          {
+            name: { zh: "啞鈴側平舉", en: "Dumbbell Lateral Raise", pt: "Elevação Lateral" },
+            primary: { zh: "側三角肌", en: "Lateral Delts", pt: "Deltóide Lateral" },
+            secondary: { zh: "棘上肌", en: "Supraspinatus", pt: "Estabilizadores" }
+          }
+        ]
+      },
+      {
+        index: "06",
+        group: { zh: "二頭", en: "Biceps", pt: "Bíceps" },
+        machines: [
+          {
+            name: { zh: "啞鈴槌式彎舉", en: "Dumbbell Hammer Curl", pt: "Rosca Martelo" },
+            primary: { zh: "肱橈肌、肱肌", en: "Brachioradialis, Brachialis", pt: "Braquiorradial" },
+            secondary: { zh: "肱二頭肌", en: "Biceps Brachii", pt: "Bíceps" }
+          }
+        ]
+      },
+      {
+        index: "07",
+        group: { zh: "三頭", en: "Triceps", pt: "Tríceps" },
+        machines: [
+          {
+            name: { zh: "滑輪三頭下壓", en: "Cable Triceps Pushdown", pt: "Tríceps na Polia" },
+            primary: { zh: "肱三頭肌外側頭", en: "Lateral Triceps Head", pt: "Cabeça Lateral" },
+            secondary: { zh: "長頭、肘關節穩定", en: "Long Head", pt: "Cabeça Longa" }
+          }
+        ]
+      }
     ];
 
     const UI = {
@@ -2330,22 +2075,25 @@
         siteTitleSuffix: "課程紀錄", coach: "Bruno教練", code: "ZH",
         tabFlow: "課程紀錄", tabMoves: "招式查詢", tabPlan: "訓練計畫",
         secSuffix: "SECTIONS",
-        planScheduleTitle: "每週訓練課表", planMenuTitle: "肌群訓練菜單",
-        thDay: "日期", thLoc: "館別", thClass: "課程與重訓", thGroup: "肌群", thExercises: "動作菜單"
+        planScheduleTitle: "訓練課表", planScheduleSub: "9-WEEK CYCLE",
+        planMenuTitle: "重訓內容 · 機械肌群對照", planMenuSub: "MUSCLE ATLAS",
+        thDay: "日期", thLoc: "地點", thClass: "課程 / 重訓"
       },
       en: {
         siteTitleSuffix: "Course Log", coach: "Coach Bruno", code: "EN",
         tabFlow: "Course Log", tabMoves: "Moves Lookup", tabPlan: "Training Plan",
         secSuffix: "SECTIONS",
-        planScheduleTitle: "Weekly Training Schedule", planMenuTitle: "Workout Menu",
-        thDay: "Day", thLoc: "Location", thClass: "Class & Workout", thGroup: "Muscle Group", thExercises: "Exercises"
+        planScheduleTitle: "Training Schedule", planScheduleSub: "9-WEEK CYCLE",
+        planMenuTitle: "Strength Content · Muscle Atlas", planMenuSub: "MUSCLE ATLAS",
+        thDay: "Day", thLoc: "Location", thClass: "Class / Workout"
       },
       pt: {
         siteTitleSuffix: "Registro", coach: "Coach Bruno", code: "PT",
         tabFlow: "Registro", tabMoves: "Consulta", tabPlan: "Plano de Treino",
         secSuffix: "SEÇÕES",
-        planScheduleTitle: "Cronograma Semanal", planMenuTitle: "Menu de Treino",
-        thDay: "Dia", thLoc: "Unidade", thClass: "Aula e Treino", thGroup: "Grupo Muscular", thExercises: "Exercícios"
+        planScheduleTitle: "Cronograma de Treino", planScheduleSub: "CICLO DE 9 SEMANAS",
+        planMenuTitle: "Conteúdo de Força · Mapa Muscular", planMenuSub: "MAPA MUSCULAR",
+        thDay: "Dia", thLoc: "Local", thClass: "Aula / Treino"
       }
     };
 
@@ -2425,9 +2173,7 @@
       void masthead.offsetWidth;
       masthead.classList.add("is-probing");
 
-      setTimeout(() => {
-        masthead.classList.add("is-countering");
-      }, 140);
+      setTimeout(() => { masthead.classList.add("is-countering"); }, 140);
 
       setTimeout(() => {
         currentDiscipline = currentDiscipline === "MMA" ? "BJJ" : "MMA";
@@ -2440,10 +2186,7 @@
         replayPanelAnim(document.getElementById(currentTab === "flow" ? "viewFlow" : currentTab === "moves" ? "viewMoves" : "viewPlan"));
       }, 310);
 
-      setTimeout(() => {
-        masthead.classList.remove("is-settling");
-        isSwitchingDiscipline = false;
-      }, 560);
+      setTimeout(() => { masthead.classList.remove("is-settling"); isSwitchingDiscipline = false; }, 560);
     }
 
     function toggleLangMenu(e) {
@@ -2466,11 +2209,7 @@
       }
     });
 
-    function replayPanelAnim(el) {
-      el.style.animation = "none";
-      void el.offsetWidth;
-      el.style.animation = "";
-    }
+    function replayPanelAnim(el) { el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; }
 
     function renderFlow() {
       const topics = getTopics();
@@ -2504,11 +2243,8 @@
 
       const extraHtml = extraSections.map(sec => `
         <div class="flow-extra-notes">
-          <div class="extra-notes-title">// ${sec.heading}</div>
-          ${sec.items.map(item => {
-            const text = typeof item === "string" ? item : item.text;
-            return `<p>${text}</p>`;
-          }).join("")}
+          <h2 class="extra-notes-title">${sec.heading}</h2>
+          ${sec.items.map(item => `<p>${typeof item === "string" ? item : item.text}</p>`).join("")}
         </div>
       `).join("");
 
@@ -2522,9 +2258,7 @@
 
       const moves = getMoves();
       const filtered = moves.filter(m => currentCategory === "all" || m.category === currentCategory);
-      const order = currentCategory === "all"
-        ? ["offense", "control", "defense", "submission"]
-        : [currentCategory];
+      const order = currentCategory === "all" ? ["offense", "control", "defense", "submission"] : [currentCategory];
 
       let counter = 0;
       document.getElementById("movesList").innerHTML = order.map(cat => {
@@ -2560,23 +2294,29 @@
     function renderPlan() {
       const ui = UI[currentLang];
       document.getElementById("planScheduleTitle").textContent = ui.planScheduleTitle;
+      document.getElementById("planScheduleSub").textContent = ui.planScheduleSub;
       document.getElementById("planMenuTitle").textContent = ui.planMenuTitle;
+      document.getElementById("planMenuSub").textContent = ui.planMenuSub;
       document.getElementById("thDay").textContent = ui.thDay;
       document.getElementById("thLoc").textContent = ui.thLoc;
       document.getElementById("thClass").textContent = ui.thClass;
-      document.getElementById("thGroup").textContent = ui.thGroup;
-      document.getElementById("thExercises").textContent = ui.thExercises;
 
+      const lblCourse = currentLang === "zh" ? "課程" : currentLang === "pt" ? "Aula" : "Class";
+      const lblWorkout = currentLang === "zh" ? "重訓" : currentLang === "pt" ? "Treino" : "Workout";
       document.getElementById("scheduleBody").innerHTML = TRAINING_SCHEDULE.map(r => `
         <tr>
           <td>${r.day[currentLang]}</td>
           <td>${typeof r.loc === "string" ? r.loc : r.loc[currentLang]}</td>
-          <td>${r.detail[currentLang]}</td>
+          <td>
+            <div class="schedule-split">
+              <div class="schedule-line"><span class="schedule-tag course">${lblCourse}</span><span>${r.course[currentLang]}</span></div>
+              <div class="schedule-line"><span class="schedule-tag workout">${lblWorkout}</span><span>${r.workout[currentLang]}</span></div>
+            </div>
+          </td>
         </tr>
       `).join("");
 
       const notes = TRAINING_NOTES[currentLang] || TRAINING_NOTES.zh;
-
       document.getElementById("planNotesList").innerHTML = notes.map((sec, idx) => `
         <article class="entry" style="--i:${idx}">
           <div class="entry-rail">${String(idx + 1).padStart(2, "0")} //</div>
@@ -2588,23 +2328,35 @@
         </article>
       `).join("");
 
-      document.getElementById("menuBody").innerHTML = WORKOUT_MENU.map(m => `
-        <tr>
-          <td>${m.group[currentLang]}</td>
-          <td>${m.exercises}</td>
-        </tr>
+      document.getElementById("menuAtlas").innerHTML = WORKOUT_ATLAS.map(block => `
+        <div class="atlas-row">
+          <div class="atlas-index">${block.index} //</div>
+          <div>
+            <div class="atlas-group-title">${block.group[currentLang]}</div>
+            <div class="atlas-group-count">${block.machines.length} ${currentLang === "zh" ? "項訓練" : currentLang === "pt" ? "exercícios" : "drills"}</div>
+          </div>
+          <div class="atlas-machines">
+            ${block.machines.map(m => `
+              <div class="atlas-machine-item">
+                <div class="atlas-machine-name">${m.name[currentLang]}</div>
+                <div class="atlas-muscle-meta">
+                  <span class="muscle-chip primary">${m.primary[currentLang]}</span>
+                  <span class="muscle-chip">${m.secondary[currentLang]}</span>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
       `).join("");
     }
 
     function render() {
       const ui = UI[currentLang];
       const nextDiscipline = currentDiscipline === "MMA" ? "BJJ" : "MMA";
-      const headerTitle = `${currentDiscipline}${ui.siteTitleSuffix}`;
-
       document.documentElement.setAttribute("data-discipline", currentDiscipline);
       document.body.setAttribute("data-discipline", currentDiscipline);
       document.documentElement.lang = currentLang === "zh" ? "zh-Hant" : currentLang;
-      document.title = `${headerTitle}`;
+      document.title = `${currentDiscipline}${ui.siteTitleSuffix}`;
       document.getElementById("coachBadge").textContent = ui.coach;
       document.getElementById("mastheadTitle").textContent = currentDiscipline;
       document.getElementById("switchTargetLabel").textContent = nextDiscipline;
@@ -2613,25 +2365,14 @@
       document.getElementById("tabFlow").textContent = ui.tabFlow;
       document.getElementById("tabMoves").textContent = ui.tabMoves;
       document.getElementById("tabPlan").textContent = ui.tabPlan;
-      document.querySelectorAll(".lang-option").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.lang === currentLang);
-      });
+      document.querySelectorAll(".lang-option").forEach(btn => btn.classList.toggle("active", btn.dataset.lang === currentLang));
       renderFlow();
       renderMoves();
       renderPlan();
     }
 
-    function selectTopic(id) {
-      currentTopicId = id;
-      renderFlow();
-      replayPanelAnim(document.getElementById("flowList"));
-    }
-
-    function selectCategory(cat) {
-      currentCategory = cat;
-      renderMoves();
-      replayPanelAnim(document.getElementById("movesList"));
-    }
+    function selectTopic(id) { currentTopicId = id; renderFlow(); replayPanelAnim(document.getElementById("flowList")); }
+    function selectCategory(cat) { currentCategory = cat; renderMoves(); replayPanelAnim(document.getElementById("movesList")); }
 
     function switchTab(tab) {
       currentTab = tab;
@@ -2639,102 +2380,47 @@
       Object.entries(tabMap).forEach(([key, id]) => {
         const btn = document.getElementById(id);
         btn.classList.toggle("active", key === tab);
-        if (key === tab) {
-          btn.classList.remove("is-impact");
-          void btn.offsetWidth;
-          btn.classList.add("is-impact");
-        }
+        if (key === tab) { btn.classList.remove("is-impact"); void btn.offsetWidth; btn.classList.add("is-impact"); }
       });
-
       const flowEl = document.getElementById("viewFlow");
       const movesEl = document.getElementById("viewMoves");
       const planEl = document.getElementById("viewPlan");
-
       flowEl.style.display = tab === "flow" ? "block" : "none";
       movesEl.style.display = tab === "moves" ? "block" : "none";
       planEl.style.display = tab === "plan" ? "block" : "none";
-
-      const target = tab === "flow" ? flowEl : tab === "moves" ? movesEl : planEl;
-      replayPanelAnim(target);
+      replayPanelAnim(tab === "flow" ? flowEl : tab === "moves" ? movesEl : planEl);
     }
 
-    function goToTopic(topicId) {
-      currentTopicId = topicId;
-      switchTab("flow");
-      renderFlow();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    function goToTopic(topicId) { currentTopicId = topicId; switchTab("flow"); renderFlow(); window.scrollTo({ top: 0, behavior: "smooth" }); }
 
     const pinWrap = document.getElementById("pinSweepWrap");
     const pinBtn = document.getElementById("pinSweepBtn");
     const pinPath = document.getElementById("pinSweepPath");
-    let pressRaf = null;
-    let releaseRaf = null;
-    let pressStart = 0;
-    let currentPress = 0;
-    let isHolding = false;
-
+    let pressRaf = null, releaseRaf = null, pressStart = 0, currentPress = 0, isHolding = false;
     const isMobileViewport = () => window.matchMedia("(max-width: 720px)").matches;
 
     function syncPinSvgOrientation() {
       const svg = pinBtn.querySelector("svg");
       if (!svg) return;
-      if (isMobileViewport()) {
-        svg.setAttribute("viewBox", "0 0 18 72");
-      } else {
-        svg.setAttribute("viewBox", "0 0 72 18");
-      }
+      svg.setAttribute("viewBox", isMobileViewport() ? "0 0 18 72" : "0 0 72 18");
       pinPath.setAttribute("d", buildGummyPillPath(currentPress, 0));
     }
 
     function buildGummyPillPath(t, liftPx = 0) {
       if (isMobileViewport()) {
-        // Vertical pill flush to the right edge (x = 18), bulging/squeezing left
-        const midDrop = t * 1.7;
-        const sideLift = t * 0.85 + liftPx;
-        const leftX = 2 + liftPx;
-        const rightX = 18;
-        const topY = 9 - t * 0.5;
-        const botY = 63 + t * 0.5;
-        const ctrlMidX = leftX + midDrop;
-        const edgeLeftX = leftX - sideLift;
-
-        return [
-          `M ${edgeLeftX.toFixed(2)} ${topY.toFixed(2)}`,
-          `Q ${ctrlMidX.toFixed(2)} 36 ${edgeLeftX.toFixed(2)} ${botY.toFixed(2)}`,
-          `A 7 7 0 0 0 ${rightX.toFixed(2)} ${botY.toFixed(2)}`,
-          `L ${rightX.toFixed(2)} ${topY.toFixed(2)}`,
-          `A 7 7 0 0 0 ${edgeLeftX.toFixed(2)} ${topY.toFixed(2)}`,
-          `Z`
-        ].join(" ");
+        const midDrop = t * 1.7, sideLift = t * 0.85 + liftPx, leftX = 2 + liftPx, rightX = 18;
+        const topY = 9 - t * 0.5, botY = 63 + t * 0.5, ctrlMidX = leftX + midDrop, edgeLeftX = leftX - sideLift;
+        return [`M ${edgeLeftX.toFixed(2)} ${topY.toFixed(2)}`, `Q ${ctrlMidX.toFixed(2)} 36 ${edgeLeftX.toFixed(2)} ${botY.toFixed(2)}`, `A 7 7 0 0 0 ${rightX.toFixed(2)} ${botY.toFixed(2)}`, `L ${rightX.toFixed(2)} ${topY.toFixed(2)}`, `A 7 7 0 0 0 ${edgeLeftX.toFixed(2)} ${topY.toFixed(2)}`, `Z`].join(" ");
       }
-
-      const midDrop = t * 1.7;
-      const sideLift = t * 0.85 + liftPx;
-      const topY = 2 + liftPx;
-      const botY = 18;
-      const leftX = 9 - t * 0.5;
-      const rightX = 63 + t * 0.5;
-      const ctrlMidY = topY + midDrop;
-      const edgeTopY = topY - sideLift;
-
-      return [
-        `M ${leftX.toFixed(2)} ${edgeTopY.toFixed(2)}`,
-        `Q 36 ${ctrlMidY.toFixed(2)} ${rightX.toFixed(2)} ${edgeTopY.toFixed(2)}`,
-        `A 7 7 0 0 1 ${rightX.toFixed(2)} ${botY.toFixed(2)}`,
-        `L ${leftX.toFixed(2)} ${botY.toFixed(2)}`,
-        `A 7 7 0 0 1 ${leftX.toFixed(2)} ${edgeTopY.toFixed(2)}`,
-        `Z`
-      ].join(" ");
+      const midDrop = t * 1.7, sideLift = t * 0.85 + liftPx, topY = 2 + liftPx, botY = 18;
+      const leftX = 9 - t * 0.5, rightX = 63 + t * 0.5, ctrlMidY = topY + midDrop, edgeTopY = topY - sideLift;
+      return [`M ${leftX.toFixed(2)} ${edgeTopY.toFixed(2)}`, `Q 36 ${ctrlMidY.toFixed(2)} ${rightX.toFixed(2)} ${edgeTopY.toFixed(2)}`, `A 7 7 0 0 1 ${rightX.toFixed(2)} ${botY.toFixed(2)}`, `L ${leftX.toFixed(2)} ${botY.toFixed(2)}`, `A 7 7 0 0 1 ${leftX.toFixed(2)} ${edgeTopY.toFixed(2)}`, `Z`].join(" ");
     }
 
     function startPillHold(e) {
       if (e.button !== undefined && e.button !== 0) return;
-      cancelAnimationFrame(releaseRaf);
-      cancelAnimationFrame(pressRaf);
-      isHolding = true;
-      pressStart = performance.now() - currentPress * 760;
-
+      cancelAnimationFrame(releaseRaf); cancelAnimationFrame(pressRaf);
+      isHolding = true; pressStart = performance.now() - currentPress * 760;
       const step = (now) => {
         if (!isHolding) return;
         const raw = Math.min(1, (now - pressStart) / 760);
@@ -2747,41 +2433,18 @@
 
     function releasePillHold() {
       if (!isHolding) return;
-      isHolding = false;
-      cancelAnimationFrame(pressRaf);
-
-      const peak = Math.max(currentPress, 0.35);
-      const startTime = performance.now();
-      const duration = 220;
-
+      isHolding = false; cancelAnimationFrame(pressRaf);
+      const peak = Math.max(currentPress, 0.35), startTime = performance.now(), duration = 220;
       window.scrollTo({ top: 0, behavior: "smooth" });
-
       const settle = (now) => {
         const p = Math.min(1, (now - startTime) / duration);
-        let t = 0;
-        let lift = 0;
-
-        if (p < 0.45) {
-          const u = p / 0.45;
-          const ease = 1 - Math.pow(1 - u, 2);
-          t = peak * (1 - ease) - 0.03 * ease;
-          lift = -0.8 * ease;
-        } else {
-          const u = (p - 0.45) / 0.55;
-          const ease = 1 - Math.pow(1 - u, 3);
-          t = -0.03 * (1 - ease);
-          lift = -0.8 * (1 - ease);
-        }
-
+        let t = 0, lift = 0;
+        if (p < 0.45) { const u = p / 0.45, ease = 1 - Math.pow(1 - u, 2); t = peak * (1 - ease) - 0.03 * ease; lift = -0.8 * ease; }
+        else { const u = (p - 0.45) / 0.55, ease = 1 - Math.pow(1 - u, 3); t = -0.03 * (1 - ease); lift = -0.8 * (1 - ease); }
         pinPath.setAttribute("d", buildGummyPillPath(t, lift));
-        if (p < 1) {
-          releaseRaf = requestAnimationFrame(settle);
-        } else {
-          currentPress = 0;
-          pinPath.setAttribute("d", buildGummyPillPath(0, 0));
-        }
+        if (p < 1) releaseRaf = requestAnimationFrame(settle);
+        else { currentPress = 0; pinPath.setAttribute("d", buildGummyPillPath(0, 0)); }
       };
-
       releaseRaf = requestAnimationFrame(settle);
     }
 
@@ -2789,12 +2452,7 @@
     window.addEventListener("pointerup", releasePillHold);
     window.addEventListener("pointercancel", releasePillHold);
     pinBtn.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        currentPress = 0.55;
-        isHolding = true;
-        releasePillHold();
-      }
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); currentPress = 0.55; isHolding = true; releasePillHold(); }
     });
 
     function updatePinSweepVisibility() {
@@ -2804,10 +2462,7 @@
     }
 
     window.addEventListener("scroll", updatePinSweepVisibility, { passive: true });
-    window.addEventListener("resize", () => {
-      syncPinSvgOrientation();
-      updatePinSweepVisibility();
-    }, { passive: true });
+    window.addEventListener("resize", () => { syncPinSvgOrientation(); updatePinSweepVisibility(); }, { passive: true });
 
     document.querySelectorAll(".lang-option").forEach(btn => {
       btn.addEventListener("click", (e) => {
